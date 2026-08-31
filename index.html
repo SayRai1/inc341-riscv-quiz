@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INC341 Quiz 100 ข้อ — สถาปัตยกรรมคอมพิวเตอร์และระบบฝังตัว</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242836;
+    --border: #2e3345;
+    --text: #e4e6ef;
+    --text2: #9499b3;
+    --accent: #6c5ce7;
+    --accent2: #a29bfe;
+    --correct: #00b894;
+    --correct-bg: rgba(0,184,148,0.08);
+    --wrong: #e17055;
+    --wrong-bg: rgba(225,112,85,0.08);
+    --gold: #fdcb6e;
+    --cat0: #6c5ce7; --cat1: #0984e3; --cat2: #00b894;
+    --cat3: #fdcb6e; --cat4: #e17055; --cat5: #d63031;
+    --cat6: #e84393; --cat7: #00cec9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1d27 0%, #2d1b69 50%, #1a1d27 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .header p { color: var(--text2); font-size: 0.95rem; max-width: 640px; margin: 0 auto; }
+  .header .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.25rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+
+  .score-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    flex-wrap: wrap; justify-content: center;
+    backdrop-filter: blur(12px);
+  }
+  .score-bar .stat {
+    font-size: 0.85rem; color: var(--text2);
+  }
+  .score-bar .stat b { color: var(--text); font-weight: 600; }
+  .score-bar .progress-wrap {
+    flex: 1; min-width: 200px; max-width: 400px;
+    height: 6px; background: var(--surface2); border-radius: 3px;
+  }
+  .score-bar .progress-fill {
+    height: 100%; background: var(--accent); border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .controls {
+    text-align: center;
+    padding: 1.2rem 1.5rem;
+    display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap;
+  }
+  .btn {
+    font-family: inherit; font-size: 0.85rem; font-weight: 500;
+    padding: 0.55rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+
+  .category-label {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-left: 4px solid;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .q-card.answered-correct { border-color: var(--correct); }
+  .q-card.answered-wrong { border-color: var(--wrong); }
+
+  .q-head {
+    padding: 1rem 1.2rem 0.6rem;
+    display: flex; gap: 0.7rem; align-items: flex-start;
+  }
+  .q-num {
+    background: var(--surface2);
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    min-width: 2rem; text-align: center;
+  }
+  .q-text { font-size: 0.95rem; font-weight: 500; flex: 1; }
+
+  .q-options { padding: 0.3rem 1.2rem 0.8rem; }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin: 0.3rem 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .opt-btn:hover:not(.disabled) { border-color: var(--accent); background: rgba(108,92,231,0.06); }
+  .opt-btn .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; font-size: 0.8rem;
+    background: var(--surface2);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    min-width: 1.5rem; text-align: center;
+  }
+  .opt-btn.selected-correct {
+    border-color: var(--correct); background: var(--correct-bg);
+  }
+  .opt-btn.selected-correct .opt-letter { background: var(--correct); color: #fff; }
+  .opt-btn.selected-wrong {
+    border-color: var(--wrong); background: var(--wrong-bg);
+  }
+  .opt-btn.selected-wrong .opt-letter { background: var(--wrong); color: #fff; }
+  .opt-btn.show-correct {
+    border-color: var(--correct); background: var(--correct-bg);
+  }
+  .opt-btn.show-correct .opt-letter { background: var(--correct); color: #fff; }
+  .opt-btn.disabled { cursor: default; opacity: 0.7; }
+
+  .explanation {
+    display: none;
+    padding: 0.8rem 1.2rem 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+  .explanation.show { display: block; }
+  .explanation b { color: var(--text); }
+  .explanation .exp-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.3rem;
+  }
+  .exp-tag.right { background: var(--correct); color: #fff; }
+  .exp-tag.wrong { background: var(--wrong); color: #fff; }
+
+  .summary-box {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .summary-box.show { display: block; }
+  .summary-box h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .summary-box .big-score {
+    font-size: 3.5rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--correct));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .summary-box .breakdown {
+    display: flex; gap: 1.5rem; justify-content: center;
+    margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .summary-box .bd-item {
+    background: var(--surface2);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    min-width: 120px;
+  }
+  .summary-box .bd-item b { display: block; font-size: 1.3rem; }
+
+  .filter-chips {
+    display: flex; gap: 0.4rem; flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1.2rem 0.5rem;
+  }
+  .chip {
+    font-family: inherit; font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip:hover, .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.3rem; }
+    .q-text { font-size: 0.88rem; }
+    .opt-btn { font-size: 0.85rem; padding: 0.5rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>INC341 — แนวข้อสอบสถาปัตยกรรมคอมพิวเตอร์<br>และระบบฝังตัว</h1>
+  <p>100 ข้อ ครอบคลุม BASIC-00 ถึง BASIC-07 พร้อมเฉลยละเอียด<br>อิงเนื้อหาจาก Playlist: Embedded System I (RISC-V ASM) — drsanti</p>
+  <span class="badge">แบบเติมคำ (จำลองตัวเลือกเพื่อทบทวน)</span>
+</div>
+
+<div class="score-bar">
+  <span class="stat">ตอบแล้ว <b id="answered">0</b>/100</span>
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+  <span class="stat">ถูก <b id="correctCount" style="color:var(--correct)">0</b></span>
+  <span class="stat">ผิด <b id="wrongCount" style="color:var(--wrong)">0</b></span>
+  <span class="stat">คะแนน <b id="pctScore">0%</b></span>
+</div>
+
+<div class="controls">
+  <button class="btn" onclick="showAll()">แสดงเฉลยทั้งหมด</button>
+  <button class="btn" onclick="resetAll()">เริ่มใหม่</button>
+  <button class="btn" onclick="scrollToSummary()">ดูสรุปผล</button>
+</div>
+
+<div class="filter-chips" id="filterChips"></div>
+
+<div class="container" id="quizContainer"></div>
+
+<div class="container">
+  <div class="summary-box" id="summaryBox">
+    <h2>สรุปผลการทำข้อสอบ</h2>
+    <div class="big-score" id="finalScore">—</div>
+    <p style="color:var(--text2)">คะแนนรวม</p>
+    <div class="breakdown" id="breakdownArea"></div>
+  </div>
+</div>
+
+<script>
+const categories = [
+  { id: 'B00', name: 'BASIC-00: Introduction to Computer', color: '#6c5ce7' },
+  { id: 'B01', name: 'BASIC-01: Computer Architecture', color: '#0984e3' },
+  { id: 'B02', name: 'BASIC-02: System Buses', color: '#00b894' },
+  { id: 'B03', name: 'BASIC-03: Data and Memory', color: '#fdcb6e' },
+  { id: 'B04', name: 'BASIC-04: Address Decoder', color: '#e17055' },
+  { id: 'B05', name: 'BASIC-05: CPU Families & ISA', color: '#d63031' },
+  { id: 'B06', name: 'BASIC-06: Embedded Systems', color: '#e84393' },
+  { id: 'B07', name: 'BASIC-07: RISC-V & Assembly', color: '#00cec9' },
+];
+
+const questions = [
+// ===== BASIC-00: Introduction to Computer (1-12) =====
+{n:1,cat:'B00',q:'ในมุมมองของผู้ใช้งาน (User) ระบบคอมพิวเตอร์ประกอบด้วย 3 องค์ประกอบหลักคืออะไร?',
+ opts:['แรม ซีพียู เมนบอร์ด','ฮาร์ดแวร์ ซอฟต์แวร์ ผู้ใช้งาน','ระบบปฏิบัติการ แอป ฮาร์ดดิสก์','คีย์บอร์ด เมาส์ จอภาพ'],ans:1,
+ exp:'ผู้ใช้ทั่วไปมองระบบคอมพิวเตอร์เป็น 3 ส่วน: ฮาร์ดแวร์ (ตัวเครื่องและอุปกรณ์), ซอฟต์แวร์ (OS และโปรแกรม), และตัวผู้ใช้งานเอง'},
+{n:2,cat:'B00',q:'ในมุมมองของวิศวกร ระบบคอมพิวเตอร์ขั้นต่ำที่สุดประกอบด้วยอะไรบ้าง?',
+ opts:['เมนบอร์ด + การ์ดจอ + PSU','OS + แอป + ฮาร์ดแวร์','CPU + Memory + Peripherals','จอ + คีย์บอร์ด + เมาส์'],ans:2,
+ exp:'ในทางวิศวกรรม คอมพิวเตอร์ขั้นต่ำประกอบด้วย CPU (ประมวลผล), Memory (เก็บข้อมูล/โปรแกรม), และ Peripherals (อุปกรณ์ I/O ต่อพ่วง)'},
+{n:3,cat:'B00',q:'RAM ทำหน้าที่อะไรในระบบคอมพิวเตอร์?',
+ opts:['เก็บข้อมูลถาวรเหมือนฮาร์ดดิสก์','เป็นกระดาษทดเก็บข้อมูลชั่วคราว ข้อมูลหายเมื่อไฟดับ','เก็บ Machine Code ของโปรแกรมถาวร','ทำหน้าที่ควบคุมสัญญาณบัสทั้งหมด'],ans:1,
+ exp:'RAM เปรียบเสมือนกระดาษทดหรือ Whiteboard — CPU ใช้อ่านเขียนข้อมูลชั่วคราวขณะทำงาน แต่ข้อมูลจะหายไปเมื่อไม่มีไฟเลี้ยง'},
+{n:4,cat:'B00',q:'ฮาร์ดดิสก์ (HDD/SSD) ต่างจาก RAM อย่างไร?',
+ opts:['HDD เร็วกว่า RAM','HDD เก็บข้อมูลถาวร ส่วน RAM เก็บชั่วคราว','HDD เก็บได้เฉพาะ Machine Code','HDD ล้างข้อมูลทุกครั้งที่ปิดเครื่อง'],ans:1,
+ exp:'HDD/SSD เก็บข้อมูลแบบถาวร (Non-volatile) แม้ปิดเครื่องข้อมูลยังอยู่ ส่วน RAM เป็น Volatile สูญเสียข้อมูลเมื่อไฟดับ'},
+{n:5,cat:'B00',q:'อุปกรณ์ใดที่นักออกแบบกราฟิกนิยมใช้คู่กับเมาส์?',
+ opts:['ปรินเตอร์','เราเตอร์','แผ่นวาดภาพอิเล็กทรอนิกส์ (Tablet/Pad)','Address Decoder'],ans:2,
+ exp:'นักออกแบบกราฟิกใช้ Tablet/Pad (แผ่นวาดภาพ) เป็นอุปกรณ์ต่อพ่วงเสริมเพื่อวาดรูปหรือออกแบบได้สะดวก'},
+{n:6,cat:'B00',q:'ข้อใด "ไม่ใช่" อุปกรณ์ต่อพ่วง (Peripherals) ของคอมพิวเตอร์?',
+ opts:['คีย์บอร์ด','เมาส์','ALU','จอแสดงผล'],ans:2,
+ exp:'ALU (Arithmetic Logic Unit) เป็นส่วนประกอบภายใน CPU ไม่ใช่อุปกรณ์ต่อพ่วง ส่วนคีย์บอร์ด เมาส์ จอภาพ เป็น Peripherals'},
+{n:7,cat:'B00',q:'Software แบ่งออกเป็นกี่ประเภทหลักตามบทเรียน?',
+ opts:['1 ประเภท: โปรแกรมประยุกต์','2 ประเภท: ระบบปฏิบัติการ และโปรแกรมประยุกต์','3 ประเภท: OS, Firmware, Application','4 ประเภท: OS, Driver, Middleware, App'],ans:1,
+ exp:'ในมุมมองพื้นฐาน Software แบ่งเป็น 2 ประเภทหลัก: ระบบปฏิบัติการ (OS) ที่ควบคุมฮาร์ดแวร์ และโปรแกรมประยุกต์ (Application) ที่ผู้ใช้ใช้งาน'},
+{n:8,cat:'B00',q:'ข้อใดเป็นตัวอย่างของ "Input Device"?',
+ opts:['จอ LCD','ลำโพง','คีย์บอร์ด','LED'],ans:2,
+ exp:'คีย์บอร์ดเป็นอุปกรณ์อินพุต (Input) ที่ส่งข้อมูลจากผู้ใช้เข้าสู่คอมพิวเตอร์ ส่วนจอ ลำโพง LED เป็นอุปกรณ์เอาต์พุต (Output)'},
+{n:9,cat:'B00',q:'"ตัวกลาง" ที่ทำหน้าที่เชื่อมระหว่างฮาร์ดแวร์กับโปรแกรมประยุกต์คืออะไร?',
+ opts:['BIOS','ระบบปฏิบัติการ (OS)','คอมไพเลอร์','Address Decoder'],ans:1,
+ exp:'ระบบปฏิบัติการ (Operating System) ทำหน้าที่เป็นตัวกลางจัดการทรัพยากรฮาร์ดแวร์ให้โปรแกรมประยุกต์ทำงานได้'},
+{n:10,cat:'B00',q:'Printer จัดเป็นอุปกรณ์ประเภทใด?',
+ opts:['Input Device','Output Device','Processing Unit','Storage Device'],ans:1,
+ exp:'Printer เป็นอุปกรณ์เอาต์พุต (Output Device) เพราะรับข้อมูลจากคอมพิวเตอร์แล้วแสดงผลออกมาเป็นกระดาษ'},
+{n:11,cat:'B00',q:'สิ่งใดที่ทำให้คอมพิวเตอร์สามารถ "ทำงาน" ได้ตามที่ผู้ใช้ต้องการ?',
+ opts:['ฮาร์ดแวร์อย่างเดียว','ซอฟต์แวร์ (ชุดคำสั่ง/โปรแกรม)','สายไฟเลี้ยง','ตัวระบายความร้อน'],ans:1,
+ exp:'ฮาร์ดแวร์เป็นเพียงโครงร่าง ซอฟต์แวร์ (ชุดคำสั่ง) คือสิ่งที่กำหนดว่าคอมพิวเตอร์จะทำอะไร ทำให้เครื่องทำงานตามความต้องการ'},
+{n:12,cat:'B00',q:'Memory ในระบบคอมพิวเตอร์ทำหน้าที่หลักอะไร?',
+ opts:['ประมวลผลคำสั่งทางคณิตศาสตร์','เก็บข้อมูลและชุดคำสั่งที่ CPU ต้องใช้งาน','ควบคุมสัญญาณนาฬิกา','แปลงสัญญาณ Analog เป็น Digital'],ans:1,
+ exp:'Memory ทำหน้าที่เก็บข้อมูล (Data) และชุดคำสั่ง (Instructions) เพื่อให้ CPU ดึงมาใช้งาน'},
+
+// ===== BASIC-01: Computer Architecture (13-25) =====
+{n:13,cat:'B01',q:'CPU ประกอบด้วยหน่วยการทำงานหลัก 2 หน่วยคืออะไร?',
+ opts:['ALU + Register','Memory + I/O','ALU + CU (Control Unit)','Cache + CU'],ans:2,
+ exp:'CPU = ALU (หน่วยคำนวณทางคณิตศาสตร์และตรรกศาสตร์) + CU (Control Unit หน่วยควบคุมลำดับการทำงาน)'},
+{n:14,cat:'B01',q:'ALU ย่อมาจากอะไร?',
+ opts:['Address Logic Unit','Arithmetic Logic Unit','Application Layer Unit','Analog Logic Unit'],ans:1,
+ exp:'ALU = Arithmetic Logic Unit หน่วยคำนวณทางคณิตศาสตร์ (บวก ลบ คูณ หาร) และตรรกศาสตร์ (AND, OR, NOT, XOR)'},
+{n:15,cat:'B01',q:'CU (Control Unit) ทำหน้าที่อะไร?',
+ opts:['คำนวณทางคณิตศาสตร์','ควบคุมลำดับการทำงานของ CPU และจัดการสัญญาณต่างๆ','เก็บข้อมูลชั่วคราว','แปลงสัญญาณดิจิทัลเป็นอนาล็อก'],ans:1,
+ exp:'CU ทำหน้าที่ถอดรหัสคำสั่ง (Decode) และควบคุมลำดับการทำงาน (Sequence) ของ CPU กำหนดว่าข้อมูลจะไหลไปที่ไหนเมื่อไหร่'},
+{n:16,cat:'B01',q:'หน่วยความจำที่เปรียบเสมือน "Whiteboard" เขียนลบได้ แต่ข้อมูลหายเมื่อไฟดับ คืออะไร?',
+ opts:['ROM','RAM (Data Memory)','Flash Memory','HDD'],ans:1,
+ exp:'RAM เป็น Volatile Memory ทำหน้าที่เหมือนกระดาษทดที่ CPU ใช้อ่านเขียนข้อมูลชั่วคราว'},
+{n:17,cat:'B01',q:'Program Memory (ROM) มีคุณสมบัติหลักอย่างไร?',
+ opts:['เก็บตัวแปรชั่วคราว ข้อมูลหายเมื่อไฟดับ','เก็บ Machine Code ถาวร แม้ไม่มีไฟเลี้ยง','เชื่อมต่อกับ ALU โดยตรง','เป็นบัสระบบคอยรับส่งข้อมูล'],ans:1,
+ exp:'ROM เก็บ Machine Code (ภาษาเครื่อง) ไว้ถาวร ข้อมูลไม่หายแม้ปิดไฟ จนกว่าจะเขียนทับด้วยกระบวนการพิเศษ เช่น Flash Programming'},
+{n:18,cat:'B01',q:'สถาปัตยกรรม Von Neumann มีลักษณะเด่นอย่างไร?',
+ opts:['รวม Data Memory และ Program Memory ไว้ในพื้นที่เดียวกัน ใช้บัสร่วมกัน','แยก RAM กับ ROM เด็ดขาด บัสแยกกัน','CPU อ่านคำสั่งและข้อมูลพร้อมกันได้','ห้ามเก็บตัวแปรใน RAM'],ans:0,
+ exp:'Von Neumann รวม Data Memory และ Program Memory ไว้ในกลุ่มเดียว ใช้ Data Bus และ Address Bus ชุดเดียว ข้อดีคือเรียบง่าย ข้อเสียคือเกิด Bottleneck'},
+{n:19,cat:'B01',q:'สถาปัตยกรรม Harvard ต่างจาก Von Neumann อย่างไร?',
+ opts:['Harvard ใช้บัสร่วมกัน ง่ายกว่า','Harvard แยกบัสของ Program Memory กับ Data Memory ทำให้อ่านคำสั่งและข้อมูลพร้อมกันได้','Harvard ห้ามเขียน RAM','Von Neumann เร็วกว่า Harvard เสมอ'],ans:1,
+ exp:'Harvard แยก Bus ออกเป็น 2 ชุดอิสระ สำหรับ ROM และ RAM ทำให้ CPU ทำงานคู่ขนาน (Parallel) ได้ จึงเร็วกว่า Von Neumann'},
+{n:20,cat:'B01',q:'ข้อใดเป็นข้อเสียของสถาปัตยกรรม Von Neumann?',
+ opts:['ออกแบบยากและซับซ้อน','เกิด Von Neumann Bottleneck เพราะบัสข้อมูลและคำสั่งแย่งกันใช้','ไม่รองรับ RAM','ใช้ได้เฉพาะกับ RISC CPU'],ans:1,
+ exp:'เนื่องจากบัสเป็นชุดเดียว CPU ไม่สามารถอ่านคำสั่ง (Fetch) และรับส่งข้อมูล (Data Access) พร้อมกันได้ เกิดคอขวดที่เรียกว่า Von Neumann Bottleneck'},
+{n:21,cat:'B01',q:'MCU ส่วนใหญ่ใช้สถาปัตยกรรมแบบใด?',
+ opts:['Von Neumann เท่านั้น','Harvard หรือ Modified Harvard','CISC เสมอ','ไม่มีสถาปัตยกรรมที่แน่นอน'],ans:1,
+ exp:'MCU ส่วนใหญ่ (รวมถึง RISC-V MCU) ใช้สถาปัตยกรรม Harvard หรือ Modified Harvard เพื่อประสิทธิภาพสูงในงานฝังตัว'},
+{n:22,cat:'B01',q:'Machine Code คืออะไร?',
+ opts:['โค้ดภาษา C ที่เขียนโดยโปรแกรมเมอร์','ชุดตัวเลขฐานสอง (Binary) ที่ CPU เข้าใจและประมวลผลได้โดยตรง','คำสั่ง Assembly ที่มนุษย์อ่านได้','ไฟล์ .exe บน Windows'],ans:1,
+ exp:'Machine Code คือชุดคำสั่งเป็นตัวเลขฐานสอง (0 และ 1) ที่ CPU สามารถอ่านและทำงานตามได้โดยตรง โดยถูกเก็บไว้ใน Program Memory'},
+{n:23,cat:'B01',q:'ในกระบวนการพัฒนาซอฟต์แวร์ ขั้นตอนใดแปลงภาษา C เป็น Machine Code?',
+ opts:['Linker','Assembler','Compiler','Debugger'],ans:2,
+ exp:'Compiler ทำหน้าที่แปลงภาษาระดับสูง (เช่น C) ให้กลายเป็น Machine Code ที่ CPU เข้าใจ'},
+{n:24,cat:'B01',q:'Volatile Memory หมายถึงอะไร?',
+ opts:['หน่วยความจำที่เก็บข้อมูลถาวร','หน่วยความจำที่ข้อมูลสูญหายเมื่อไม่มีไฟเลี้ยง','หน่วยความจำที่อ่านได้อย่างเดียว','หน่วยความจำแบบ Serial Access'],ans:1,
+ exp:'Volatile = ระเหยได้ หมายถึงหน่วยความจำที่ข้อมูลหายเมื่อไฟดับ เช่น RAM ส่วน Non-volatile เช่น ROM, Flash ข้อมูลไม่หาย'},
+{n:25,cat:'B01',q:'Non-volatile Memory มีตัวอย่างอะไรบ้าง?',
+ opts:['SRAM, DRAM','ROM, Flash Memory, EEPROM','Register File','Cache L1, L2'],ans:1,
+ exp:'ROM, Flash, EEPROM เป็น Non-volatile Memory ที่เก็บข้อมูลได้แม้ไม่มีไฟเลี้ยง เหมาะเก็บโปรแกรมและค่าคงที่'},
+
+// ===== BASIC-02: System Buses (26-38) =====
+{n:26,cat:'B02',q:'ระบบบัส (System Bus) แบ่งเป็น 3 ประเภทหลักคืออะไร?',
+ opts:['Input Bus, Output Bus, Control Bus','Address Bus, Data Bus, Control Bus','Power Bus, Instruction Bus, Peripheral Bus','Memory Bus, CPU Bus, Device Bus'],ans:1,
+ exp:'System Bus มี 3 ประเภท: Address Bus (ระบุตำแหน่ง), Data Bus (ส่งข้อมูล), Control Bus (สัญญาณควบคุม เช่น RD, WR, CE)'},
+{n:27,cat:'B02',q:'Address Bus มีทิศทางการทำงานอย่างไร?',
+ opts:['สองทิศทาง (Bidirectional)','ทิศทางเดียวจาก CPU ออกไป (Unidirectional)','ทิศทางเดียวจาก Memory เข้า CPU','ไม่มีทิศทาง'],ans:1,
+ exp:'Address Bus เป็น Unidirectional ส่งจาก CPU ออกไปยัง Memory และ I/O เท่านั้น เพื่อระบุตำแหน่งที่ต้องการเข้าถึง'},
+{n:28,cat:'B02',q:'Data Bus ระหว่าง CPU กับ RAM มีลักษณะทิศทางอย่างไร?',
+ opts:['ทิศทางเดียวจาก CPU ไป RAM','ทิศทางเดียวจาก RAM มา CPU','สองทิศทาง (Bidirectional) ทั้งอ่านและเขียน','ไม่มี Data Bus เชื่อมต่อ'],ans:2,
+ exp:'Data Bus ระหว่าง CPU กับ RAM เป็น Bidirectional เพราะ CPU ต้องทั้งอ่าน (Read) และเขียน (Write) ข้อมูลใน RAM'},
+{n:29,cat:'B02',q:'Data Bus ระหว่าง CPU กับ ROM มีลักษณะทิศทางอย่างไร?',
+ opts:['สองทิศทาง','ทิศทางเดียว จาก ROM เข้า CPU (Read-Only)','ทิศทางเดียว จาก CPU ไป ROM','ไม่มีข้อมูลไหลผ่าน'],ans:1,
+ exp:'ROM เป็น Read-Only ดังนั้น Data Bus จาก ROM ไหลเข้า CPU ทิศทางเดียว (เพื่ออ่านคำสั่ง/Instruction)'},
+{n:30,cat:'B02',q:'Control Bus ประกอบด้วยสัญญาณหลักอะไรบ้าง?',
+ opts:['a0-a15, d0-d7','RD (Read), WR (Write), CE/CS (Chip Enable/Select)','VCC, GND, CLK','TX, RX, SCL, SDA'],ans:1,
+ exp:'Control Bus มีสัญญาณหลัก: RD (อ่าน), WR (เขียน), CE/CS (เลือกชิป) ซึ่งควบคุมการทำงานของ Memory และ I/O'},
+{n:31,cat:'B02',q:'สัญญาณ Active Low หมายความว่าอย่างไร?',
+ opts:['Logic 1 = เปิดทำงาน','Logic 0 = เปิดทำงาน, Logic 1 = ปิดทำงาน','ต้องมีแรงดัน 5V ขึ้นไป','ทำงานเฉพาะตอนไฟดับ'],ans:1,
+ exp:'Active Low: สัญญาณจะทำงาน (Active) เมื่อเป็น Logic 0 (Low) และหยุดทำงานเมื่อเป็น Logic 1 มักเขียนด้วยเส้นบนชื่อสัญญาณ'},
+{n:32,cat:'B02',q:'เมื่อ CPU ต้องการเขียนข้อมูลลง RAM ขา WR และ CE ต้องมีสถานะอย่างไร?',
+ opts:['WR = 1, CE = 1','WR = 0, CE = 0','WR = 0, CE = 1','WR = 1, CE = 0'],ans:1,
+ exp:'ทั้ง WR และ CE ทำงานแบบ Active Low ดังนั้นต้องเป็น Logic 0 ทั้งคู่ จึงจะอนุญาตให้เขียนข้อมูลลง RAM'},
+{n:33,cat:'B02',q:'เมื่อ CPU ต้องการอ่านข้อมูลจาก RAM ขา RD และ CE ต้องมีสถานะอย่างไร?',
+ opts:['RD = 0, CE = 0','RD = 1, CE = 0','RD = 0, CE = 1','RD = 1, CE = 1'],ans:0,
+ exp:'ขา RD และ CE ต้องเป็น Logic 0 (Active Low) ทั้งคู่เพื่อเปิดชิปและอนุญาตการอ่านข้อมูล'},
+{n:34,cat:'B02',q:'ขั้นตอนแรกของ Instruction Fetch คืออะไร?',
+ opts:['CPU ส่งสัญญาณ RD ไป ROM','CPU กำหนด Address ผ่าน Address Bus','ข้อมูลไหลจาก ROM เข้า CPU','CPU เปลี่ยน Data Bus เป็น High Impedance'],ans:1,
+ exp:'ลำดับ Instruction Fetch: 1) CPU กำหนด Address → 2) เปิด CE → 3) ส่งสัญญาณ RD → 4) รับคำสั่งจาก Data Bus'},
+{n:35,cat:'B02',q:'ถ้า Address Bus มีขนาด 16 บิต CPU จะสามารถระบุตำแหน่งได้สูงสุดกี่ตำแหน่ง?',
+ opts:['16 ตำแหน่ง','256 ตำแหน่ง','32,768 ตำแหน่ง','65,536 ตำแหน่ง'],ans:3,
+ exp:'Address Bus 16 บิต → 2¹⁶ = 65,536 ตำแหน่ง (64 KB address space) ตั้งแต่ 0x0000 ถึง 0xFFFF'},
+{n:36,cat:'B02',q:'ถ้า Data Bus มีขนาด 8 บิต CPU สามารถอ่าน/เขียนข้อมูลได้ครั้งละกี่บิต?',
+ opts:['1 บิต','4 บิต','8 บิต','16 บิต'],ans:2,
+ exp:'ขนาด Data Bus กำหนดจำนวนบิตที่ส่งได้ในแต่ละรอบ Data Bus 8 บิต = ส่งข้อมูลได้ครั้งละ 8 บิต (1 ไบต์)'},
+{n:37,cat:'B02',q:'ทำไมต้องมี Address Decoder ในระบบบัส?',
+ opts:['เร่งความเร็ว ALU','ป้องกัน Data Collision โดยเปิดอุปกรณ์ทีละตัว','แปลงเลขฐาน','ระบายความร้อน CPU'],ans:1,
+ exp:'Address Decoder เลือกเปิด CE ของอุปกรณ์เพียงตัวเดียวในเวลาหนึ่งๆ ป้องกันไม่ให้หลายอุปกรณ์ส่งข้อมูลชนกันบน Data Bus'},
+{n:38,cat:'B02',q:'High Impedance (Hi-Z) บน Data Bus หมายความว่าอย่างไร?',
+ opts:['สัญญาณเป็น Logic 1 ตลอด','สัญญาณเป็น Logic 0 ตลอด','อุปกรณ์ตัดขาดออกจากบัส ไม่ส่งสัญญาณ','บัสเกิดไฟฟ้าลัดวงจร'],ans:2,
+ exp:'High Impedance (Hi-Z) คือสถานะที่อุปกรณ์ตัดขาดจากบัส ไม่ส่งทั้ง Logic 0 หรือ 1 ทำให้อุปกรณ์อื่นใช้บัสได้'},
+
+// ===== BASIC-03: Data and Memory (39-51) =====
+{n:39,cat:'B03',q:'ระบบเลขฐานใดที่ไม่นิยมใช้ในงานระบบฝังตัว?',
+ opts:['ฐาน 2 (Binary)','ฐาน 8 (Octal)','ฐาน 10 (Decimal)','ฐาน 16 (Hexadecimal)'],ans:1,
+ exp:'ในงาน Embedded ใช้ฐาน 2 (สถานะบิต), ฐาน 10 (แสดงผล), ฐาน 16 (ระบุ Address/Machine Code) ส่วนฐาน 8 (Octal) แทบไม่ใช้'},
+{n:40,cat:'B03',q:'ข้อมูลขนาด n บิต สร้างค่าที่แตกต่างกันได้สูงสุดเท่าไหร่?',
+ opts:['n²','2n','2ⁿ','nⁿ'],ans:2,
+ exp:'สูตรสำคัญ: n บิต → 2ⁿ ค่าที่เป็นไปได้ เช่น 4 บิต = 2⁴ = 16 ค่า, 8 บิต = 2⁸ = 256 ค่า'},
+{n:41,cat:'B03',q:'1 Byte มีกี่ Bit?',
+ opts:['4 Bit','8 Bit','16 Bit','32 Bit'],ans:1,
+ exp:'1 Byte = 8 Bits เป็นหน่วยพื้นฐานของข้อมูล ช่วยให้จำง่าย: 1 Byte สร้างค่าได้ 2⁸ = 256 ค่า'},
+{n:42,cat:'B03',q:'LSB ย่อมาจากอะไร?',
+ opts:['Least Significant Byte','Least Significant Bit','Last Sequential Bit','Low Speed Bus'],ans:1,
+ exp:'LSB = Least Significant Bit คือบิตขวาสุดที่มีค่านัยสำคัญต่ำสุด (ตำแหน่ง bit 0)'},
+{n:43,cat:'B03',q:'MSB ย่อมาจากอะไร?',
+ opts:['Most Sequential Byte','Memory System Bus','Most Significant Bit','Main Storage Buffer'],ans:2,
+ exp:'MSB = Most Significant Bit คือบิตซ้ายสุดที่มีค่านัยสำคัญสูงสุด เช่น ใน 8-bit data จะเป็นตำแหน่ง bit 7'},
+{n:44,cat:'B03',q:'ตัวเลข 0xFF ในเลขฐานสิบหกมีค่าเท่าไหร่ในฐานสิบ?',
+ opts:['15','127','255','256'],ans:2,
+ exp:'0xFF = 15×16 + 15 = 240 + 15 = 255 ในฐานสอง = 11111111 (8 บิต) เป็นค่าสูงสุดของข้อมูลขนาด 1 ไบต์'},
+{n:45,cat:'B03',q:'ตัวเลข 0x0A ในฐานสิบหกมีค่าเท่าไหร่ในฐานสิบ?',
+ opts:['8','10','12','16'],ans:1,
+ exp:'0x0A: A ในฐาน 16 = 10 ในฐาน 10 ดังนั้น 0x0A = 0×16 + 10 = 10'},
+{n:46,cat:'B03',q:'ข้อมูล 4 บิต สามารถแทนค่าจำนวนเต็มไม่มีเครื่องหมายได้ช่วงใด?',
+ opts:['0 ถึง 7','0 ถึง 15','0 ถึง 31','0 ถึง 255'],ans:1,
+ exp:'4 บิต → 2⁴ = 16 ค่า ตั้งแต่ 0000 (0) ถึง 1111 (15) จึงแทนค่า 0-15'},
+{n:47,cat:'B03',q:'1 Nibble มีขนาดเท่ากับกี่บิต?',
+ opts:['2 บิต','4 บิต','8 บิต','16 บิต'],ans:1,
+ exp:'1 Nibble = 4 Bits = ครึ่ง Byte สามารถแทนเลขฐาน 16 ได้ 1 หลัก (0-F)'},
+{n:48,cat:'B03',q:'ข้อมูลขนาด 16 บิต เรียกว่าอะไร?',
+ opts:['Byte','Nibble','Word (ในระบบ 16-bit)','Double Word'],ans:2,
+ exp:'ในระบบ 16-bit Word = 16 bits = 2 Bytes (หมายเหตุ: ขนาด Word ขึ้นอยู่กับสถาปัตยกรรม)'},
+{n:49,cat:'B03',q:'เลขฐานสอง 10110011 มีค่าเท่ากับกี่ในฐานสิบหก?',
+ opts:['0xA3','0xB3','0xC3','0xD3'],ans:1,
+ exp:'แบ่งเป็น 2 กลุ่ม: 1011 = B, 0011 = 3 → ดังนั้น 10110011₂ = 0xB3'},
+{n:50,cat:'B03',q:'ข้อมูลขนาด 32 บิต สามารถแทนค่าที่แตกต่างกันได้กี่ค่า?',
+ opts:['1,024','65,536','16,777,216','4,294,967,296'],ans:3,
+ exp:'32 บิต → 2³² = 4,294,967,296 ค่า (ประมาณ 4.3 พันล้าน)'},
+{n:51,cat:'B03',q:'คำนำหน้า "0x" ในการเขียนตัวเลข หมายถึงระบบเลขฐานอะไร?',
+ opts:['ฐาน 2 (Binary)','ฐาน 8 (Octal)','ฐาน 10 (Decimal)','ฐาน 16 (Hexadecimal)'],ans:3,
+ exp:'0x เป็นคำนำหน้ามาตรฐานของเลขฐานสิบหก (Hexadecimal) เช่น 0xFF, 0x8000'},
+
+// ===== BASIC-04: Address Decoder (52-64) =====
+{n:52,cat:'B04',q:'Address Decoder 2-to-4 ถ้า EN (Active Low) = 1 เอาต์พุต y0-y3 จะเป็นอย่างไร?',
+ opts:['เอาต์พุตทุกตัวเป็น Logic 1 (ไม่มีอุปกรณ์ถูกเลือก)','เอาต์พุตทุกตัวเป็น Logic 0','ขึ้นกับอินพุต A, B','เกิด High Impedance'],ans:0,
+ exp:'EN เป็น Active Low ดังนั้น EN = 1 (High) = ปิดการทำงาน เอาต์พุตทุกตัวจะเป็น 1 (ไม่เลือกอุปกรณ์ใดเลย)'},
+{n:53,cat:'B04',q:'Address Decoder 2-to-4 เมื่อ EN = 0 และอินพุต AB = 00 เอาต์พุตตัวใดจะเป็น Logic 0?',
+ opts:['y0','y1','y2','y3'],ans:0,
+ exp:'AB = 00 (ฐานสอง) = 0 (ฐานสิบ) → เลือก y0 ให้เป็น Logic 0 (Active) ส่วน y1-y3 จะเป็น Logic 1'},
+{n:54,cat:'B04',q:'ถ้าขา a15 และ a14 ของ CPU ต่อเป็นอินพุตของ Address Decoder เมื่อ a15=1, a14=0 จะเลือกเอาต์พุตตัวใด?',
+ opts:['y0','y1','y2','y3'],ans:2,
+ exp:'a15=1, a14=0 → AB = 10 (ฐานสอง) = 2 (ฐานสิบ) → เลือก y2'},
+{n:55,cat:'B04',q:'จากข้อ 54 Min Address ของ y2 คือค่าใด?',
+ opts:['0x0000','0x4000','0x8000','0xC000'],ans:2,
+ exp:'a15=1, a14=0, a13-a0 = ศูนย์ทั้งหมด → 1000 0000 0000 0000₂ = 0x8000'},
+{n:56,cat:'B04',q:'จากข้อ 54 Max Address ของ y2 คือค่าใด?',
+ opts:['0x7FFF','0x9FFF','0xBFFF','0xFFFF'],ans:2,
+ exp:'a15=1, a14=0, a13-a0 = หนึ่งทั้งหมด → 1011 1111 1111 1111₂ = 0xBFFF'},
+{n:57,cat:'B04',q:'เมื่อ a15=0, a14=0 เลือกเอาต์พุต y0 → Min Address คือเท่าไร?',
+ opts:['0x0000','0x4000','0x8000','0xC000'],ans:0,
+ exp:'a15=0, a14=0, a13-a0 = ศูนย์ทั้งหมด → 0000 0000 0000 0000₂ = 0x0000'},
+{n:58,cat:'B04',q:'เมื่อ a15=0, a14=1 เลือกเอาต์พุต y1 → Min Address คือเท่าไร?',
+ opts:['0x0000','0x4000','0x8000','0xC000'],ans:1,
+ exp:'a15=0, a14=1, a13-a0 = ศูนย์ทั้งหมด → 0100 0000 0000 0000₂ = 0x4000'},
+{n:59,cat:'B04',q:'เมื่อ a15=1, a14=1 เลือกเอาต์พุต y3 → Min Address คือเท่าไร?',
+ opts:['0x0000','0x4000','0x8000','0xC000'],ans:3,
+ exp:'a15=1, a14=1, a13-a0 = ศูนย์ทั้งหมด → 1100 0000 0000 0000₂ = 0xC000'},
+{n:60,cat:'B04',q:'ถ้าต้องการขยายจาก 4 กลุ่มเป็น 8 กลุ่ม ต้องทำอย่างไร?',
+ opts:['ขยาย Data Bus เป็น 16 บิต','เพิ่มอินพุต Decoder จาก 2 บิตเป็น 3 บิต (ใช้ a13, a14, a15)','ต่อ Pull-up Resistor เพิ่ม','เพิ่มความเร็ว Clock'],ans:1,
+ exp:'จาก 4 กลุ่ม (2²=4) เป็น 8 กลุ่ม (2³=8) ต้องเพิ่มอินพุตเป็น 3 บิต เช่น นำ a13 มาเป็นอินพุตเพิ่มจาก a14, a15'},
+{n:61,cat:'B04',q:'Address Decoder 3-to-8 ต้องใช้ Address บิตกี่บิตเป็นอินพุต?',
+ opts:['2 บิต','3 บิต','4 บิต','8 บิต'],ans:1,
+ exp:'3-to-8 Decoder ใช้ 3 บิตเป็นอินพุต สร้างเอาต์พุต 2³ = 8 ช่อง'},
+{n:62,cat:'B04',q:'ถ้าระบบมี Address Bus 16 บิต และใช้ 2 บิตบนสุด (a15, a14) เป็น Address Decoder แต่ละกลุ่มจะมี Address Space เท่าไร?',
+ opts:['8 KB','16 KB','32 KB','64 KB'],ans:1,
+ exp:'บิตที่เหลือ 14 บิต → 2¹⁴ = 16,384 ตำแหน่ง = 16 KB ต่อกลุ่ม'},
+{n:63,cat:'B04',q:'ข้อใดอธิบายหน้าที่ของขา CS (Chip Select) ได้ถูกต้อง?',
+ opts:['เลือกความเร็วสัญญาณนาฬิกา','เลือกเปิดหรือปิดการทำงานของชิปนั้นๆ','เลือกขนาด Data Bus','เลือกโหมดการทำงาน CISC หรือ RISC'],ans:1,
+ exp:'CS (Chip Select) หรือ CE (Chip Enable) ทำหน้าที่เปิด/ปิดการทำงานของชิป เมื่อ CS = 0 (Active Low) ชิปจะเปิดทำงาน'},
+{n:64,cat:'B04',q:'ถ้า Address Decoder เลือก ROM ที่ y0 (Address 0x0000-0x3FFF) จะเก็บอะไร?',
+ opts:['ตัวแปรชั่วคราว','โปรแกรม Machine Code','ข้อมูลจาก Sensor','ไฟล์เพลง'],ans:1,
+ exp:'ROM มักถูกวางไว้ในช่วง Address แรกๆ (เช่น 0x0000-0x3FFF) เพื่อเก็บ Machine Code / Firmware ที่ CPU จะ Fetch มาทำงาน'},
+
+// ===== BASIC-05: CPU Families & ISA (65-77) =====
+{n:65,cat:'B05',q:'CPU ต่างจาก MCU (Microcontroller) อย่างไร?',
+ opts:['CPU มีราคาถูกกว่า MCU','CPU ต้องต่อ Memory ภายนอก ส่วน MCU รวม RAM/ROM/I/O ในชิปเดียว','MCU ต้องต่อ HDD ภายนอก','CPU ขนาดเล็กกว่า MCU'],ans:1,
+ exp:'CPU ต้องอาศัย Memory และ I/O ภายนอก เน้นประมวลผลซับซ้อน ส่วน MCU รวมทุกอย่างในชิปเดียว เน้นงานควบคุมเฉพาะทาง'},
+{n:66,cat:'B05',q:'CISC ย่อมาจากอะไร?',
+ opts:['Central Instruction Set Computer','Complex Instruction Set Computer','Compact Integer System Controller','Common ISA Standard Chip'],ans:1,
+ exp:'CISC = Complex Instruction Set Computer สถาปัตยกรรมที่มีชุดคำสั่งซับซ้อนจำนวนมาก ใช้ใน x86 (Intel/AMD)'},
+{n:67,cat:'B05',q:'RISC ย่อมาจากอะไร?',
+ opts:['Random Instruction Set Computer','Reduced Instruction Set Computer','Real-time Integrated System Controller','Register ISA Standard Chip'],ans:1,
+ exp:'RISC = Reduced Instruction Set Computer สถาปัตยกรรมที่มีชุดคำสั่งน้อย เรียบง่าย ใช้ใน ARM และ RISC-V'},
+{n:68,cat:'B05',q:'CISC จับคู่กับตระกูล CPU ใด?',
+ opts:['ARM','RISC-V','x86 (Intel/AMD)','MIPS'],ans:2,
+ exp:'CISC เป็นสถาปัตยกรรมของตระกูล x86 ที่ใช้ใน PC/Laptop ของ Intel และ AMD'},
+{n:69,cat:'B05',q:'RISC จับคู่กับตระกูล CPU ใด?',
+ opts:['x86 เท่านั้น','ARM และ RISC-V','Z80','8086'],ans:1,
+ exp:'RISC ใช้ในตระกูล ARM (สมาร์ตโฟน, MCU) และ RISC-V (Open Source ISA)'},
+{n:70,cat:'B05',q:'ข้อดีที่สำคัญที่สุดของ RISC-V คืออะไร?',
+ opts:['ความเร็วสัญญาณนาฬิกาสูงสุด','เป็น Open Source ไม่ต้องเสียค่าลิขสิทธิ์','รองรับเฉพาะ macOS','ใช้ CISC แทน RISC'],ans:1,
+ exp:'RISC-V เป็น Open Source ISA ใครก็สามารถศึกษา วิจัย และผลิตชิปได้โดยไม่ต้องจ่ายค่า License'},
+{n:71,cat:'B05',q:'Modularity ของ RISC-V หมายถึงอะไร?',
+ opts:['รันโค้ด x86 ได้ทันที','เลือกใช้ Extensions ผสมตามความต้องการ','บังคับใช้ Address 64 บิตเสมอ','ตัด ALU ออกได้'],ans:1,
+ exp:'RISC-V เป็น Modular ISA ผู้ออกแบบเลือก Extension ตามงาน เช่น RV32I (Integer), M (Multiply), F (Float), C (Compressed)'},
+{n:72,cat:'B05',q:'RV32I หมายถึงอะไร?',
+ opts:['RISC-V 32-bit Integer Base ISA','RISC-V 32-bit I/O Module','Random Vector 32 Interface','Register Vector 32-bit Instruction'],ans:0,
+ exp:'RV32I = RISC-V 32-bit Integer Base Instruction Set เป็นชุดคำสั่งพื้นฐานที่ทุก RISC-V CPU ต้องมี'},
+{n:73,cat:'B05',q:'Extension "M" ใน RISC-V หมายถึงชุดคำสั่งอะไร?',
+ opts:['Memory Management','Multiplication and Division','MIDI Interface','Modular Architecture'],ans:1,
+ exp:'Extension M เพิ่มคำสั่งคูณ (MUL) และหาร (DIV) ให้กับ RISC-V ช่วยคำนวณทางคณิตศาสตร์ได้เร็วขึ้น'},
+{n:74,cat:'B05',q:'Extension "F" ใน RISC-V หมายถึงชุดคำสั่งอะไร?',
+ opts:['Flash Memory Control','Single-Precision Floating-Point','FIFO Buffer','Firmware Update'],ans:1,
+ exp:'Extension F เพิ่มคำสั่งคำนวณทศนิยม 32-bit (Single-Precision Float) ให้ RISC-V'},
+{n:75,cat:'B05',q:'ARM เป็น ISA ประเภทใด?',
+ opts:['Open Source เหมือน RISC-V','Proprietary (ลิขสิทธิ์เฉพาะ) ต้องจ่ายค่า License','สาธารณสมบัติ ใช้ได้ฟรี','ยกเลิกการใช้งานแล้ว'],ans:1,
+ exp:'ARM เป็น Proprietary ISA ของบริษัท ARM Holdings ผู้ผลิตต้องจ่ายค่า License จึงจะใช้ได้ ต่างจาก RISC-V ที่เป็น Open Source'},
+{n:76,cat:'B05',q:'ข้อใดเป็นตัวอย่าง MCU ตระกูล RISC-V?',
+ opts:['STM32 (ARM Cortex-M)','ATmega328 (AVR)','ESP32-C3 (RISC-V)','Intel Core i7 (x86)'],ans:2,
+ exp:'ESP32-C3 ของ Espressif เป็น MCU ที่ใช้แกนประมวลผล RISC-V ส่วน STM32 ใช้ ARM, ATmega ใช้ AVR, i7 ใช้ x86'},
+{n:77,cat:'B05',q:'ISA ย่อมาจากอะไร?',
+ opts:['Internal System Architecture','Instruction Set Architecture','Integrated Software Application','Input Signal Analyzer'],ans:1,
+ exp:'ISA = Instruction Set Architecture สถาปัตยกรรมชุดคำสั่ง ซึ่งกำหนดชุดคำสั่งที่ CPU เข้าใจ เช่น x86, ARM, RISC-V'},
+
+// ===== BASIC-06: Embedded Systems (78-89) =====
+{n:78,cat:'B06',q:'ข้อใด "ไม่ใช่" คุณลักษณะของระบบฝังตัว (Embedded System)?',
+ opts:['Dedicated Functionality','Constrained Resources','Abundant Resources (ทรัพยากรล้นเหลือ)','Real-Time Operation'],ans:2,
+ exp:'Embedded System มีทรัพยากรจำกัด (Constrained Resources) ไม่ใช่ล้นเหลือ นี่คือข้อแตกต่างหลักจากคอมพิวเตอร์ทั่วไป'},
+{n:79,cat:'B06',q:'Real-Time Operation หมายความว่าอย่างไร?',
+ opts:['ต้องเชื่อมต่ออินเทอร์เน็ตตลอด','ต้องประมวลผลเสร็จภายใน Time Frame ที่กำหนด','ต้องใช้ CPU ระดับ GHz','ต้องทำงาน 24/7'],ans:1,
+ exp:'Real-Time ≠ เร็วที่สุด แต่ = ทำเสร็จทันเวลาที่กำหนด (Deadline) หากเกิน Deadline ถือว่าระบบล้มเหลว'},
+{n:80,cat:'B06',q:'Dedicated Functionality ในระบบฝังตัวหมายถึงอะไร?',
+ opts:['ทำได้ทุกอย่างเหมือน PC','ออกแบบมาทำงานเฉพาะอย่าง เช่น ควบคุมเครื่องซักผ้า','ต้องมี GUI ให้ผู้ใช้','รองรับเกม 3 มิติ'],ans:1,
+ exp:'ระบบฝังตัวออกแบบมาทำงานเฉพาะด้าน (Dedicated) เช่น ควบคุมเครื่องซักผ้า ระบบ ABS ในรถยนต์ ไม่ได้ทำงานทั่วไปแบบ PC'},
+{n:81,cat:'B06',q:'ข้อใดเป็นตัวอย่างของระบบฝังตัว?',
+ opts:['คอมพิวเตอร์ตั้งโต๊ะ','เครื่องเกมส์คอนโซล','ระบบควบคุมลิฟต์','เซิร์ฟเวอร์ในดาต้าเซ็นเตอร์'],ans:2,
+ exp:'ระบบควบคุมลิฟต์เป็น Embedded System — ทำงานเฉพาะทาง (ควบคุมมอเตอร์ ประตู ชั้น) มีทรัพยากรจำกัด ต้องทำงาน Real-Time'},
+{n:82,cat:'B06',q:'Constrained Resources ในระบบฝังตัวหมายถึงอะไร?',
+ opts:['มี RAM/ROM ขนาดใหญ่มาก','มี CPU ความเร็วสูง หลายแกน','มีข้อจำกัดด้าน RAM ROM ความเร็ว CPU และพลังงาน','มีหน่วยความจำไม่จำกัด'],ans:2,
+ exp:'Constrained Resources = ทรัพยากรจำกัด ทั้ง RAM (อาจแค่ KB), ROM (แค่ KB-MB), ความเร็ว CPU (แค่ MHz), และพลังงาน (ใช้แบตเตอรี่)'},
+{n:83,cat:'B06',q:'Integration ในบริบท Embedded System หมายถึงอะไร?',
+ opts:['การเชื่อมต่ออินเทอร์เน็ต','การทำงานร่วมกันอย่างสมบูรณ์ของฮาร์ดแวร์และเฟิร์มแวร์','การรวม Cloud Computing','การเพิ่ม RAM ภายนอก'],ans:1,
+ exp:'Integration = ฮาร์ดแวร์และซอฟต์แวร์ (Firmware) ถูกออกแบบให้ทำงานร่วมกันอย่างแน่นหนาเป็นระบบเดียว'},
+{n:84,cat:'B06',q:'Firmware คืออะไร?',
+ opts:['ฮาร์ดแวร์ชนิดพิเศษ','ซอฟต์แวร์ที่ฝังอยู่ใน ROM/Flash ของ MCU ควบคุมการทำงานของฮาร์ดแวร์โดยตรง','ระบบปฏิบัติการ Windows','ไดรเวอร์เครื่องพิมพ์'],ans:1,
+ exp:'Firmware คือซอฟต์แวร์ระดับต่ำที่ถูกเขียนลงใน ROM/Flash ของ MCU โดยตรง ทำหน้าที่ควบคุมฮาร์ดแวร์'},
+{n:85,cat:'B06',q:'ข้อใดเป็นข้อจำกัดด้านความปลอดภัยของระบบฝังตัว?',
+ opts:['Safety-Critical: ห้ามผิดพลาด เพราะอาจเป็นอันตรายต่อชีวิต','ต้องใช้ Windows 11 เท่านั้น','ห้ามเชื่อมต่อ Sensor','ต้องใช้ CPU Intel เท่านั้น'],ans:0,
+ exp:'ระบบฝังตัวบางอย่าง เช่น ระบบเบรก ABS, เครื่องมือแพทย์ เป็น Safety-Critical ที่ห้ามผิดพลาด เพราะอาจเป็นอันตรายต่อชีวิต'},
+{n:86,cat:'B06',q:'ระบบฝังตัวที่ต้องใช้พลังงานจากแบตเตอรี่ ต้องคำนึงถึงเรื่องใดเป็นพิเศษ?',
+ opts:['ความละเอียดจอภาพ','Low Power Consumption (การประหยัดพลังงาน)','ขนาดของ Hard Disk','ความเร็วอินเทอร์เน็ต'],ans:1,
+ exp:'ระบบฝังตัวที่ใช้แบตเตอรี่ต้องออกแบบให้กินไฟน้อย (Low Power) เช่น ใช้โหมด Sleep, ลด Clock Speed, เลือก MCU ประหยัดพลังงาน'},
+{n:87,cat:'B06',q:'ข้อใดเป็นคุณสมบัติ Reactive ของระบบฝังตัว?',
+ opts:['ทำงานตามกำหนดเวลาที่ตั้งไว้ล่วงหน้า','ตอบสนองต่อเหตุการณ์ภายนอก (Event/Interrupt) ทันที','รันโปรแกรมตามลำดับบรรทัด','ประมวลผลเป็นชุด (Batch Processing)'],ans:1,
+ exp:'Reactive = ระบบตอบสนองต่อสัญญาณภายนอก (เช่น Interrupt จาก Sensor) ได้ทันที ไม่ใช่รอรันตามลำดับ'},
+{n:88,cat:'B06',q:'MCU ที่ใช้ในระบบฝังตัวทั่วไปมีความเร็ว Clock อยู่ในระดับใด?',
+ opts:['Hz ถึง kHz','MHz (เช่น 8-240 MHz)','GHz (เช่น 3-5 GHz)','THz'],ans:1,
+ exp:'MCU ทั่วไปทำงานที่ระดับ MHz (เช่น ATmega 16 MHz, STM32 72-240 MHz) ต่างจาก CPU PC ที่ทำงานระดับ GHz'},
+{n:89,cat:'B06',q:'ข้อใดไม่ใช่ตัวอย่างการใช้งานระบบฝังตัว?',
+ opts:['เครื่องปรับอากาศอัจฉริยะ','Smart Watch','คอมพิวเตอร์เดสก์ท็อปสำหรับเล่นเกม','ระบบ Anti-lock Braking (ABS) ในรถยนต์'],ans:2,
+ exp:'คอมพิวเตอร์เดสก์ท็อปเป็น General Purpose Computer ไม่ใช่ Embedded System เพราะทำงานได้หลากหลาย ไม่ได้เจาะจงงานเดียว'},
+
+// ===== BASIC-07: RISC-V & Assembly (90-100) =====
+{n:90,cat:'B07',q:'Register ใน CPU มีคุณสมบัติอย่างไร?',
+ opts:['หน่วยความจำขนาดใหญ่ ราคาถูก','หน่วยความจำขนาดเล็ก เร็วที่สุด อยู่ใกล้ CPU มากที่สุด','เก็บข้อมูลถาวร','ทำหน้าที่เหมือน Hard Disk'],ans:1,
+ exp:'Register เป็นหน่วยความจำภายใน CPU ที่มีความเร็วสูงที่สุดในลำดับชั้น Memory แต่มีขนาดเล็กมาก ใช้พักตัวแปรสำหรับการคำนวณ'},
+{n:91,cat:'B07',q:'RISC-V RV32I มี General Purpose Register กี่ตัว?',
+ opts:['8 ตัว','16 ตัว','32 ตัว (x0-x31)','64 ตัว'],ans:2,
+ exp:'RISC-V RV32I มี 32 General Purpose Registers ชื่อ x0-x31 โดย x0 มีค่าเป็น 0 เสมอ (Hardwired Zero)'},
+{n:92,cat:'B07',q:'Register x0 ใน RISC-V มีค่าเป็นอะไรเสมอ?',
+ opts:['1','0 (Hardwired Zero)','ค่าล่าสุดที่เขียนลงไป','ค่า Program Counter'],ans:1,
+ exp:'x0 (zero) ใน RISC-V มีค่าเป็น 0 เสมอ ไม่สามารถเขียนค่าอื่นลงไปได้ ใช้เป็นแหล่งค่าศูนย์สำหรับคำสั่งต่างๆ'},
+{n:93,cat:'B07',q:'ข้อจำกัดสำคัญที่สุดของภาษา Assembly คืออะไร?',
+ opts:['ทำงานช้ากว่าภาษา C','เป็นภาษาเฉพาะ CPU ตระกูลหนึ่ง ย้ายข้ามตระกูลไม่ได้','ไม่สามารถจัดการตัวแปรได้','ต้องส่งผ่าน WiFi เท่านั้น'],ans:1,
+ exp:'Assembly เป็น CPU-specific ภาษาเฉพาะตระกูล เช่น RISC-V Assembly ใช้ได้เฉพาะ RISC-V CPU ย้ายไป ARM/x86 ไม่ได้โดยตรง'},
+{n:94,cat:'B07',q:'Assembly Language อยู่ในระดับใดของภาษาโปรแกรม?',
+ opts:['High-level Language','Low-level Language (ใกล้ชิดฮาร์ดแวร์)','Scripting Language','Markup Language'],ans:1,
+ exp:'Assembly เป็น Low-level Language อยู่ใกล้ Machine Code ที่สุด โปรแกรมเมอร์จัดการ Register และ Memory ได้โดยตรง'},
+{n:95,cat:'B07',q:'Assembler ทำหน้าที่อะไร?',
+ opts:['แปลง Machine Code กลับเป็น Assembly','แปลง Assembly Language เป็น Machine Code','รัน Machine Code','Debug โปรแกรม'],ans:1,
+ exp:'Assembler เป็นเครื่องมือที่แปลง Assembly Language (มนุษย์อ่านได้) ให้กลายเป็น Machine Code (CPU อ่านได้)'},
+{n:96,cat:'B07',q:'คำสั่ง "addi x5, x0, 10" ใน RISC-V Assembly ทำอะไร?',
+ opts:['ลบค่า 10 จาก x5','บวกค่า 10 กับ x0 แล้วเก็บผลลัพธ์ใน x5 (x5 = 0 + 10 = 10)','คูณ x5 ด้วย 10','เก็บ Address 10 ใน x0'],ans:1,
+ exp:'addi = add immediate: x5 = x0 + 10 เนื่องจาก x0 = 0 เสมอ ผลลัพธ์คือ x5 = 10 (ใช้โหลดค่าคงที่เข้า Register)'},
+{n:97,cat:'B07',q:'คำสั่ง "add x7, x5, x6" ใน RISC-V Assembly ทำอะไร?',
+ opts:['x5 = x7 + x6','x7 = x5 + x6','x6 = x5 + x7','x7 = x5 - x6'],ans:1,
+ exp:'add rd, rs1, rs2: rd = rs1 + rs2 ดังนั้น x7 = x5 + x6 ผลลัพธ์เก็บใน Register ปลายทาง (rd = x7)'},
+{n:98,cat:'B07',q:'Program Counter (PC) ใน RISC-V ทำหน้าที่อะไร?',
+ opts:['เก็บผลลัพธ์การคำนวณล่าสุด','ชี้ไปยัง Address ของคำสั่งถัดไปที่ CPU จะ Fetch','เก็บค่า Stack Pointer','นับจำนวนรอบ Clock'],ans:1,
+ exp:'Program Counter (PC) เก็บ Address ของคำสั่งถัดไปที่ CPU จะไป Fetch มาทำงาน หลังทำงานเสร็จแต่ละคำสั่ง PC จะเพิ่มค่า'},
+{n:99,cat:'B07',q:'ใน RISC-V ขนาดของคำสั่ง (Instruction) พื้นฐานคือกี่บิต?',
+ opts:['8 บิต','16 บิต','32 บิต','64 บิต'],ans:2,
+ exp:'RISC-V Base ISA (RV32I) มีคำสั่งขนาดคงที่ 32 บิต (4 ไบต์) ทำให้ Decode ง่าย (Extension C เพิ่มคำสั่ง 16 บิต)'},
+{n:100,cat:'B07',q:'ข้อใดเป็นข้อดีของ RISC-V ที่เหมาะสำหรับการเรียนการสอน?',
+ opts:['มีคำสั่งซับซ้อนมาก เหมาะฝึกแก้ปัญหาขั้นสูง','เป็น Open Source เรียบง่าย มีเอกสารเปิดเผย ใช้ศึกษาสถาปัตยกรรมได้อย่างอิสระ','ต้องซื้อ License จึงจะเข้าถึงเอกสาร','ใช้ได้เฉพาะในห้องปฏิบัติการที่ได้รับอนุญาต'],ans:1,
+ exp:'RISC-V เป็น Open Source มีเอกสาร ISA เปิดเผยให้ทุกคนเข้าถึงได้ฟรี ชุดคำสั่งเรียบง่าย เหมาะสำหรับการเรียนรู้สถาปัตยกรรมคอมพิวเตอร์'}
+];
+
+// ========== RENDERING ==========
+let answered = 0, correct = 0, wrong = 0;
+const state = new Array(questions.length).fill(null);
+
+function renderChips() {
+  const el = document.getElementById('filterChips');
+  let html = '<button class="chip active" onclick="filterCat(\'all\',this)">ทั้งหมด</button>';
+  categories.forEach(c => {
+    html += `<button class="chip" onclick="filterCat('${c.id}',this)">${c.name.split(':')[0]}</button>`;
+  });
+  el.innerHTML = html;
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  let html = '';
+  let currentCat = '';
+  questions.forEach((q, i) => {
+    if (q.cat !== currentCat) {
+      currentCat = q.cat;
+      const cat = categories.find(c => c.id === currentCat);
+      html += `<div class="category-label cat-${currentCat}" style="background:${cat.color}15;border-left-color:${cat.color};color:${cat.color}">${cat.name}</div>`;
+    }
+    const letters = ['ก','ข','ค','ง'];
+    html += `<div class="q-card" id="qcard${i}" data-cat="${q.cat}">
+      <div class="q-head">
+        <span class="q-num">${q.n}</span>
+        <span class="q-text">${q.q}</span>
+      </div>
+      <div class="q-options">
+        ${q.opts.map((o, j) => `<button class="opt-btn" id="opt${i}_${j}" onclick="selectAnswer(${i},${j})">
+          <span class="opt-letter">${letters[j]}</span>
+          <span>${o}</span>
+        </button>`).join('')}
+      </div>
+      <div class="explanation" id="exp${i}">
+        <span class="exp-tag" id="expTag${i}"></span><br>
+        <b>เฉลย: ${letters[q.ans]}.</b> ${q.exp}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function selectAnswer(qi, oi) {
+  if (state[qi] !== null) return;
+  state[qi] = oi;
+  const q = questions[qi];
+  const isCorrect = oi === q.ans;
+
+  // Disable all options
+  q.opts.forEach((_, j) => {
+    document.getElementById(`opt${qi}_${j}`).classList.add('disabled');
+  });
+
+  if (isCorrect) {
+    document.getElementById(`opt${qi}_${oi}`).classList.add('selected-correct');
+    document.getElementById(`qcard${qi}`).classList.add('answered-correct');
+    document.getElementById(`expTag${qi}`).textContent = '✓ ถูกต้อง';
+    document.getElementById(`expTag${qi}`).classList.add('right');
+    correct++;
+  } else {
+    document.getElementById(`opt${qi}_${oi}`).classList.add('selected-wrong');
+    document.getElementById(`opt${qi}_${q.ans}`).classList.add('show-correct');
+    document.getElementById(`qcard${qi}`).classList.add('answered-wrong');
+    document.getElementById(`expTag${qi}`).textContent = '✗ ไม่ถูกต้อง';
+    document.getElementById(`expTag${qi}`).classList.add('wrong');
+    wrong++;
+  }
+
+  document.getElementById(`exp${qi}`).classList.add('show');
+  answered++;
+  updateScore();
+
+  if (answered === questions.length) showSummary();
+}
+
+function updateScore() {
+  document.getElementById('answered').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('pctScore').textContent = answered > 0 ? Math.round(correct / answered * 100) + '%' : '0%';
+}
+
+function showAll() {
+  questions.forEach((q, i) => {
+    if (state[i] === null) {
+      state[i] = -1;
+      q.opts.forEach((_, j) => {
+        document.getElementById(`opt${i}_${j}`).classList.add('disabled');
+      });
+      document.getElementById(`opt${i}_${q.ans}`).classList.add('show-correct');
+      document.getElementById(`expTag${i}`).textContent = 'เฉลย';
+      document.getElementById(`expTag${i}`).classList.add('right');
+      document.getElementById(`exp${i}`).classList.add('show');
+    }
+  });
+}
+
+function resetAll() {
+  answered = 0; correct = 0; wrong = 0;
+  state.fill(null);
+  questions.forEach((q, i) => {
+    const card = document.getElementById(`qcard${i}`);
+    card.classList.remove('answered-correct', 'answered-wrong');
+    q.opts.forEach((_, j) => {
+      const btn = document.getElementById(`opt${i}_${j}`);
+      btn.classList.remove('disabled', 'selected-correct', 'selected-wrong', 'show-correct');
+    });
+    document.getElementById(`exp${i}`).classList.remove('show');
+    document.getElementById(`expTag${i}`).textContent = '';
+    document.getElementById(`expTag${i}`).classList.remove('right', 'wrong');
+  });
+  document.getElementById('summaryBox').classList.remove('show');
+  updateScore();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.q-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+  document.querySelectorAll('[class^="category-label"]').forEach(label => {
+    if (cat === 'all') { label.style.display = ''; return; }
+    const catId = categories.find(c => c.name === label.textContent)?.id;
+    label.style.display = (catId === cat) ? '' : 'none';
+  });
+}
+
+function showSummary() {
+  const box = document.getElementById('summaryBox');
+  box.classList.add('show');
+  document.getElementById('finalScore').textContent = correct + ' / ' + questions.length;
+  const bd = document.getElementById('breakdownArea');
+  let html = '';
+  categories.forEach(cat => {
+    const qs = questions.filter(q => q.cat === cat.id);
+    const c = qs.filter((q, i) => {
+      const idx = questions.indexOf(q);
+      return state[idx] === q.ans;
+    }).length;
+    html += `<div class="bd-item"><b style="color:${cat.color}">${c}/${qs.length}</b>${cat.name.split(':')[0]}</div>`;
+  });
+  bd.innerHTML = html;
+}
+
+function scrollToSummary() {
+  if (answered < questions.length) {
+    if (!confirm('ยังตอบไม่ครบ ต้องการดูสรุปเลยหรือไม่?')) return;
+  }
+  showSummary();
+  document.getElementById('summaryBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Initialize
+renderChips();
+renderQuiz();
+</script>
+</body>
+</html>
