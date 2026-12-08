@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>INC354 แบบฝึก Final</title>
-<meta name="claude:search" content="แบบฝึกหัดเตรียมสอบ Final วิชา INC354 มีสามชุด: ปรนัย เติมคำ และเขียนตอบ, ข้อสอบจำลอง 60 ข้อแบบเลือกหลายคำตอบและจับคู่, และข้อใหม่แนวเดียวกัน ครอบคลุม OEE, Lean, PLC web server, socket, HTTPS, real-time, IIoT, หุ่นยนต์, motion control, BOM, Fishbone และ Muda กดเลือกคำตอบปรนัยแล้วตรวจทันที พิมพ์คำตอบเติมคำและข้อเขียนลงช่อง แล้วดูเฉลยพร้อมคำอธิบายทีละข้อ เหมือนชุดข้อสอบจำลองหรือ worksheet.">
+<meta name="claude:search" content="แบบฝึกหัดเตรียมสอบ Final วิชา INC354 มีสามชุด: ปรนัย เติมคำ และเขียนตอบ, ข้อสอบจำลอง 60 ข้อแบบเลือกหลายคำตอบและจับคู่, ข้อใหม่แนวเดียวกัน และชุดภาษาอังกฤษ 60 ข้อ ครอบคลุม OEE, Lean, PLC web server, socket, HTTPS, real-time, IIoT, หุ่นยนต์, motion control, BOM, Fishbone และ Muda กดเลือกคำตอบปรนัยแล้วตรวจทันที พิมพ์คำตอบเติมคำและข้อเขียนลงช่อง แล้วดูเฉลยพร้อมคำอธิบายทีละข้อ เหมือนชุดข้อสอบจำลองหรือ worksheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -83,10 +83,10 @@ footer{color:var(--mute);padding:30px 0 50px;font-size:15px}
 <body>
 <header class="wrap">
 <h1>INC354 แบบฝึกเตรียมสอบ Final</h1>
-<p>ชุดที่ 1: ปรนัย 40 · เติมคำ 12 · เขียนตอบ 6 — ชุดที่ 2: ข้อสอบจำลอง 60 ข้อ — ชุดที่ 3: ข้อใหม่แนวเดียวกัน 23 ข้อ — ปรนัยกดเลือกได้ เติมคำและข้อเขียนพิมพ์ตอบได้ คำตอบบันทึกไว้ในเครื่องนี้</p>
+<p>ชุดที่ 1: ปรนัย 40 · เติมคำ 12 · เขียนตอบ 6 — ชุดที่ 2: ข้อสอบจำลอง 60 ข้อ — ชุดที่ 3: ข้อใหม่แนวเดียวกัน 23 ข้อ — ชุดที่ 4: ภาษาอังกฤษ 60 ข้อ — ปรนัยกดเลือกได้ เติมคำและข้อเขียนพิมพ์ตอบได้ คำตอบบันทึกไว้ในเครื่องนี้</p>
 </header>
 <nav class="bar"><div class="wrap">
-<a href="#mcq">ปรนัย</a><a href="#fill">เติมคำ</a><a href="#bom">BOM</a><a href="#fish">Fishbone</a><a href="#lean">Lean</a><a href="#set2">ชุด 60 ข้อ</a><a href="#set3">ข้อใหม่ 23 ข้อ</a>
+<a href="#mcq">ปรนัย</a><a href="#fill">เติมคำ</a><a href="#bom">BOM</a><a href="#fish">Fishbone</a><a href="#lean">Lean</a><a href="#set2">ชุด 60 ข้อ</a><a href="#set3">ข้อใหม่ 23 ข้อ</a><a href="#set4">English 60</a>
 <button id="tg" type="button">แสดงเฉลยทั้งหมด</button><button id="rs" type="button" class="rs">ล้างคำตอบ เริ่มใหม่</button>
 </div></nav>
 <main class="wrap" id="main"></main>
@@ -417,6 +417,92 @@ const N=[
 ]}
 ];
 
+const E=[
+{h:"ROI, TQM, SOP & OEE",qs:[
+{t:"s",q:"A packaging cell costs 500,000 THB. It saves 200,000 THB per year in labour but adds 50,000 THB per year in operating cost. What is the payback period?",o:["2.5 years","3.33 years","4 years","10 years"],a:1,e:"Net saving = 200,000 − 50,000 = 150,000 THB/yr → Payback = 500,000 ÷ 150,000 = 3.33 ปี (ต้องหักค่าเดินระบบก่อน)"},
+{t:"s",q:"Planned production time is 600 min and run time is 540 min. Ideal cycle time is 0.5 min/part, total count is 1,000 parts and good count is 950 parts. What is the OEE?",o:["79.2%","85.5%","90.0%","95.0%"],a:0,e:"A = 540/600 = 0.90 · P = (0.5 × 1000)/540 = 0.926 · Q = 950/1000 = 0.95 → OEE = 0.792. ทางลัด: good × ideal ÷ planned = 950 × 0.5 ÷ 600 = 0.792"},
+{t:"p",q:"Match each loss to the OEE factor it reduces.",it:["Material jams cause frequent 2-second micro-stops","A 30-minute changeover during planned production time","Parts scrapped during machine warm-up"],o:["Availability","Performance","Quality","Not part of OEE"],a:[1,0,2],e:"Micro-stops / reduced speed → Performance · changeover/breakdown ในเวลาวางแผนผลิต → Availability · startup rejects → Quality"},
+{t:"m",q:"Which are core principles of Total Quality Management (TQM)? (choose 2)",o:["Customer focus","Quality is the job of the QC department only","Continuous improvement using the PDCA cycle","Inspect only at the end of the line","Reduce training to save cost"],a:[0,2],e:"TQM = ทุกคนมีส่วนร่วม เน้นลูกค้า ปรับปรุงต่อเนื่องด้วย PDCA ไม่ใช่ให้ QC ตรวจปลายทางอย่างเดียว"},
+{t:"s",q:"What is the best reason to write an SOP before automating a manual task?",o:["It defines a stable, repeatable method that can be programmed","It increases inventory between stations","It replaces the need to measure OEE","It removes the need for maintenance"],a:0,e:"SOP (Standard Operating Procedure) ทำให้วิธีทำงานนิ่งและทำซ้ำได้ จึงเขียนโปรแกรมให้เครื่องทำตามได้ — standardize ก่อน automate"}
+]},
+{h:"Lean Automation",qs:[
+{t:"s",q:"A shift has 480 min with 60 min of breaks. Customer demand is 210 units per shift. What is the takt time?",o:["120 s/unit","137 s/unit","100 s/unit","60 s/unit"],a:0,e:"Net time = 480 − 60 = 420 min = 25,200 s → Takt = 25,200 ÷ 210 = 120 s/unit (ใช้เวลาสุทธิ ไม่ใช่ 480)"},
+{t:"p",q:"Match each Lean term to its description.",it:["Jidoka","Poka-yoke","Andon"],o:["Visual or audible signal that calls for help","Machine stops automatically when an abnormality occurs","Device that prevents or detects a mistake","Levelling the production mix"],a:[1,2,0],e:"Jidoka = หยุดเองเมื่อผิดปกติ · Poka-yoke = กันความผิดพลาด · Andon = ไฟ/เสียงเรียกคน · Heijunka = เกลี่ยการผลิต"},
+{t:"m",q:"Why should a process be made Lean before it is automated? (choose 2)",o:["To avoid automating waste","Simpler, standardised processes need cheaper and more reliable automation","Robots work best when the process is unstable","To create larger WIP buffers","Automation removes the need for any standard"],a:[0,1],e:"Automate waste = เสียเร็วขึ้น และกระบวนการที่ง่าย นิ่ง ทำให้ลงทุน automation น้อยลงและเชื่อถือได้มากขึ้น"},
+{t:"s",q:"Low-cost automation (Karakuri) mainly relies on:",o:["Gravity, springs, levers and simple mechanisms","Six-axis robots with vision","Cloud AI scheduling","Large work-in-process stock"],a:0,e:"Karakuri / low-cost automation ใช้กลไกง่ายๆ ไม่ใช้ไฟฟ้าหรือใช้น้อย ราคาถูก ดูแลง่าย"},
+{t:"s",q:"A line has three stations with cycle times of 50 s, 65 s and 55 s. Takt time is 60 s. Which action addresses the problem directly?",o:["Reduce the cycle time of station 2 to 60 s or less","Speed up station 1","Add a larger buffer before station 3","No action, the average is below takt"],a:0,e:"Station 2 (65 s) > takt 60 s = คอขวด ต้องแก้ที่จุดนี้ (ตัด waste, automate งานย่อย, balance งาน) ค่าเฉลี่ยไม่มีความหมาย"}
+]},
+{h:"Web server for PLC",qs:[
+{t:"s",q:"When an engineer opens the PLC diagnostics page, which device acts as the HTTP client?",o:["The PLC CPU","The web browser","The Ethernet switch","The I/O module"],a:1,e:"Browser ส่ง request = client · PLC CPU ที่เปิด web server = server"},
+{t:"m",q:"Which tasks are typical functions of a PLC web server? (choose 3)",o:["View the diagnostics buffer","View module status","Read or modify tags the user is authorised for","Replace the hard-wired emergency stop","Guarantee 1 ms page updates"],a:[0,1,2],e:"Web server ใช้ตรวจติดตามและแก้ค่า tag ตามสิทธิ์ ไม่ใช่ระบบ safety และไม่ real-time"},
+{t:"s",q:"A user can read tag values on the PLC web page, but every write attempt is rejected. What is the most likely cause?",o:["The user account has no write permission","HTTPS is not working","Port 80 is closed","The PLC scan time is too long"],a:0,e:"อ่านได้แปลว่าการเชื่อมต่อใช้ได้ สิทธิ์เขียนแยกตามบัญชีผู้ใช้ของ PLC"},
+{t:"s",q:"Which is the best security practice for a PLC web server?",o:["Disable it when not needed; use HTTPS and individual user accounts","Expose it to the internet with the default password","Use plain HTTP for the login page","Share one administrator account among all staff"],a:0,e:"ปิดถ้าไม่ใช้ · HTTPS · บัญชีแยกและสิทธิ์น้อยที่สุด · อยู่หลัง firewall/VPN"},
+{t:"w",q:"A web page polls a PLC tag every 2 s. A sensor pulse lasts only 200 ms. Can the page reliably show every pulse? Explain and propose a fix.",k:["2","200"],ans:"No. The pulse (200 ms) is much shorter than the polling interval (2 s), so it can start and end between two reads and be missed. Fix: latch the pulse in the PLC (set a bit/counter, reset after it is read) or log events with time stamps.",e:"PLC เห็นพัลส์ (สแกนเร็ว) แต่เว็บดึงทุก 2 s อาจพลาด ต้อง latch/นับ/บันทึกไว้ใน PLC"}
+]},
+{h:"Socket for HTTP",qs:[
+{t:"s",q:"A TCP socket address is identified by:",o:["IP address + port number","MAC address + VLAN","Subnet mask + gateway","Domain name + URL path"],a:0,e:"Socket = IP + port (+ protocol) เช่น 192.168.0.1:80"},
+{t:"s",q:"After bind(), which server call marks the socket as passive so that it waits for incoming connections?",o:["accept()","listen()","connect()","send()"],a:1,e:"socket → bind → listen (รอ) → accept (รับ connection) · connect() เป็นของ client"},
+{t:"p",q:"Match each socket call to what it does.",it:["connect()","accept()","recv()"],o:["Client initiates a TCP connection to the server","Server takes a pending connection and gets a new socket","Reads incoming bytes from the connection","Releases the socket"],a:[0,1,2],e:"connect = client เริ่ม · accept = server รับ · recv = อ่านข้อมูล · close = ปิด"},
+{t:"s",q:"Which line is the first line of an HTTP response?",o:["GET /index.html HTTP/1.1","Host: plc.local","HTTP/1.1 200 OK","Content-Length: 512"],a:2,e:"Status line = version + status code + reason. 'GET ...' คือบรรทัดแรกของ request ส่วน Host/Content-Length เป็น header"},
+{t:"m",q:"Which statements about HTTP/1.1 are true? (choose 2)",o:["It is stateless","It normally runs over TCP","It uses UDP port 80","It always encrypts data","The server starts each exchange"],a:[0,1],e:"HTTP stateless (จำผู้ใช้ด้วย cookie) วิ่งบน TCP · ไม่เข้ารหัสเอง (ต้อง HTTPS) · client เป็นฝ่ายส่ง request ก่อน"}
+]},
+{h:"HTTP vs HTTPS",qs:[
+{t:"p",q:"Match each scheme to its default port.",it:["http://","https://"],o:["21","80","443","502"],a:[1,2],e:"HTTP 80 · HTTPS 443 · (21 = FTP, 502 = Modbus TCP)"},
+{t:"m",q:"Which properties does TLS provide once the server certificate is verified? (choose 3)",o:["Confidentiality","Higher throughput","Integrity","Server authentication","Automatic tag write rights","Lower latency"],a:[0,2,3],e:"TLS ให้ confidentiality, integrity, authentication แต่มี overhead (ไม่เร็วขึ้น) และไม่เกี่ยวกับสิทธิ์ผู้ใช้"},
+{t:"s",q:"Who issues and signs a trusted TLS certificate for a public web site?",o:["Certificate Authority (CA)","The user's ISP","The web browser","The DNS server"],a:0,e:"CA รับรองว่า public key ในใบรับรองเป็นของชื่อนั้นจริง"},
+{t:"s",q:"A browser shows a 'certificate name mismatch' warning. What does it mean?",o:["The host name in the URL is not covered by the certificate","Port 443 is blocked","The page uses HTTP instead of HTTPS","The server is overloaded"],a:0,e:"เบราว์เซอร์เทียบชื่อใน URL กับชื่อในใบรับรอง ถ้าไม่ตรงจะเตือน แม้ชี้เครื่องเดียวกัน"},
+{t:"s",q:"Which statement is FALSE?",o:["HTTPS encrypts HTTP headers and body","HTTPS hides the server's IP address from routers","HTTPS can run on a custom port such as 8443","HTTPS relies on TLS"],a:1,e:"Router ต้องเห็น IP ปลายทางเพื่อส่งแพ็กเก็ต TLS เข้ารหัสเฉพาะเนื้อหา HTTP"}
+]},
+{h:"Soft, Firm & Hard real-time",qs:[
+{t:"s",q:"An anti-lock braking system (ABS) must react within its deadline every time. It is:",o:["Hard real-time","Firm real-time","Soft real-time","Not real-time"],a:0,e:"พลาดครั้งเดียวอาจเกิดอุบัติเหตุ → Hard"},
+{t:"s",q:"A video stream sometimes buffers. The late frames are still shown, but viewing quality drops. It is:",o:["Hard real-time","Firm real-time","Soft real-time","Batch processing"],a:2,e:"ผลที่มาช้ายังมีค่าแต่ลดลง → Soft"},
+{t:"s",q:"A barcode result arrives after the box has passed the diverter. The result is discarded and the box goes to manual check; occasional misses are acceptable. It is:",o:["Hard real-time","Firm real-time","Soft real-time","No deadline"],a:1,e:"ช้าแล้วไร้ค่า (ทิ้ง) แต่ยอมพลาดบางครั้งได้ → Firm"},
+{t:"p",q:"Match each function to its real-time class.",it:["Robot collision-stop circuit","Weather display in the control room updates late","Vision reject result arrives late and is discarded; occasional misses allowed"],o:["Hard","Soft","Firm"],a:[0,1,2],e:"Safety stop = Hard · display ช้าแต่ยังใช้ได้ = Soft · ผลช้าแล้วทิ้ง = Firm"},
+{t:"w",q:"A task has a hard deadline of 8 ms. Four measured response times are 3, 5, 7 and 9 ms. Calculate the average and state whether the requirement is met.",k:["6","9"],ans:"Average = (3 + 5 + 7 + 9)/4 = 6 ms, but the 9 ms run exceeds the 8 ms deadline, so the hard real-time requirement is NOT met.",e:"Hard deadline ตัดสินจาก worst-case ค่าเฉลี่ยใช้ไม่ได้"}
+]},
+{h:"IIoT hardware & applications",qs:[
+{t:"p",q:"Match each device to its role.",it:["Vibration sensor","IoT gateway","Dashboard"],o:["Collects and converts data and forwards it to the network or cloud","Measures the condition of the machine","Visualises data for people","Drives the valve"],a:[1,0,2],e:"Sensor = วัด · Gateway (เช่น IOT2040) = รวบรวม/แปลงโปรโตคอล/ส่งต่อ · Dashboard = แสดงผล"},
+{t:"s",q:"MQTT exchanges data using which pattern?",o:["Publish/subscribe through a broker","Request/response between browser and server only","Token passing on a ring","Master/slave polling on RS-485"],a:0,e:"Publisher ส่ง topic ไป broker, subscriber รับ topic ที่สมัคร (port 1883, TLS 8883)"},
+{t:"s",q:"On the IOT2040 lab gateway (192.168.200.1), which port opens the Node-RED editor?",o:["80","443","502","1880"],a:3,e:"Node-RED ใช้พอร์ต 1880 → http://192.168.200.1:1880"},
+{t:"m",q:"What are the benefits of edge computing in an IIoT gateway? (choose 2)",o:["Lower latency, because data is processed near the machine","Less data sent to the cloud","No sensors are needed","No network is needed","The cloud can never fail"],a:[0,1],e:"Edge ประมวลผลใกล้แหล่งข้อมูล ลด latency และ bandwidth"},
+{t:"s",q:"A sensor several kilometres away runs on a battery for years and sends a few bytes per hour. Which wireless technology fits best?",o:["Wi-Fi","Bluetooth","LoRaWAN","USB"],a:2,e:"LoRaWAN = LPWAN: ไกล กินไฟต่ำ ข้อมูลน้อย"}
+]},
+{h:"Industrial robots",qs:[
+{t:"s",q:"SCARA stands for:",o:["Selective Compliance Assembly Robot Arm","Spherical Coordinate Automated Robot Arm","Synchronous Control Articulated Robot Axis","Single Cartesian Axis Robot Assembly"],a:0,e:"Compliant (ยืดหยุ่น) ในแนว XY แต่แข็งในแนว Z เหมาะงาน assembly แนวราบ"},
+{t:"s",q:"Light products must be picked from a conveyor at very high speed by several arms linked to one platform from above. Which robot fits?",o:["Parallel / Delta","Cartesian gantry","Polar","Cylindrical"],a:0,e:"Delta = หลายแขนต่อกับแท่นเดียว เบาและเร็วที่สุด workspace เล็ก"},
+{t:"p",q:"Match the joint configuration (first three axes) to the robot type.",it:["PPP","RPP","RRP (base rotation + elevation angle + extension)","RRR"],o:["Articulated","Cartesian","Cylindrical","Polar / Spherical"],a:[1,2,3,0],e:"PPP = Cartesian · RPP = Cylindrical · RRP (ก้มเงย) = Polar · RRR = Articulated (ระวัง: SCARA ก็ RRP แต่แกนหมุนขนานแนวตั้ง)"},
+{t:"s",q:"Which statement best describes a traditional AGV?",o:["It follows a predefined guide path such as magnetic tape or wire","It is fixed to the floor with six rotary joints","It runs on an overhead gantry","It has three arms connected to one platform"],a:0,e:"AGV วิ่งตามเส้นนำทาง ส่วน AMR นำทางเองด้วยแผนที่และเซนเซอร์"},
+{t:"m",q:"Which applications are typical for an articulated (jointed-arm) robot? (choose 2)",o:["Arc welding of car bodies","Spray painting","Very high-speed picking of light candy","Transporting pallets between buildings","Horizontal PCB component insertion"],a:[0,1],e:"Articulated เข้าถึงหลายทิศ เหมาะเชื่อม/พ่นสี · ขนมเร็ว = Delta · ขนพาเลต = AGV · PCB = SCARA"}
+]},
+{h:"Motion control",qs:[
+{t:"p",q:"Match each description to the motion controller type.",it:["Motion function blocks run in the main PLC CPU","A motion module plugged into the PLC rack generates the trajectories","A separate CNC controller with its own processor plans all axes"],o:["Software in controller","Dedicated add-on hardware with controller","Dedicated motion controller"],a:[0,1,2],e:"ใน CPU หลัก = Software (ถูกสุด) · การ์ดเสริม = Add-on · ตัวควบคุมแยก = Dedicated (สมรรถนะสูงสุด)"},
+{t:"s",q:"An XY table moves to each hole position and stops before drilling. The path between holes does not matter. This is:",o:["1D point-to-point","2D point-to-point","2D path control","3D path control"],a:1,e:"สนแค่ตำแหน่งรู บนระนาบ XY → 2D PTP"},
+{t:"s",q:"A laser cutter follows a curved contour on a steel sheet. This is:",o:["1D point-to-point","2D point-to-point","2D path control","3D point-to-point"],a:2,e:"ต้องคุมทุกจุดบนเส้นทาง X–Y ด้วย interpolation → 2D path (contouring)"},
+{t:"s",q:"Which device most commonly feeds back motor shaft position in a servo system?",o:["Encoder","Thermocouple","Load cell","Pressure switch"],a:0,e:"Encoder (หรือ resolver) ส่งตำแหน่ง/ความเร็วกลับให้ drive ปิดลูป"},
+{t:"m",q:"Which components are required in a closed-loop servo axis? (choose 2)",o:["Servo drive (amplifier)","Encoder","Barcode label","Web browser","Pressure gauge"],a:[0,1],e:"Controller → drive → motor → load และ encoder ป้อนกลับ"}
+]},
+{h:"BOM · Bill of Materials",qs:[
+{t:"w",q:"Define a Bill of Materials (BOM) and list four columns a BOM table should contain.",k:["level","part","quantity","unit"],ans:"A BOM is a structured list of all raw materials, parts and sub-assemblies, with the quantity of each needed to make one unit of the product. Columns: Level, Part number, Description, Quantity per parent, Unit of measure (also make/buy, supplier, cost).",e:"จำ: Level · Part no. · Description · Qty per parent · Unit"},
+{t:"w",q:"One product X uses 3 sub-assemblies A and 2 screws S. One A uses 4 screws S and 1 bracket B. For an order of 20 X, how many A, B and S are needed?",k:["60","280"],ans:"A = 20 × 3 = 60 · B = 60 × 1 = 60 · S = 20 × 2 + 60 × 4 = 40 + 240 = 280",e:"คูณลงตามกิ่งแล้วบวก S ทุกกิ่ง (direct + ผ่าน A)"},
+{t:"p",q:"Match each document to its view.",it:["eBOM","mBOM","BOP"],o:["Product structure from the design engineer's view","Structure arranged by how the factory builds sub-assemblies","Sequence of process steps (routing)","Sales configuration options"],a:[0,1,2],e:"eBOM = engineering · mBOM = manufacturing · BOP = Bill of Process"},
+{t:"w",q:"You must build 50 units of P. Each P uses 2 gearboxes G and 4 bolts K directly. Each G uses 6 bolts K. Stock: 30 complete G and 40 loose K. How many G must be built and how many K must be ordered?",k:["70","580"],ans:"G needed = 50 × 2 = 100 − 30 in stock = 70 to build. K = 70 × 6 + 50 × 4 = 420 + 200 = 620 − 40 loose = 580 to order.",e:"หักชุดสำเร็จก่อน แล้วค่อยคิดชิ้นส่วนของชุดที่ต้องประกอบใหม่ สกรูใน G สำเร็จไม่ต้องคิด"},
+{t:"s",q:"A cable is used at 0.75 m per unit. How much cable is needed for 400 units?",o:["300 m","400 pcs","0.75 m","533 m"],a:0,e:"400 × 0.75 = 300 m (หน่วยเป็นเมตร ไม่ใช่ชิ้น)"}
+]},
+{h:"Fishbone · 4M",qs:[
+{t:"w",q:"Classify each cause into 4M: (1) worn cutting tool (2) resin batch with high moisture (3) a trained operator skipped the torque check (4) the work instruction does not specify cure time.",k:["machine","material","man","method"],ans:"(1) Machine (2) Material (3) Man (4) Method",e:"อุปกรณ์ = Machine · วัตถุดิบ = Material · คนทำผิดทั้งที่มีมาตรฐาน = Man · เอกสาร/ขั้นตอนขาด = Method"},
+{t:"s",q:"What should be written at the head of the fishbone?",o:["A measurable problem, e.g. '12 of 400 bottles under-filled (3%)'","The suspected root cause","The name of the operator","The corrective action"],a:0,e:"หัวปลา = ผล/ปัญหาที่วัดได้ ไม่ใช่สาเหตุที่ยังเป็นสมมติฐาน"},
+{t:"s",q:"Two lines use the same material lot and the same SOP, and operators rotate between them. Line 2 has 6% defects while Line 1 has 1%. Which bone should be checked first?",o:["Machine","Material","Method","Man"],a:0,e:"วัสดุ วิธี และคนเหมือนกัน ต่างแค่เครื่อง → Machine"},
+{t:"w",q:"Same machine and material lot: the day shift has 3 defects out of 300 and the night shift has 15 out of 300. Calculate both defect rates, choose the bone to check first and suggest one verification.",k:["1","5"],ans:"Day = 3/300 = 1%, Night = 15/300 = 5%. Check Man (and how the night shift applies the method) first. Verify by observing the night shift setup and comparing actual settings with the SOP and the day shift.",e:"ปัจจัยที่ต่างคือกะ → คน/วิธีทำงานของกะนั้น"},
+{t:"w",q:"Problem: a conveyor jams 8 times per shift. Draw a 4M fishbone with at least one cause per M and propose one automation countermeasure.",k:["man","machine","material","method"],ans:"Head: 'Conveyor jams 8 times/shift'. Man: boxes loaded crooked. Machine: worn belt or misaligned guide rail, dirty photo-sensor. Material: deformed or oversize boxes. Method: no loading SOP, line speed set too high. Countermeasure: sensor + PLC detects jams and stops/alarms (Jidoka/Andon), automatic box aligner, vision rejects deformed boxes.",e:"คำตอบอื่นได้ถ้าสาเหตุอยู่ถูกก้างและมาตรการตรงสาเหตุ"}
+]},
+{h:"Lean analysis · Muri, Mura, Muda",qs:[
+{t:"p",q:"Match each Japanese term to its meaning.",it:["Muri","Mura","Muda"],o:["Unevenness","Overburden","Waste","Standard work"],a:[1,0,2],e:"Muri = ภาระเกิน · Mura = ไม่สม่ำเสมอ · Muda = สูญเปล่า"},
+{t:"p",q:"Match each event to its type of Muda.",it:["Parts are moved by forklift between two buildings","An operator walks to fetch a tool","A machine is idle waiting for material","150 units are produced when 100 were ordered"],o:["Motion","Transportation","Overproduction","Waiting","Defects"],a:[1,0,3,2],e:"วัสดุเคลื่อนที่ = Transportation · คนเคลื่อนไหว = Motion · รอ = Waiting · ผลิตเกินคำสั่ง = Overproduction"},
+{t:"s",q:"Parts are polished three times although one pass already meets the customer specification. Which waste is this?",o:["Over-processing","Defects","Inventory","Transportation"],a:0,e:"ทำเกินกว่าที่ลูกค้าต้องการ = Over-processing"},
+{t:"w",q:"For each Muda, propose one automation-based solution: (1) Defects (2) Inventory (3) Waiting.",k:["defect","inventory","waiting"],ans:"(1) Defects: 100% vision inspection, poka-yoke sensors, Jidoka stop. (2) Inventory: electronic Kanban / pull with MES, RFID real-time stock tracking. (3) Waiting: predictive maintenance with IIoT sensors, SMED with automatic recipe change, Andon alerts.",e:"เขียนให้ครบ: ชนิด → ตัวอย่าง → เครื่องมือ automation และแก้อย่างไร"},
+{t:"w",q:"Demand is 240 units in 480 min of net time. A machine is rated 35 units/h. In the first 4 h the line releases 15 units/h and operators wait; in the last 4 h it releases 45 units/h and the machine is pushed beyond its rating, causing defects. Identify Mura, Muri and two Muda, calculate takt time and propose a release plan.",k:["2","30","mura","muri"],ans:"Mura = uneven release (15 → 45 units/h). Muri = 45 units/h above the 35 units/h rating. Muda = Waiting and Defects. Takt = 480/240 = 2 min/unit = 30 units/h. Plan: level release at 30 units/h every hour (within the 35/h rating), then measure waiting time, defect rate and delivered quantity before and after.",e:"Mura ทำให้เกิด Muri และ Muda แก้ด้วย Heijunka ปล่อยงานเท่ากันตาม takt"}
+]}
+];
 const L='ABCDEFGHIJ',SK='inc354-practice-x1';
 let st={};try{st=JSON.parse(localStorage.getItem(SK))||{}}catch(e){st={}}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
@@ -433,9 +519,9 @@ if(x.t!=='s')b+=`<div class="row"><button type="button" class="ck2">${x.t==='w'?
 b+=`<details><summary>เฉลย: ${ans(x)}</summary><p>${x.e}</p></details></div>`;
 return b};
 const Q={};
-const sec=(sets,pre,title,id,sub)=>{let n=0;return `<h2 id="${id}">${title}</h2><p class="sub">${sub}</p>`+sets.map(g=>`<h3 class="gh">${g.h}</h3>`+g.qs.map(x=>{n++;const k=pre+n;Q[k]=x;return q1(x,k,pre==='a'?String(n).padStart(2,'0'):'N'+n)}).join('')).join('')};
+const sec=(sets,pre,title,id,sub)=>{let n=0;return `<h2 id="${id}">${title}</h2><p class="sub">${sub}</p>`+sets.map(g=>`<h3 class="gh">${g.h}</h3>`+g.qs.map(x=>{n++;const k=pre+n;Q[k]=x;return q1(x,k,pre==='a'?String(n).padStart(2,'0'):pre==='e'?'E'+n:'N'+n)}).join('')).join('')};
 const main=document.getElementById('main');
-main.insertAdjacentHTML('beforeend',sec(G,'a','ชุดที่ 2 · ข้อสอบจำลอง 60 ข้อ (แนวใหม่)','set2','เลือก 1 / เลือกหลายคำตอบ / จับคู่ / เขียนตอบ ตามรูปแบบในข้อสอบจำลอง 12 หัวข้อ')+sec(N,'n','ชุดที่ 3 · ข้อใหม่แนวเดียวกัน (23 ข้อ)','set3','แต่งเพิ่มตามรูปแบบเดียวกัน ครอบคลุมทั้ง 12 หัวข้อ'));
+main.insertAdjacentHTML('beforeend',sec(G,'a','ชุดที่ 2 · ข้อสอบจำลอง 60 ข้อ (แนวใหม่)','set2','เลือก 1 / เลือกหลายคำตอบ / จับคู่ / เขียนตอบ ตามรูปแบบในข้อสอบจำลอง 12 หัวข้อ')+sec(N,'n','ชุดที่ 3 · ข้อใหม่แนวเดียวกัน (23 ข้อ)','set3','แต่งเพิ่มตามรูปแบบเดียวกัน ครอบคลุมทั้ง 12 หัวข้อ')+sec(E,'e','Set 4 · English exam practice (60 questions)','set4','Questions in English, 5 per topic, same formats: choose 1, choose several, matching and written. Explanations in Thai.'));
 const rev=q=>{q.classList.add('rev');q.querySelector('details').open=true};
 const res=(q,ok,msg)=>{const r=q.querySelector('.res');if(r){r.textContent=msg||(ok?'ถูกทั้งหมด':'ยังไม่ถูก ดูเฉลย');r.className='res '+(ok?'good':'nope')}};
 const norm=s=>s.toLowerCase().replace(/[\s\-–_]/g,'');
@@ -445,7 +531,7 @@ if(x.t==='m'){const sel=v||[];q.querySelectorAll('.op2').forEach(b=>{const j=+b.
 if(x.t==='p'){const sel=v||[];let c=0;q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i,ok=sel[i]!=null&&+sel[i]===x.a[i];if(ok)c++;s.classList.toggle('sok',ok);s.classList.toggle('sbad',!ok)});res(q,c===x.a.length,`ถูก ${c}/${x.a.length} คู่`);rev(q);return}
 if(x.t==='w'){const t=norm(v||'');const hit=x.k.filter(k=>t.includes(norm(k))).length;res(q,hit===x.k.length,t?`พบคำ/ตัวเลขสำคัญ ${hit}/${x.k.length} · เทียบกับเฉลย`:'ยังไม่ได้พิมพ์ · ดูเฉลยเทียบ');rev(q)}};
 const sc=document.createElement('div');sc.className='score';sc.id='sc2';document.getElementById('set2').after(sc);
-const score=()=>{let n=0,c=0;Object.keys(Q).forEach(id=>{const x=Q[id];if(x.t!=='s'&&x.t!=='m'&&x.t!=='p')return;n++;const v=st[id];if(v==null)return;if(x.t==='s'&&v===x.a)c++;if(x.t==='m'&&v.length===x.a.length&&x.a.every(j=>v.includes(j))&&st['g'+id])c++;if(x.t==='p'&&x.a.every((a,i)=>+v[i]===a)&&v.every(z=>z!==''&&z!=null)&&st['g'+id])c++});sc.textContent=`ชุดที่ 2–3 ข้อเลือก/จับคู่: ถูก ${c}/${n} ข้อ`};
+const score=()=>{let n=0,c=0;Object.keys(Q).forEach(id=>{const x=Q[id];if(x.t!=='s'&&x.t!=='m'&&x.t!=='p')return;n++;const v=st[id];if(v==null)return;if(x.t==='s'&&v===x.a)c++;if(x.t==='m'&&v.length===x.a.length&&x.a.every(j=>v.includes(j))&&st['g'+id])c++;if(x.t==='p'&&x.a.every((a,i)=>+v[i]===a)&&v.every(z=>z!==''&&z!=null)&&st['g'+id])c++});sc.textContent=`ชุดที่ 2–4 ข้อเลือก/จับคู่: ถูก ${c}/${n} ข้อ`};
 main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q.x');if(!q)return;const id=q.dataset.id,x=Q[id];
 if(b.classList.contains('op2')){const j=+b.dataset.j;if(x.t==='s'){st[id]=j;save();grade(q);score()}else{let s=st[id]||[];s=s.includes(j)?s.filter(z=>z!==j):[...s,j];st[id]=s;delete st['g'+id];save();b.classList.toggle('me',s.includes(j));q.querySelectorAll('.op2').forEach(o=>o.classList.remove('ok','bad','miss'))}}
 if(b.classList.contains('ck2')){st['g'+id]=1;save();grade(q);score()}});
