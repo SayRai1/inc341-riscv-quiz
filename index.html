@@ -1,777 +1,464 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INC341 Quiz 100 ข้อ — สถาปัตยกรรมคอมพิวเตอร์และระบบฝังตัว</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>INC354 แบบฝึก Final</title>
+<meta name="claude:search" content="แบบฝึกหัดเตรียมสอบ Final วิชา INC354 มีสามชุด: ปรนัย เติมคำ และเขียนตอบ, ข้อสอบจำลอง 60 ข้อแบบเลือกหลายคำตอบและจับคู่, และข้อใหม่แนวเดียวกัน ครอบคลุม OEE, Lean, PLC web server, socket, HTTPS, real-time, IIoT, หุ่นยนต์, motion control, BOM, Fishbone และ Muda กดเลือกคำตอบปรนัยแล้วตรวจทันที พิมพ์คำตอบเติมคำและข้อเขียนลงช่อง แล้วดูเฉลยพร้อมคำอธิบายทีละข้อ เหมือนชุดข้อสอบจำลองหรือ worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* VOICE mock exam paper the night before: calm, numbered, answers hidden until asked
+   IDEA a printed exam booklet with a fold-out answer key under each question
+   PICTURE the question paper itself; tables to fill, a fishbone frame to draw on
+   COLOUR white paper, black ink, blue = choice, purple = written, green = answer key
+   TYPE IBM Plex Sans Thai 700 + Sarabun; LAYOUT one calm column up to 860px, sticky bar with answer toggle */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--paper:light-dark(#f6f5f1,#1c1d21);--ink:light-dark(#16171a,#ecedef);--mute:light-dark(#5b5e66,#a3a7b0);--line:light-dark(#dcdad3,#33353b);--blue:light-dark(#1f5fd1,#6c9dff);--pur:light-dark(#6b3fc4,#b493ff);--grn:light-dark(#137a40,#4fd08a);--grnbg:light-dark(#e8f6ee,#17301f);--hi:light-dark(#fff0a8,#4a4110)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{padding-block:26px 10px}header h1{font-size:clamp(28px,5vw,42px)}header p{color:var(--mute);margin:.4em 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px;align-items:center}
+.bar a,.bar button{font:700 15px "IBM Plex Sans Thai",sans-serif;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--bg);display:inline-flex;align-items:center;cursor:pointer}
+.bar button{border-color:var(--grn);color:var(--grn)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html{scroll-padding-top:70px}
+h2{font-size:28px;margin:34px 0 6px;padding-bottom:6px;border-bottom:3px solid var(--blue)}
+h2.w{border-color:var(--pur)}
+.sub{color:var(--mute);margin:0 0 12px}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;break-inside:avoid}
+.q .n{font:700 16px "IBM Plex Sans Thai",sans-serif;color:var(--blue);margin-right:6px}
+.q.wq .n{color:var(--pur)}
+.q ol{list-style:none;padding:0;margin:.4em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:2px 16px}
+.q li{padding:2px 0}
+.tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px}
+details{margin-top:8px;background:var(--grnbg);border-radius:10px;padding:6px 12px}
+summary{cursor:pointer;font-weight:700;color:var(--grn);min-height:32px;display:flex;align-items:center}
+details p,details li{margin:.3em 0}
+details ul,details ol{padding-left:1.3em;margin:.3em 0;display:block}
+details ol li,details ul li{list-style:revert}
+details{display:none}.q.rev details,.showall details{display:block}
+.op{font:inherit;color:inherit;text-align:left;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.op:hover{border-color:var(--blue)}.op.ok{border-color:var(--grn);background:var(--grnbg);font-weight:700}.op.bad{border-color:#d1202b;background:light-dark(#fff0ef,#3a1c1e)}
+.q ol{gap:6px 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input[type=text]{flex:1 1 240px;font:16px Sarabun,sans-serif;padding:8px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;margin-top:8px;font:16px/1.5 Sarabun,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.ck,.sw,.ck2{font:700 15px "IBM Plex Sans Thai",sans-serif;min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--pur);background:var(--bg);color:var(--pur);cursor:pointer}
+.res{font-weight:700}.res.good{color:var(--grn)}.res.nope{color:light-dark(#b4561a,#ff9b3d)}
+.score{font:700 18px "IBM Plex Sans Thai",sans-serif;background:var(--paper);border-radius:10px;padding:8px 14px;display:inline-block}
+.bar .rs{border-color:var(--line);color:var(--mute)}
+.noans details{display:none!important}
+.gh{font-size:20px;margin:22px 0 4px;color:var(--pur)}
+.op2{font:inherit;color:inherit;text-align:left;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.op2:hover{border-color:var(--blue)}.op2.me{border-color:var(--blue);background:light-dark(#e3ecff,#1c2a48)}
+.op2.ok{border-color:var(--grn);background:var(--grnbg);font-weight:700}.op2.bad{border-color:#d1202b;background:light-dark(#fff0ef,#3a1c1e)}.op2.miss{border:2px dashed var(--grn)}
+.it{display:block!important;grid-template-columns:none!important}.po{color:var(--mute)}
+.pm{display:inline-flex;gap:6px;align-items:center;font-weight:700}
+select{font:16px Sarabun,sans-serif;min-height:44px;min-width:70px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:4px 8px}
+select.sok{border-color:var(--grn);background:var(--grnbg)}select.sbad{border-color:#d1202b}
+.pl{display:none}
+.q.x .tag{margin:0 0 0 4px}
+.noans .q.x[data-t=w]::after{content:"";display:block;height:130px;border:1px dashed var(--line);border-radius:8px;margin-top:6px}
+@media print{.op2{border:0;padding:1px 0;min-height:0;background:none}.pl{display:block}.gh{break-after:avoid}}
 
-  :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #242836;
-    --border: #2e3345;
-    --text: #e4e6ef;
-    --text2: #9499b3;
-    --accent: #6c5ce7;
-    --accent2: #a29bfe;
-    --correct: #00b894;
-    --correct-bg: rgba(0,184,148,0.08);
-    --wrong: #e17055;
-    --wrong-bg: rgba(225,112,85,0.08);
-    --gold: #fdcb6e;
-    --cat0: #6c5ce7; --cat1: #0984e3; --cat2: #00b894;
-    --cat3: #fdcb6e; --cat4: #e17055; --cat5: #d63031;
-    --cat6: #e84393; --cat7: #00cec9;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'IBM Plex Sans Thai', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    min-height: 100vh;
-  }
-
-  .header {
-    background: linear-gradient(135deg, #1a1d27 0%, #2d1b69 50%, #1a1d27 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-  }
-  .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .header p { color: var(--text2); font-size: 0.95rem; max-width: 640px; margin: 0 auto; }
-  .header .badge {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    padding: 0.25rem 0.9rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-top: 0.75rem;
-  }
-
-  .score-bar {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0.7rem 1.5rem;
-    display: flex; align-items: center; gap: 1rem;
-    flex-wrap: wrap; justify-content: center;
-    backdrop-filter: blur(12px);
-  }
-  .score-bar .stat {
-    font-size: 0.85rem; color: var(--text2);
-  }
-  .score-bar .stat b { color: var(--text); font-weight: 600; }
-  .score-bar .progress-wrap {
-    flex: 1; min-width: 200px; max-width: 400px;
-    height: 6px; background: var(--surface2); border-radius: 3px;
-  }
-  .score-bar .progress-fill {
-    height: 100%; background: var(--accent); border-radius: 3px;
-    transition: width 0.4s ease;
-  }
-
-  .controls {
-    text-align: center;
-    padding: 1.2rem 1.5rem;
-    display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap;
-  }
-  .btn {
-    font-family: inherit; font-size: 0.85rem; font-weight: 500;
-    padding: 0.55rem 1.4rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface2);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn:hover { border-color: var(--accent); color: var(--accent2); }
-  .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .container { max-width: 860px; margin: 0 auto; padding: 0 1.2rem 4rem; }
-
-  .category-label {
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 1rem;
-    border-left: 4px solid;
-  }
-
-  .q-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    overflow: hidden;
-    transition: border-color 0.3s;
-  }
-  .q-card.answered-correct { border-color: var(--correct); }
-  .q-card.answered-wrong { border-color: var(--wrong); }
-
-  .q-head {
-    padding: 1rem 1.2rem 0.6rem;
-    display: flex; gap: 0.7rem; align-items: flex-start;
-  }
-  .q-num {
-    background: var(--surface2);
-    color: var(--accent2);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem; font-weight: 500;
-    padding: 0.2rem 0.55rem;
-    border-radius: 6px;
-    white-space: nowrap;
-    min-width: 2rem; text-align: center;
-  }
-  .q-text { font-size: 0.95rem; font-weight: 500; flex: 1; }
-
-  .q-options { padding: 0.3rem 1.2rem 0.8rem; }
-  .opt-btn {
-    display: flex; align-items: flex-start; gap: 0.6rem;
-    width: 100%;
-    padding: 0.6rem 0.8rem;
-    margin: 0.3rem 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.2s;
-  }
-  .opt-btn:hover:not(.disabled) { border-color: var(--accent); background: rgba(108,92,231,0.06); }
-  .opt-btn .opt-letter {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 500; font-size: 0.8rem;
-    background: var(--surface2);
-    padding: 0.15rem 0.45rem;
-    border-radius: 4px;
-    min-width: 1.5rem; text-align: center;
-  }
-  .opt-btn.selected-correct {
-    border-color: var(--correct); background: var(--correct-bg);
-  }
-  .opt-btn.selected-correct .opt-letter { background: var(--correct); color: #fff; }
-  .opt-btn.selected-wrong {
-    border-color: var(--wrong); background: var(--wrong-bg);
-  }
-  .opt-btn.selected-wrong .opt-letter { background: var(--wrong); color: #fff; }
-  .opt-btn.show-correct {
-    border-color: var(--correct); background: var(--correct-bg);
-  }
-  .opt-btn.show-correct .opt-letter { background: var(--correct); color: #fff; }
-  .opt-btn.disabled { cursor: default; opacity: 0.7; }
-
-  .explanation {
-    display: none;
-    padding: 0.8rem 1.2rem 1rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.88rem;
-    color: var(--text2);
-    line-height: 1.75;
-  }
-  .explanation.show { display: block; }
-  .explanation b { color: var(--text); }
-  .explanation .exp-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    margin-bottom: 0.3rem;
-  }
-  .exp-tag.right { background: var(--correct); color: #fff; }
-  .exp-tag.wrong { background: var(--wrong); color: #fff; }
-
-  .summary-box {
-    display: none;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    margin-top: 2rem;
-    text-align: center;
-  }
-  .summary-box.show { display: block; }
-  .summary-box h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-  .summary-box .big-score {
-    font-size: 3.5rem; font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), var(--correct));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .summary-box .breakdown {
-    display: flex; gap: 1.5rem; justify-content: center;
-    margin-top: 1.5rem; flex-wrap: wrap;
-  }
-  .summary-box .bd-item {
-    background: var(--surface2);
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    min-width: 120px;
-  }
-  .summary-box .bd-item b { display: block; font-size: 1.3rem; }
-
-  .filter-chips {
-    display: flex; gap: 0.4rem; flex-wrap: wrap;
-    justify-content: center;
-    padding: 0 1.2rem 0.5rem;
-  }
-  .chip {
-    font-family: inherit; font-size: 0.75rem;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: transparent;
-    color: var(--text2);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .chip:hover, .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  @media (max-width: 600px) {
-    .header h1 { font-size: 1.3rem; }
-    .q-text { font-size: 0.88rem; }
-    .opt-btn { font-size: 0.85rem; padding: 0.5rem 0.6rem; }
-  }
+@media print{.op{border:0;padding:1px 0;min-height:0}.row,textarea,.score{display:none}.showall details{display:block}}
+.space{border:1px dashed var(--line);border-radius:8px;min-height:120px;margin-top:8px;display:none}
+.noans .space{display:block}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:.5em 0}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper)}
+.scroll{overflow-x:auto}
+mark{background:var(--hi);color:inherit}
+svg text{font-family:Sarabun,sans-serif;fill:var(--ink)}
+footer{color:var(--mute);padding:30px 0 50px;font-size:15px}
+@media print{.bar{display:none}body{font-size:13px}.q ol{grid-template-columns:1fr 1fr}.q{margin:6px 0}details{padding:3px 10px}h2{break-after:avoid}.q{padding:8px 12px}.space{min-height:90px}}
+@media(max-width:600px){table{font-size:13.5px}}
 </style>
 </head>
 <body>
+<header class="wrap">
+<h1>INC354 แบบฝึกเตรียมสอบ Final</h1>
+<p>ชุดที่ 1: ปรนัย 40 · เติมคำ 12 · เขียนตอบ 6 — ชุดที่ 2: ข้อสอบจำลอง 60 ข้อ — ชุดที่ 3: ข้อใหม่แนวเดียวกัน 23 ข้อ — ปรนัยกดเลือกได้ เติมคำและข้อเขียนพิมพ์ตอบได้ คำตอบบันทึกไว้ในเครื่องนี้</p>
+</header>
+<nav class="bar"><div class="wrap">
+<a href="#mcq">ปรนัย</a><a href="#fill">เติมคำ</a><a href="#bom">BOM</a><a href="#fish">Fishbone</a><a href="#lean">Lean</a><a href="#set2">ชุด 60 ข้อ</a><a href="#set3">ข้อใหม่ 23 ข้อ</a>
+<button id="tg" type="button">แสดงเฉลยทั้งหมด</button><button id="rs" type="button" class="rs">ล้างคำตอบ เริ่มใหม่</button>
+</div></nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap">ข้อสอบชุดนี้แต่งขึ้นตามหัวข้อในโปสเตอร์ INC354 Final ไม่ใช่ข้อสอบจริง</footer>
+<template id="written">
+<h2 class="w" id="bom">ตอนที่ 3 · BOM</h2>
+<div class="q wq"><span class="n">W1.</span><b>จัดทำ BOM จักรยาน</b><br>
+จักรยาน 1 คัน ประกอบด้วย เฟรม 1 ชิ้น, ชุดล้อ 2 ชุด, ชุดแฮนด์ 1 ชุด, บันได 2 ชิ้น, โซ่ยาว 1.5 เมตร, และสกรู M5 ยึดเฟรม 6 ตัว<br>
+ชุดล้อ 1 ชุด ประกอบด้วย ขอบล้อ 1 วง, ซี่ลวด 36 ซี่, ยางนอก 1 เส้น, ยางใน 1 เส้น, ดุมล้อ 1 ชิ้น<br>
+ชุดแฮนด์ 1 ชุด ประกอบด้วย แฮนด์ 1 ชิ้น, ปลอกมือจับ 2 ชิ้น, สกรู M5 2 ตัว
+<ol style="display:block;list-style:decimal;padding-left:1.4em"><li>เขียน Multi-level (indented) BOM ให้มี Level, Part no., ชื่อ, จำนวน, หน่วย</li><li>วาด Product structure tree</li><li>ถ้าสั่งผลิต 100 คัน ต้องใช้ ซี่ลวด, ยางใน, สกรู M5, ปลอกมือจับ และโซ่ เท่าใด</li></ol>
+<div class="space"></div>
+<details><summary>เฉลย W1</summary>
+<p><b>1) Indented BOM</b></p>
+<div class="scroll"><table><tr><th>Level</th><th>Part no.</th><th>ชื่อ</th><th>Qty/parent</th><th>หน่วย</th></tr>
+<tr><td>0</td><td>B-000</td><td>จักรยาน</td><td>1</td><td>คัน</td></tr>
+<tr><td>.1</td><td>B-100</td><td>เฟรม</td><td>1</td><td>ชิ้น</td></tr>
+<tr><td>.1</td><td>B-200</td><td>ชุดล้อ</td><td>2</td><td>ชุด</td></tr>
+<tr><td>..2</td><td>B-210</td><td>ขอบล้อ</td><td>1</td><td>วง</td></tr>
+<tr><td>..2</td><td>B-220</td><td>ซี่ลวด</td><td>36</td><td>ซี่</td></tr>
+<tr><td>..2</td><td>B-230</td><td>ยางนอก</td><td>1</td><td>เส้น</td></tr>
+<tr><td>..2</td><td>B-240</td><td>ยางใน</td><td>1</td><td>เส้น</td></tr>
+<tr><td>..2</td><td>B-250</td><td>ดุมล้อ</td><td>1</td><td>ชิ้น</td></tr>
+<tr><td>.1</td><td>B-300</td><td>ชุดแฮนด์</td><td>1</td><td>ชุด</td></tr>
+<tr><td>..2</td><td>B-310</td><td>แฮนด์</td><td>1</td><td>ชิ้น</td></tr>
+<tr><td>..2</td><td>B-320</td><td>ปลอกมือจับ</td><td>2</td><td>ชิ้น</td></tr>
+<tr><td>..2</td><td>S-005</td><td>สกรู M5</td><td>2</td><td>ตัว</td></tr>
+<tr><td>.1</td><td>B-400</td><td>บันได</td><td>2</td><td>ชิ้น</td></tr>
+<tr><td>.1</td><td>B-500</td><td>โซ่</td><td>1.5</td><td>เมตร</td></tr>
+<tr><td>.1</td><td>S-005</td><td>สกรู M5</td><td>6</td><td>ตัว</td></tr></table></div>
+<p><b>2) Product structure tree</b></p>
+<svg viewBox="0 0 640 200" style="width:100%;height:auto;max-width:700px" role="img" aria-label="โครงสร้างจักรยาน">
+<g font-size="13" fill="none" stroke="currentColor"><rect x="270" y="5" width="100" height="30" rx="5"/><path d="M320 35V55M50 55H590M50 55V70M170 55V70M300 55V70M420 55V70M520 55V70M590 55V70"/>
+<rect x="10" y="70" width="80" height="30" rx="5"/><rect x="125" y="70" width="90" height="30" rx="5"/><rect x="255" y="70" width="90" height="30" rx="5"/><rect x="380" y="70" width="80" height="30" rx="5"/><rect x="475" y="70" width="90" height="30" rx="5"/><rect x="570" y="70" width="65" height="30" rx="5"/>
+<path d="M170 100V125M30 125H230M30 125V140M90 125V140M150 125V140M210 125V140M300 100V165M260 165H360"/></g>
+<g font-size="13"><text x="320" y="25" text-anchor="middle">จักรยาน (1)</text><text x="50" y="90" text-anchor="middle">เฟรม (1)</text><text x="170" y="90" text-anchor="middle">ชุดล้อ (2)</text><text x="300" y="90" text-anchor="middle">ชุดแฮนด์ (1)</text><text x="420" y="90" text-anchor="middle">บันได (2)</text><text x="520" y="90" text-anchor="middle">โซ่ (1.5 m)</text><text x="602" y="90" text-anchor="middle">M5 (6)</text>
+<text x="30" y="155" text-anchor="middle">ขอบ (1)</text><text x="90" y="155" text-anchor="middle">ซี่ (36)</text><text x="150" y="155" text-anchor="middle">ยางนอก(1)</text><text x="210" y="155" text-anchor="middle">ยางใน(1)</text><text x="170" y="185" text-anchor="middle">ดุม (1)</text>
+<text x="260" y="185" text-anchor="middle">แฮนด์(1)</text><text x="315" y="185" text-anchor="middle">ปลอก(2)</text><text x="368" y="185" text-anchor="middle">M5(2)</text></g></svg>
+<p><b>3) สั่ง 100 คัน</b> (คูณลงตามกิ่ง แล้วบวกกิ่งที่ใช้ชิ้นเดียวกัน)</p>
+<ul><li>ซี่ลวด = 100 × 2 × 36 = <b>7,200 ซี่</b></li><li>ยางใน = 100 × 2 × 1 = <b>200 เส้น</b></li><li>สกรู M5 = 100 × (6 + 1×2) = <b>800 ตัว</b> (จุดหลอก: มี 2 กิ่ง)</li><li>ปลอกมือจับ = 100 × 1 × 2 = <b>200 ชิ้น</b></li><li>โซ่ = 100 × 1.5 = <b>150 เมตร</b> (หน่วยเป็นเมตร ไม่ใช่ชิ้น)</li></ul>
+</details></div>
 
-<div class="header">
-  <h1>INC341 — แนวข้อสอบสถาปัตยกรรมคอมพิวเตอร์<br>และระบบฝังตัว</h1>
-  <p>100 ข้อ ครอบคลุม BASIC-00 ถึง BASIC-07 พร้อมเฉลยละเอียด<br>อิงเนื้อหาจาก Playlist: Embedded System I (RISC-V ASM) — drsanti</p>
-  <span class="badge">แบบเติมคำ (จำลองตัวเลือกเพื่อทบทวน)</span>
-</div>
+<div class="q wq"><span class="n">W2.</span><b>เติม BOM ไฟฉายให้สมบูรณ์ และวิเคราะห์</b><br>ไฟฉาย 1 อัน = ตัวกระบอก 1, ชุดหัวไฟ 1 (เลนส์ 1, ตัวสะท้อนแสง 1, LED 1), แบตเตอรี่ AA 2 ก้อน, สปริง 1, สายไฟ 0.1 เมตร
+<div class="scroll"><table><tr><th>Level</th><th>ชื่อ</th><th>Qty</th><th>หน่วย</th></tr>
+<tr><td>0</td><td>ไฟฉาย</td><td>1</td><td>อัน</td></tr><tr><td>(a)</td><td>ตัวกระบอก</td><td>1</td><td>ชิ้น</td></tr><tr><td>1</td><td>ชุดหัวไฟ</td><td>(b)</td><td>ชุด</td></tr><tr><td>(c)</td><td>LED</td><td>1</td><td>(d)</td></tr><tr><td>1</td><td>แบตเตอรี่ AA</td><td>(e)</td><td>ก้อน</td></tr><tr><td>1</td><td>สายไฟ</td><td>0.1</td><td>(f)</td></tr></table></div>
+(g) ถ้าผลิต 250 อัน ต้องใช้แบตเตอรี่และสายไฟเท่าใด (h) ชิ้นใดเป็น parent ของ LED
+<div class="space"></div>
+<details><summary>เฉลย W2</summary><p>(a) 1 · (b) 1 · (c) 2 (เพราะ LED เป็นลูกของชุดหัวไฟซึ่งอยู่ level 1) · (d) ชิ้น/ดวง · (e) 2 · (f) เมตร</p><p>(g) แบตเตอรี่ = 250 × 2 = <b>500 ก้อน</b>, สายไฟ = 250 × 0.1 = <b>25 เมตร</b> · (h) parent ของ LED คือ <b>ชุดหัวไฟ</b> (ไม่ใช่ไฟฉายโดยตรง)</p></details></div>
 
-<div class="score-bar">
-  <span class="stat">ตอบแล้ว <b id="answered">0</b>/100</span>
-  <div class="progress-wrap"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
-  <span class="stat">ถูก <b id="correctCount" style="color:var(--correct)">0</b></span>
-  <span class="stat">ผิด <b id="wrongCount" style="color:var(--wrong)">0</b></span>
-  <span class="stat">คะแนน <b id="pctScore">0%</b></span>
-</div>
+<h2 class="w" id="fish">ตอนที่ 4 · Fishbone 4M</h2>
+<div class="q wq"><span class="n">W3.</span><b>สายการผลิตบรรจุกล่อง พบว่าติดฉลากผิด/เบี้ยว 4% ของกล่องทั้งหมด</b> จงเขียน Fishbone diagram ตาม 4M ระบุสาเหตุอย่างน้อยด้านละ 2 ข้อ แล้วเสนอแนวทางแก้ที่ใช้ automation
+<div class="space" style="min-height:220px"></div>
+<details><summary>เฉลย W3</summary>
+<p>หัวปลา: <b>ฉลากติดผิด/เบี้ยว 4%</b></p>
+<ul><li><b>Man:</b> พนักงานเลือกม้วนฉลากผิดรุ่นตอนเปลี่ยน order · ตั้งตำแหน่งหัวติดฉลากผิดเพราะไม่ได้รับการอบรม · ตรวจด้วยตาแล้วเมื่อยล้าจึงหลุด</li>
+<li><b>Machine:</b> เซนเซอร์ตรวจกล่อง (photoelectric) สกปรก/ตั้งระยะผิด ทำให้ติดเร็ว/ช้า · ลูกกลิ้งกดฉลากสึก · ความเร็วสายพานแกว่ง (encoder ไม่ sync กับหัวติด)</li>
+<li><b>Material:</b> ฉลากกาวไม่ติดเพราะเก็บในที่ชื้น · กล่องมีขนาดไม่สม่ำเสมอ/บุบ · ม้วนฉลากจากซัพพลายเออร์ใหม่ระยะห่างไม่เท่ากัน</li>
+<li><b>Method:</b> ไม่มี SOP การเปลี่ยนม้วนฉลากและตั้งค่า · ไม่มีขั้นตอนตรวจชิ้นแรก (first article) หลังเปลี่ยนรุ่น · ตั้งความเร็วไลน์เกินสเปกเครื่องติดฉลาก</li></ul>
+<p><b>แนวทางแก้ด้วย automation:</b> ติดกล้อง vision/barcode reader ตรวจฉลาก 100% แล้วดีดกล่องที่ผิดออกอัตโนมัติ (Jidoka) · ใช้ recipe ใน PLC/HMI เลือกรุ่นแล้วตั้งค่าตำแหน่งและความเร็วอัตโนมัติ · สแกนบาร์โค้ดม้วนฉลากเทียบกับ order ก่อนเริ่ม (Poka-yoke) · sync หัวติดฉลากกับ encoder ของสายพาน (motion control) · ทำ SOP + PM ทำความสะอาดเซนเซอร์</p>
+</details></div>
 
-<div class="controls">
-  <button class="btn" onclick="showAll()">แสดงเฉลยทั้งหมด</button>
-  <button class="btn" onclick="resetAll()">เริ่มใหม่</button>
-  <button class="btn" onclick="scrollToSummary()">ดูสรุปผล</button>
-</div>
+<div class="q wq"><span class="n">W4.</span><b>เครื่องจักร CNC หยุดกะทันหันบ่อย ทำให้ Availability ต่ำ (65%)</b> วิเคราะห์ด้วย Fishbone 4M และเสนอแนวทางแก้
+<div class="space" style="min-height:220px"></div>
+<details><summary>เฉลย W4</summary>
+<p>หัวปลา: <b>CNC หยุดกะทันหันบ่อย Availability 65%</b></p>
+<ul><li><b>Man:</b> ช่างไม่ได้ทำ PM ตามรอบ · ผู้ควบคุมใช้โปรแกรม/พารามิเตอร์ผิดทำให้ alarm · ขาดทักษะแก้ปัญหาเบื้องต้น ต้องรอช่าง</li>
+<li><b>Machine:</b> แบริ่ง spindle สึก ร้อนเกิน · ระบบหล่อลื่น/น้ำหล่อเย็นอุดตัน · เซนเซอร์/สายไฟหลวม servo alarm · เครื่องมือตัดสึกแล้วหัก</li>
+<li><b>Material:</b> ชิ้นงานดิบแข็งเกินสเปก ทำให้ทูลหัก · น้ำมันหล่อลื่นผิดเกรด · ชิ้นส่วนอะไหล่ไม่มีในสต็อก</li>
+<li><b>Method:</b> บำรุงรักษาแบบ breakdown (เสียแล้วค่อยซ่อม) · ไม่มี SOP เปลี่ยนทูล/ตั้งเครื่อง · ไม่มีการเก็บข้อมูลสาเหตุการหยุด</li></ul>
+<p><b>แก้:</b> ติดเซนเซอร์ vibration/อุณหภูมิ/กระแส แบบ IIoT ทำ predictive maintenance · tool life monitoring เปลี่ยนทูลก่อนหัก · บันทึก downtime อัตโนมัติเพื่อวิเคราะห์ Pareto · ทำ PM ตามแผน + SOP + อบรม · จัด spare part ขั้นต่ำ · ใช้ Andon แจ้งช่างทันที</p>
+</details></div>
 
-<div class="filter-chips" id="filterChips"></div>
+<h2 class="w" id="lean">ตอนที่ 5 · Lean Automation</h2>
+<div class="q wq"><span class="n">W5.</span><b>อ่านสถานการณ์ในโรงงานผลิตชิ้นส่วนยานยนต์ แล้วระบุว่าแต่ละข้อเป็น Muri, Mura หรือ Muda (ถ้า Muda ระบุชนิด) พร้อมเสนอแนวทางปรับปรุงด้วย automation</b>
+<ol style="display:block;list-style:decimal;padding-left:1.4em"><li>พนักงานยกแม่พิมพ์หนัก 25 kg วันละ 200 ครั้ง</li><li>ยอดสั่งวันจันทร์ 1,000 ชิ้น แต่วันศุกร์ 200 ชิ้น ทำให้ต้นสัปดาห์ทำ OT แต่ปลายสัปดาห์คนว่าง</li><li>ชิ้นงานรอหน้าเตาอบกองไว้ 2 วัน</li><li>พนักงานเดินไปหยิบเครื่องมือที่ตู้ห่าง 30 เมตรทุกครั้งที่เปลี่ยนรุ่น</li><li>ฝ่าย QC ตรวจขนาดชิ้นงานซ้ำทั้งที่สถานีก่อนหน้าตรวจแล้ว และจดผลลงกระดาษแล้วพิมพ์เข้า Excel อีกรอบ</li><li>ผลิตเกินยอดสั่ง 20% "เผื่อไว้"</li><li>รถยกขนชิ้นงานข้ามอาคารไปกลับวันละ 40 เที่ยว</li><li>เปลี่ยนแม่พิมพ์ใช้เวลา 45 นาที เครื่องรอระหว่างนั้น</li><li>ชิ้นงานมีรอยขีดข่วนต้องทิ้ง 3%</li></ol>
+<div class="space" style="min-height:240px"></div>
+<details><summary>เฉลย W5</summary>
+<div class="scroll"><table><tr><th>ข้อ</th><th>ประเภท</th><th>แนวทาง automation</th></tr>
+<tr><td>1</td><td><b>Muri</b> (ภาระเกินกำลังคน)</td><td>ใช้หุ่นยนต์/cobot หรือเครน-ลิฟต์ช่วยยก (assist device) ยกแม่พิมพ์แทนคน</td></tr>
+<tr><td>2</td><td><b>Mura</b> (งานไม่สม่ำเสมอ → ทำให้เกิด Muri ช่วง OT)</td><td>Heijunka เกลี่ยแผนผลิต ใช้ระบบ MES/ERP วางแผนผลิตเฉลี่ยทั้งสัปดาห์, pull/Kanban</td></tr>
+<tr><td>3</td><td><b>Muda – Inventory</b> (WIP ค้าง) และ Waiting ของชิ้นงาน</td><td>Kanban อิเล็กทรอนิกส์จำกัด WIP, line balancing, IIoT/RFID ติดตาม WIP แบบ real-time</td></tr>
+<tr><td>4</td><td><b>Muda – Motion</b></td><td>จัดสถานีงาน 5S วางเครื่องมือที่จุดใช้งาน, ระบบเปลี่ยนทูลอัตโนมัติ, shadow board + pick-to-light</td></tr>
+<tr><td>5</td><td><b>Muda – Over-processing</b></td><td>ตรวจครั้งเดียวด้วยเครื่องวัดอัตโนมัติ/vision ส่งผลเข้าฐานข้อมูลโดยตรง (ไม่ต้องจดและพิมพ์ซ้ำ), SPC อัตโนมัติ</td></tr>
+<tr><td>6</td><td><b>Muda – Overproduction</b></td><td>ระบบ pull + MES ล็อกจำนวนผลิตตามคำสั่ง ตัวนับใน PLC หยุดเครื่องเมื่อครบ</td></tr>
+<tr><td>7</td><td><b>Muda – Transportation</b></td><td>จัดผังโรงงานใหม่ให้ใกล้กัน, สายพานลำเลียง หรือ AGV/AMR ขนตามรอบอัตโนมัติ</td></tr>
+<tr><td>8</td><td><b>Muda – Waiting</b></td><td>SMED + quick die change (แคลมป์อัตโนมัติ, รถเข็นแม่พิมพ์), recipe ใน PLC ตั้งค่าอัตโนมัติ</td></tr>
+<tr><td>9</td><td><b>Muda – Defects</b></td><td>Vision inspection 100%, ปรับ gripper/ตัวจับให้ไม่ขูด, Jidoka หยุดเครื่องเมื่อพบรอย, Poka-yoke</td></tr></table></div>
+</details></div>
 
-<div class="container" id="quizContainer"></div>
-
-<div class="container">
-  <div class="summary-box" id="summaryBox">
-    <h2>สรุปผลการทำข้อสอบ</h2>
-    <div class="big-score" id="finalScore">—</div>
-    <p style="color:var(--text2)">คะแนนรวม</p>
-    <div class="breakdown" id="breakdownArea"></div>
-  </div>
-</div>
+<div class="q wq"><span class="n">W6.</span><b>อธิบาย Muri, Mura, Muda พร้อมระบุ Muda ทั้ง 7 ชนิด ยกตัวอย่างในโรงงาน และแนวทางแก้ด้วย automation ชนิดละ 1 ข้อ</b>
+<div class="space" style="min-height:260px"></div>
+<details><summary>เฉลย W6 (ตัวอย่างคำตอบเต็ม)</summary>
+<p><b>Muri (Overburden)</b> คือการให้คนหรือเครื่องจักรรับภาระเกินกำลัง เช่น ยกของหนัก เดินเครื่องเกินพิกัด ทำให้บาดเจ็บ เครื่องเสีย แก้ด้วยหุ่นยนต์/cobot และอุปกรณ์ช่วยยก</p>
+<p><b>Mura (Unevenness)</b> คือความไม่สม่ำเสมอของปริมาณงานหรือการไหล เช่น ยอดผลิตแกว่งรายวัน แก้ด้วย Heijunka และระบบวางแผน MES/ERP แบบ pull</p>
+<p><b>Muda (Waste)</b> คือกิจกรรมที่ใช้ทรัพยากรแต่ไม่เพิ่มคุณค่าให้ลูกค้า มี 7 ชนิด (TIMWOOD):</p>
+<ol><li><b>Transportation</b> – ขนชิ้นงานไปกลับระหว่างอาคาร → สายพาน/AGV และจัดผังใหม่</li>
+<li><b>Inventory</b> – วัตถุดิบ/WIP ล้นคลัง → Kanban อิเล็กทรอนิกส์, RFID/IIoT นับสต็อก real-time</li>
+<li><b>Motion</b> – พนักงานเดิน เอื้อม ก้มหาของ → ป้อนชิ้นงานอัตโนมัติ, pick-to-light, หุ่นยนต์หยิบวาง</li>
+<li><b>Waiting</b> – รอเครื่องเสีย รอวัตถุดิบ รอเปลี่ยนรุ่น → predictive maintenance, SMED + recipe อัตโนมัติ, Andon</li>
+<li><b>Overproduction</b> – ผลิตก่อน/เกินคำสั่งซื้อ → pull system + MES จำกัดจำนวน, PLC counter</li>
+<li><b>Over-processing</b> – ทำเกินสเปก ตรวจซ้ำ จดข้อมูลซ้ำ → standardize พารามิเตอร์ใน PLC, เก็บข้อมูลอัตโนมัติ</li>
+<li><b>Defects</b> – ของเสีย ต้องแก้หรือทิ้ง → vision inspection, poka-yoke เซนเซอร์, Jidoka, SPC</li></ol>
+<p>สรุป: ต้องลด Muda/Mura/Muri และทำงานให้เป็นมาตรฐานก่อน แล้วจึงนำ automation มาใช้ในจุดที่คุ้มค่า ไม่ใช่ automate ความสูญเปล่า</p>
+</details></div>
+</template>
+<script>
+{
+const M=[
+// 1 ROI/TQM/SOP/OEE
+["OEE","เครื่องจักรมี Availability 90%, Performance 80%, Quality 95% ค่า OEE เท่ากับเท่าใด",["85.0%","68.4%","72.0%","90.0%"],1,"OEE = A × P × Q = 0.90 × 0.80 × 0.95 = 0.684 = 68.4% (คูณกัน ไม่ใช่เฉลี่ย)"],
+["OEE","วางแผนผลิต 400 นาที เครื่องหยุด 40 นาที Ideal cycle time 0.5 นาที/ชิ้น ผลิตได้ทั้งหมด 600 ชิ้น เป็นของดี 570 ชิ้น OEE เท่ากับ",["71.3%","75.0%","80.0%","95.0%"],0,"A = 360/400 = 0.90 · P = (0.5×600)/360 = 0.833 · Q = 570/600 = 0.95 → OEE = 0.90×0.833×0.95 = 0.7125 ≈ 71.3% (ตรวจทาน: ของดี×ideal ÷ planned = 570×0.5/400 = 0.7125)"],
+["OEE","เครื่องจักรเดินช้ากว่าความเร็วมาตรฐาน และหยุดสั้นๆ บ่อย ส่งผลต่อองค์ประกอบใดของ OEE",["Availability","Performance","Quality","ROI"],1,"Reduced speed และ minor stops เป็นความสูญเสียด้าน Performance. เครื่องเสีย/ตั้งเครื่อง = Availability, ของเสีย = Quality"],
+["ROI","ลงทุนระบบอัตโนมัติ 2,000,000 บาท ตลอดอายุใช้งานได้ผลตอบแทนรวม 3,000,000 บาท ROI เท่ากับ",["150%","66.7%","50%","33.3%"],2,"ROI = (3,000,000 − 2,000,000) ÷ 2,000,000 × 100% = 50%"],
+["ROI","ซื้อหุ่นยนต์ราคา 1,200,000 บาท ช่วยประหยัดได้ปีละ 300,000 บาท ระยะเวลาคืนทุน (Payback period) เท่ากับ",["2 ปี","3 ปี","4 ปี","25 ปี"],2,"Payback = 1,200,000 ÷ 300,000 = 4 ปี"],
+["TQM","วงจรที่ใช้ในการปรับปรุงอย่างต่อเนื่องใน TQM คือข้อใด",["PDCA","DMAIC เท่านั้น","FIFO","MRP"],0,"TQM ใช้วงจร Deming: Plan–Do–Check–Act (PDCA) เพื่อปรับปรุงต่อเนื่อง (Kaizen) โดยทุกคนในองค์กรมีส่วนร่วม"],
+["TQM","ข้อใดไม่ใช่หลักการของ TQM",["ลูกค้าเป็นศูนย์กลาง","พนักงานทุกระดับมีส่วนร่วม","ให้ฝ่าย QC ตรวจคุณภาพเพียงฝ่ายเดียว","ปรับปรุงอย่างต่อเนื่อง"],2,"TQM = Total คือคุณภาพเป็นหน้าที่ของทุกคน ไม่ใช่แค่ฝ่าย QC ตรวจปลายทาง"],
+["SOP","วัตถุประสงค์หลักของ SOP คือข้อใด",["เพิ่มจำนวนเอกสารในโรงงาน","ทำให้ทุกคนทำงานเป็นขั้นตอนมาตรฐานเดียวกัน ได้ผลสม่ำเสมอ","คำนวณผลตอบแทนการลงทุน","วัดประสิทธิผลเครื่องจักร"],1,"SOP = Standard Operating Procedure เอกสารขั้นตอนมาตรฐาน ลดความแปรปรวนและความผิดพลาด ใช้ฝึกคน และเป็นฐานของการทำ automation"],
+// 2 Lean automation
+["Lean","หลักการสำคัญของ Lean Automation คือข้อใด",["ทำ automation ทุกขั้นตอนทันทีเพื่อลดคน","ลดความสูญเปล่าและทำงานให้เป็นมาตรฐานก่อน แล้วจึง automate ในจุดที่คุ้มค่า","ซื้อหุ่นยนต์ที่แพงที่สุด","เพิ่มสต็อกเพื่อกันเครื่องหยุด"],1,"Automate ความสูญเปล่า = สูญเปล่าเร็วขึ้น ต้อง Lean ก่อน (ตัด Muda, standardize) แล้ว automate แบบยืดหยุ่น เรียบง่าย คุ้มค่า"],
+["Lean","Jidoka หมายถึงข้อใด",["ผลิตตามคำสั่งของขั้นถัดไป","เครื่องจักรหยุดเองเมื่อพบความผิดปกติ (automation with a human touch)","การเปลี่ยนรุ่นภายในเวลาสั้น","การจัดระเบียบ 5ส"],1,"Jidoka ทำให้เครื่องตรวจจับความผิดปกติและหยุดเอง คนไม่ต้องเฝ้า ไม่ส่งของเสียต่อ. Pull = JIT/Kanban, เปลี่ยนรุ่นเร็ว = SMED"],
+["Lean","เซนเซอร์ตรวจว่าวางชิ้นงานถูกด้าน ถ้าไม่ถูก เครื่องกดจะไม่ทำงาน เป็นตัวอย่างของ",["Kanban","Heijunka","Poka-yoke","Andon"],2,"Poka-yoke = อุปกรณ์กันความผิดพลาด (mistake-proofing)"],
+["Lean","เครื่องมือใดใช้เกลี่ยปริมาณการผลิตให้สม่ำเสมอ เพื่อแก้ Mura",["Heijunka","SMED","Andon","5S"],0,"Heijunka = production leveling เกลี่ยชนิดและปริมาณงานให้เรียบ แก้ความไม่สม่ำเสมอ (Mura)"],
+// 3 PLC web server
+["Web server","เมื่อใช้เบราว์เซอร์เปิดหน้าเว็บที่อยู่ใน PLC บทบาทของ PLC คือ",["Client","Server","Router","Broker"],1,"PLC มี embedded web server จึงเป็น Server ตอบ HTTP response ส่วนเบราว์เซอร์เป็น Client ส่ง request"],
+["Web server","ข้อดีของ web server ใน PLC คือข้อใด",["ควบคุม safety แบบ hard real-time ได้ดีที่สุด","ดูสถานะ/ค่า tag/diagnostic ผ่านเบราว์เซอร์ได้โดยไม่ต้องติดตั้งซอฟต์แวร์เฉพาะ","ไม่ต้องใช้เครือข่าย","ปลอดภัยเสมอแม้เปิดสู่อินเทอร์เน็ต"],1,"ข้อดีคือใช้อุปกรณ์ใดก็ได้ที่มีเบราว์เซอร์ ไม่ต้องมี SCADA/HMI เฉพาะ แต่ไม่ใช่ real-time และต้องป้องกันความปลอดภัย"],
+["Web server","วิธีที่เหมาะสมที่สุดในการเพิ่มความปลอดภัยของ web server ใน PLC",["เปิด port 80 สู่อินเทอร์เน็ตโดยตรง","ใช้ HTTPS ตั้งบัญชีผู้ใช้/สิทธิ์ และวางหลัง firewall/VPN","ใช้รหัสผ่านค่าเริ่มต้นของโรงงาน","ปิดการเข้ารหัสเพื่อให้เร็วขึ้น"],1,"HTTPS + user authentication + จำกัดสิทธิ์ + firewall/VPN และปิด web server ถ้าไม่ใช้"],
+// 4 socket
+["Socket","Socket ถูกระบุด้วยข้อใด",["MAC address อย่างเดียว","IP address + Port number","ชื่อโดเมนอย่างเดียว","Baud rate + parity"],1,"Socket = endpoint ของการสื่อสาร ระบุด้วย IP + port (และโปรโตคอล TCP/UDP)"],
+["Socket","ลำดับคำสั่งฝั่ง Server ของ TCP socket ข้อใดถูก",["connect → send → recv","socket → bind → listen → accept","socket → connect → listen","bind → socket → accept → listen"],1,"Server: socket() → bind() → listen() → accept() → recv()/send() → close(). ฝั่ง client ใช้ connect()"],
+["Socket","HTTP โดยปกติทำงานบนโปรโตคอลและพอร์ตใด",["UDP port 53","TCP port 80","TCP port 443","UDP port 502"],1,"HTTP ใช้ TCP port 80 (HTTPS = 443, DNS = 53, Modbus TCP = 502)"],
+["Socket","บรรทัดแรกของ HTTP request ที่ถูกต้องคือ",["HTTP/1.1 200 OK","GET /index.html HTTP/1.1","Content-Type: text/html","<html>"],1,"Request line = Method + Path + Version. ส่วน 'HTTP/1.1 200 OK' เป็นบรรทัดแรกของ response"],
+["Socket","HTTP status code 404 หมายถึง",["สำเร็จ","Server ผิดพลาดภายใน","ไม่พบทรัพยากรที่ร้องขอ","ย้ายถาวร"],2,"404 Not Found (4xx = ฝั่ง client ผิด). 200 = OK, 500 = Internal Server Error, 301 = Moved Permanently"],
+// 5 HTTP vs HTTPS
+["HTTPS","HTTPS ใช้พอร์ตมาตรฐานใด",["21","80","443","8080"],2,"HTTPS = 443, HTTP = 80"],
+["HTTPS","ข้อใดไม่ใช่สิ่งที่ HTTPS ให้",["เข้ารหัสข้อมูล","ตรวจว่าข้อมูลไม่ถูกแก้ระหว่างทาง","ยืนยันตัวตน server","ทำให้ส่งข้อมูลเร็วกว่า HTTP"],3,"HTTPS ให้ confidentiality, integrity, authentication แต่มี TLS handshake และการเข้ารหัส จึงไม่เร็วกว่า HTTP"],
+["HTTPS","ใบรับรอง (certificate) ของเว็บไซต์ HTTPS ออกโดย",["ISP","Certificate Authority (CA)","Web browser","DNS server"],1,"CA เป็นผู้ออกและรับรอง SSL/TLS certificate ซึ่งมี public key ของ server"],
+// 6 real-time
+["Real-time","ระบบถุงลมนิรภัยในรถยนต์จัดเป็น real-time แบบใด",["Soft","Firm","Hard","Non real-time"],2,"พลาด deadline = อันตรายต่อชีวิต ระบบล้มเหลว → Hard real-time"],
+["Real-time","การดูวิดีโอ streaming ที่บางครั้งกระตุกแต่ยังดูได้ จัดเป็น",["Soft","Firm","Hard","Safety-critical"],0,"ผลที่มาช้ายังมีค่าแต่คุณภาพลดลง → Soft"],
+["Real-time","ระบบกล้องตรวจชิ้นงานบนสายพาน ถ้าประมวลผลช้า ชิ้นงานผ่านจุดคัดแยกไปแล้ว ผลนั้นไร้ประโยชน์แต่ไม่เกิดอันตราย จัดเป็น",["Soft","Firm","Hard","Batch"],1,"ผลที่มาช้าไร้ค่าและถูกทิ้ง แต่ยอมพลาดได้นานๆ ครั้งและไม่อันตราย → Firm"],
+["Real-time","คำว่า real-time system หมายถึงข้อใดถูกต้องที่สุด",["ระบบที่เร็วที่สุด","ระบบที่ตอบสนองทันกำหนดเวลาอย่างแน่นอน (deterministic)","ระบบที่ต่ออินเทอร์เน็ต","ระบบที่ใช้ CPU หลายคอร์"],1,"Real-time = ถูกต้องทั้งผลลัพธ์และเวลา ทัน deadline อย่างคาดการณ์ได้ ไม่จำเป็นต้องเร็วที่สุด"],
+// 7 IIoT
+["IIoT","MQTT ทำงานแบบใด",["Master–Slave polling","Publish/Subscribe ผ่าน Broker","Token ring","Point-to-point serial"],1,"MQTT: publisher ส่ง topic ไปที่ broker, subscriber รับ topic ที่สมัครไว้ เบาและเหมาะกับ IoT (port 1883, TLS 8883)"],
+["IIoT","อุปกรณ์ที่รวบรวมข้อมูลจากเซนเซอร์ แปลง Modbus เป็น MQTT และประมวลผลเบื้องต้นก่อนส่งขึ้น cloud คือ",["IoT gateway / Edge device","Encoder","Servo drive","Relay"],0,"IoT gateway/edge device ทำ protocol conversion และ edge computing ลด latency และ bandwidth"],
+["IIoT","Predictive maintenance ของมอเตอร์ นิยมใช้เซนเซอร์ใดเป็นหลัก",["เซนเซอร์ความสั่นสะเทือน (vibration)","Limit switch","เซนเซอร์ระดับน้ำ","Barcode reader"],0,"การสั่นสะเทือน (ร่วมกับอุณหภูมิ กระแส) บอกการสึกหรอของแบริ่ง/ความไม่สมดุล ทำนายก่อนเสีย"],
+["IIoT","เทคโนโลยีสื่อสารไร้สายใดเหมาะกับเซนเซอร์ที่อยู่ไกลหลายกิโลเมตร ใช้แบตเตอรี่นาน ส่งข้อมูลน้อย",["Wi-Fi","Bluetooth","LoRaWAN","USB"],2,"LoRaWAN = LPWAN ระยะไกล กินไฟต่ำ data rate ต่ำ"],
+// 8 robot
+["Robot","งานประกอบชิ้นส่วนอิเล็กทรอนิกส์ลงแผงวงจรในแนวราบด้วยความเร็วสูง หุ่นยนต์ที่เหมาะที่สุดคือ",["SCARA","Polar","AGV","Gantry ขนาดใหญ่"],0,"SCARA ยืดหยุ่นในแนว XY แข็งในแนว Z เร็วและแม่นยำ เหมาะกับงานประกอบ/insert แนวราบ"],
+["Robot","งานหยิบขนมจากสายพานใส่ถาดด้วยความเร็วหลายร้อยชิ้นต่อนาที ชิ้นงานเบา ควรใช้",["Articulated 6 แกนขนาดใหญ่","Parallel (Delta)","Cylindrical","AGV"],1,"Delta/Parallel เร็วที่สุด แขนเบา เหมาะ pick & place ของเบาความเร็วสูง"],
+["Robot","งานพ่นสีตัวถังรถยนต์ที่ต้องเข้าถึงหลายมุม ควรใช้",["Cartesian","Articulated (jointed arm)","SCARA","Cylindrical"],1,"Articulated (RRR, 6 แกน) ยืดหยุ่นที่สุด เข้าถึงได้หลายทิศทาง"],
+["Robot","หุ่นยนต์ Cartesian มีโครงสร้างข้อต่อ 3 แกนแรกแบบใด",["RRR","RRP","PPP","RPP"],2,"Cartesian/Linear = 3 แกนเลื่อนเชิงเส้น X Y Z (PPP) workspace เป็นกล่องสี่เหลี่ยม"],
+["Robot","หุ่นยนต์ Cylindrical มีโครงสร้างข้อต่อแบบใด",["PPP","RPP","RRR","RRP แบบ SCARA"],1,"Cylindrical = หมุนฐาน (R) + เลื่อนขึ้นลง (P) + ยืดหด (P) → workspace ทรงกระบอก. Polar = RRP workspace ทรงกลม"],
+["Robot","AGV แบบดั้งเดิมนำทางด้วยวิธีใด",["วิ่งตามเทปแม่เหล็ก/สายไฟฝังพื้น/เส้นนำทาง","ใช้ข้อต่อหมุน 6 แกน","ยึดกับรางเหนือศีรษะ","ใช้แขนขนาน 3 แขน"],0,"AGV วิ่งตามเส้นนำทาง (magnetic tape, wire, laser reflector, QR) ต่างจาก AMR ที่นำทางเองด้วยแผนที่/เซนเซอร์"],
+// 9 motion
+["Motion","การใช้ function block motion ที่อยู่ในซอฟต์แวร์ของ PLC สั่ง pulse ให้ drive โดยไม่ซื้อฮาร์ดแวร์เพิ่ม เป็น motion controller แบบใด",["Software in controller","Dedicated add-on hardware","Dedicated motion controller","Hard-wired relay"],0,"ซอฟต์แวร์ใน controller เดิม ถูกที่สุด แต่ประสิทธิภาพและจำนวนแกนจำกัด"],
+["Motion","เครื่องจักรต้องประสาน 8 แกนพร้อมกันด้วยความเร็วสูงและ interpolation ซับซ้อน ควรเลือกแบบใด",["Software in controller","Dedicated add-on hardware with controller","Dedicated motion controller","ไม่ต้องใช้ controller"],2,"Dedicated (standalone) motion controller มีโปรเซสเซอร์ของตัวเอง ประสิทธิภาพสูงสุด หลายแกน"],
+["Motion","เครื่องเจาะรูแผ่น PCB บนโต๊ะ XY เป็นการควบคุมแบบใด",["2D point-to-point","2D path control","3D path control","1D path control"],0,"เจาะรูสนแค่ตำแหน่งรู ไม่สนเส้นทางระหว่างรู → PTP บนระนาบ XY = 2D PTP"],
+["Motion","เครื่องตัดเลเซอร์ตัดแผ่นเหล็กตามรูปทรงโค้ง เป็นการควบคุมแบบใด",["1D point-to-point","2D point-to-point","2D path control","3D point-to-point"],2,"ต้องคุมทุกจุดบนเส้นทาง ประสาน X–Y ด้วย interpolation → 2D path (contouring)"],
+["Motion","อุปกรณ์ป้อนกลับตำแหน่งที่ใช้บ่อยที่สุดในระบบ servo คือ",["Encoder","Thermocouple","Load cell","Pressure switch"],0,"Encoder (หรือ resolver) ติดที่มอเตอร์ ส่งตำแหน่ง/ความเร็วกลับให้ drive/controller ปิดลูป"]
+];
+const F=[
+["OEE = ______ × ______ × ______","Availability × Performance × Quality"],
+["ระดับ OEE ระดับโลก (World-class) ประมาณ ______ %","85%"],
+["TQM ย่อมาจาก ______","Total Quality Management"],
+["SOP ย่อมาจาก ______","Standard Operating Procedure"],
+["HTTP ใช้ port ______ ส่วน HTTPS ใช้ port ______","80 และ 443"],
+["HTTPS = HTTP + ______","TLS (เดิมคือ SSL)"],
+["Socket ประกอบด้วย ______ + ______","IP address + Port number"],
+["Real-time ที่พลาด deadline แล้วเกิดอันตราย/ระบบล้มเหลว เรียกว่า ______","Hard real-time"],
+["SCARA ย่อมาจาก ______","Selective Compliance Assembly (Articulated) Robot Arm"],
+["AGV ย่อมาจาก ______","Automated Guided Vehicle"],
+["การควบคุมที่สนเฉพาะตำแหน่งต้นและปลายเรียกว่า ______ ส่วนที่คุมทุกจุดบนเส้นทางเรียกว่า ______","Point-to-point (PTP) และ Path / Continuous path (contouring) control"],
+["Muri = ______ , Mura = ______ , Muda = ______","Overburden (ภาระเกิน), Unevenness (ไม่สม่ำเสมอ), Waste (สูญเปล่า)"]
+];
+const K=[["availability","performance","quality"],["85"],["total","quality","management"],["standard","operating","procedure"],["80","443"],["tls"],["ip","port"],["hard"],["selective","compliance","assembly"],["automated","guided","vehicle"],["point","path"],["overburden","unevenness","waste"]];
+const L='ABCD',SK='inc354-practice-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(SK))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+let h=`<h2 id="mcq">ชุดที่ 1 · ตอนที่ 1 ปรนัย (40 ข้อ)</h2><p class="sub">กดเลือกคำตอบ ระบบจะตรวจและโชว์เฉลยทันที</p><div class="score" id="sc"></div>`;
+h+=M.map((m,i)=>`<div class="q" data-m="${i}"><span class="n">${i+1}.</span>${m[1]}<span class="tag">${m[0]}</span><ol>${m[2].map((o,j)=>`<li><button type="button" class="op" data-j="${j}">${L[j]}. ${o}</button></li>`).join('')}</ol><details><summary>เฉลย: ${L[m[3]]}</summary><p>${m[4]}</p></details></div>`).join('');
+h+=`<h2 id="fill">ตอนที่ 2 · เติมคำ (12 ข้อ)</h2><p class="sub">พิมพ์คำตอบเป็นภาษาอังกฤษ แล้วกด ตรวจ หรือ Enter (ระบบเช็กคำสำคัญ ถ้าไม่ผ่านให้เทียบกับเฉลยเอง)</p>`;
+h+=F.map((f,i)=>`<div class="q" data-f="${i}"><span class="n">${i+1}.</span>${f[0]}<div class="row"><input type="text" aria-label="คำตอบข้อ ${i+1}" autocomplete="off"><button type="button" class="ck">ตรวจ</button><span class="res"></span></div><details><summary>เฉลย</summary><p>${f[1]}</p></details></div>`).join('');
+const main=document.getElementById('main');
+main.innerHTML=h+document.getElementById('written').innerHTML;
+main.querySelectorAll('.wq').forEach((q,i)=>{q.dataset.w=i;q.querySelector('details').insertAdjacentHTML('beforebegin',`<textarea rows="8" aria-label="พิมพ์คำตอบ" placeholder="พิมพ์คำตอบที่นี่ (บันทึกอัตโนมัติในเครื่องนี้)"></textarea><div class="row"><button type="button" class="sw">ดูเฉลยเทียบ</button></div>`)});
+const rev=q=>{q.classList.add('rev');q.querySelector('details').open=true};
+const score=()=>{let n=0,c=0;M.forEach((m,i)=>{if(st['m'+i]!=null){n++;if(st['m'+i]==m[3])c++}});document.getElementById('sc').textContent=`ตอบแล้ว ${n}/40 · ถูก ${c} ข้อ`};
+const pick=(q,j)=>{const i=+q.dataset.m,a=M[i][3];q.querySelectorAll('.op').forEach(b=>{const k=+b.dataset.j;b.classList.toggle('ok',k===a);b.classList.toggle('bad',k===j&&j!==a);b.classList.toggle('me',k===j)});rev(q)};
+const norm=x=>x.toLowerCase().replace(/\s+/g,' ');
+const chk=q=>{const i=+q.dataset.f,v=norm(q.querySelector('input').value),r=q.querySelector('.res');if(!v.trim())return;const ok=K[i].every(k=>v.includes(k));r.textContent=ok?'ถูก':'ยังไม่ครบ ดูเฉลยเทียบ';r.className='res '+(ok?'good':'nope');rev(q)};
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');
+if(b.classList.contains('op')){const j=+b.dataset.j;st['m'+q.dataset.m]=j;save();pick(q,j);score()}
+else if(b.classList.contains('ck')){chk(q)}
+else if(b.classList.contains('sw')){rev(q)}});
+main.addEventListener('input',e=>{const q=e.target.closest('.q');if(!q)return;if(q.dataset.f!=null)st['f'+q.dataset.f]=e.target.value;if(q.dataset.w!=null)st['w'+q.dataset.w]=e.target.value;save()});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){chk(e.target.closest('.q'))}});
+main.querySelectorAll('[data-m]').forEach(q=>{const v=st['m'+q.dataset.m];if(v!=null)pick(q,v)});
+main.querySelectorAll('[data-f]').forEach(q=>{const v=st['f'+q.dataset.f];if(v){q.querySelector('input').value=v;chk(q)}});
+main.querySelectorAll('[data-w]').forEach(q=>{const v=st['w'+q.dataset.w];if(v)q.querySelector('textarea').value=v});
+score();
+const tg=document.getElementById('tg');
+tg.addEventListener('click',()=>{const on=!document.body.classList.contains('showall');document.body.classList.toggle('showall',on);if(on)main.querySelectorAll('details').forEach(d=>d.open=true);tg.textContent=on?'ซ่อนเฉลยที่ยังไม่ได้ตอบ':'แสดงเฉลยทั้งหมด'});
+document.getElementById('rs').addEventListener('click',()=>{st={};save();location.reload()});
+}
+</script>
 
 <script>
-const categories = [
-  { id: 'B00', name: 'BASIC-00: Introduction to Computer', color: '#6c5ce7' },
-  { id: 'B01', name: 'BASIC-01: Computer Architecture', color: '#0984e3' },
-  { id: 'B02', name: 'BASIC-02: System Buses', color: '#00b894' },
-  { id: 'B03', name: 'BASIC-03: Data and Memory', color: '#fdcb6e' },
-  { id: 'B04', name: 'BASIC-04: Address Decoder', color: '#e17055' },
-  { id: 'B05', name: 'BASIC-05: CPU Families & ISA', color: '#d63031' },
-  { id: 'B06', name: 'BASIC-06: Embedded Systems', color: '#e84393' },
-  { id: 'B07', name: 'BASIC-07: RISC-V & Assembly', color: '#00cec9' },
+{
+const G=[
+{h:"ROI, TQM, SOP และ OEE",qs:[
+{t:"s",q:"ลงทุนติดตั้งสถานีคัดชิ้นงาน 240,000 บาท ใน 2 ปีประหยัดได้รวม 360,000 บาท และมีค่าเดินระบบเพิ่มรวม 60,000 บาท ROI สะสมของโครงการเท่ากับเท่าใด",o:["25%","50%","125%","150%"],a:0,e:"เงินประหยัดหลังหักค่าเดินระบบ = 360,000 − 60,000 = 300,000 บาท หักเงินลงทุน 240,000 เหลือผลตอบแทนสุทธิ 60,000 บาท → ROI = 60,000 ÷ 240,000 × 100 = 25% (ตลอด 2 ปี)"},
+{t:"s",q:"Which approach is illustrated? ฝ่ายออกแบบ จัดซื้อ และผลิต ใช้ข้อร้องเรียนของลูกค้าตั้งเป้าคุณภาพร่วมกัน และทบทวนผลทุกเดือน",o:["Total Productive Maintenance (TPM)","Final inspection","Total Quality Management (TQM)","Standard Operating Procedure (SOP)"],a:2,e:"ทุกฝ่ายร่วมกันปรับปรุงคุณภาพทั่วองค์กร เริ่มจากความต้องการลูกค้า = TQM. TPM เน้นดูแลเครื่องจักร ส่วนการตรวจปลายไลน์เป็นแค่กิจกรรมหนึ่งของระบบคุณภาพ"},
+{t:"p",q:"จับคู่ความหมายของ SOP ในเอกสารแต่ละฉบับ",it:["Production milestone — SOP date = 15 June","Operator training — ทบทวน SOP วิธีเปลี่ยนหัวจับ"],o:["Standard cycle time","Standard Operating Procedure","System operating pressure","Start of Production"],a:[3,1],e:"คำว่า date ในแผนโครงการ = วันเริ่มผลิตจริง (Start of Production). เอกสารฝึกพนักงานให้ทำตามขั้นตอนเดียวกัน = Standard Operating Procedure. ระวัง: SOP มี 2 ความหมาย ดูบริบท"},
+{t:"s",q:"กะหนึ่งวางแผนผลิต 450 นาที เดินจริง 405 นาที เวลาผลิตอุดมคติ 0.9 นาที/ชิ้น ผลิตรวม 400 ชิ้น ผ่านครั้งแรก 380 ชิ้น OEE เท่ากับเท่าใด",o:["80%","76%","85.5%","95%"],a:1,e:"A = 405/450 = 0.90 · P = (0.9 × 400)/405 ≈ 0.8889 · Q = 380/400 = 0.95 → OEE = 0.76 = 76%. ตรวจซ้ำ: 380 × 0.9 ÷ 450 = 0.76"},
+{t:"m",q:"โรงงานบันทึกความสูญเสียแยกตาม OEE คู่เหตุการณ์กับตัวประกอบใดถูกต้อง (เลือก 5)",o:["เครื่องเสียและหยุด 40 นาที → Availability","รอบเดินช้ากว่าอุดมคติ → Quality","ชิ้นงานเสียครั้งแรก → Performance","เดินช้ากว่าอัตราอุดมคติ → Performance","ชิ้นงานต้องส่งแก้ → Quality","หยุดเพราะเครื่องเสีย → Quality","เปลี่ยนรุ่นในเวลาที่วางแผนไว้ให้ผลิต → Availability","ชิ้นงานตรวจแล้วต้องคัดทิ้ง → Quality","เวลาปิดโรงงานที่ไม่อยู่ในแผนผลิต → Availability loss"],a:[0,3,4,6,7],e:"A และ G = เครื่องหยุดในเวลาที่วางแผนผลิต → Availability. D เดินช้า → Performance. E และ H ไม่ผ่านตั้งแต่ครั้งแรก → Quality. I เวลาปิดนอกแผนผลิตไม่อยู่ในฐานคำนวณ OEE เลย"}
+]},
+{h:"Lean Automation concept",qs:[
+{t:"s",q:"โรงงานจะติดหุ่นยนต์หยิบถาด แต่ตำแหน่งถาดและลำดับงานของพนักงานยังเปลี่ยนทุกกะ ขั้นแรกที่สอดคล้องกับ Lean Automation คือข้อใด",o:["ซื้อหุ่นยนต์ที่เร็วที่สุด แล้วค่อยวัดผล","วัดการไหล จัดตำแหน่งถาดและวิธีทำงานให้สม่ำเสมอ","เพิ่มจำนวนถาดรอหยิบทุกสถานี","เพิ่มความเร็วสายพานต้นไลน์"],a:1,e:"งานที่แปรผันทำให้เครื่องต้องรองรับความซับซ้อนเกินจำเป็น ต้องลดการเอื้อมและจัดมาตรฐานก่อน จึงเห็นว่างานหยิบส่วนใดควรใช้หุ่นยนต์จริง (Lean ก่อน แล้วค่อย automate)"},
+{t:"s",q:"มีเวลาผลิตสุทธิ 390 นาที/กะ ลูกค้าต้องการ 260 ชิ้น/กะ สถานีเดียวทำได้หนึ่งชิ้นทุก 105 วินาที ข้อใดสรุปถูกต้องเมื่อไม่มีเครื่องขนาน",o:["Takt = 105 s/ชิ้น และผลิตทัน","Takt = 90 s/ชิ้น และผลิตทัน","Takt = 150 s/ชิ้น และผลิตทัน","Takt = 90 s/ชิ้น และผลิตไม่ทัน"],a:3,e:"Takt = เวลาผลิตสุทธิ ÷ ความต้องการ = 390 × 60 ÷ 260 = 90 s/ชิ้น แต่สถานีใช้ 105 s/ชิ้น (cycle time > takt) ช้ากว่า 15 s/ชิ้น จึงส่งไม่ครบกะ"},
+{t:"p",q:"จับคู่การจัดการไลน์กับคำศัพท์",it:["ปลายทางเบิกถาดไปแล้วจึงส่งสัญญาณให้ต้นทางเติม","ต้นทางส่งของทันทีที่ผลิตเสร็จ แม้โต๊ะปลายทางเต็ม","กระจายรุ่นงานหนักและงานเบาให้สม่ำเสมอตลอดกะ"],o:["Heijunka","Jidoka","Pull","Push"],a:[2,3,0],e:"เบิกจากปลายทางเป็นตัวเริ่มเติมของ = Pull. ผลักงานจากต้นทางตามแผน = Push. กระจายปริมาณและชนิดงานให้เรียบ = Heijunka"},
+{t:"s",q:"A station detects an abnormal assembly, stops and calls the operator. หลักการใดตรงกับพฤติกรรมทั้งสามอย่าง",o:["Jidoka","Heijunka","Takt time","Kanban"],a:0,e:"Jidoka = ตรวจพบความผิดปกติ หยุด และแจ้งคนแก้ที่จุดเกิดเหตุ. Kanban เป็นสัญญาณสั่งผลิต/เติมของ"},
+{t:"m",q:"สถานีปั๊มส่งงานได้ 80 ชิ้น/ชม. สถานีประกอบรับได้ 50 ชิ้น/ชม. ลูกค้าต้องการ 55 ชิ้น/ชม. การปรับไลน์สองอย่างใดตอบปัญหาได้ตรงจุด (เลือก 2)",o:["เพิ่มความเร็วสถานีปั๊มเป็น 100 ชิ้น/ชม.","วัดงานย่อยสถานีประกอบแล้วปรับให้ทำได้อย่างน้อย 55 ชิ้น/ชม.","ขยายพื้นที่กองงานเป็นสองเท่า","ใช้สัญญาณเบิกและจำกัด WIP ระหว่างสองสถานี","ลดเวลาพักของพนักงานปั๊ม"],a:[1,3],e:"สถานีประกอบคือคอขวด ขาดกำลัง 5 ชิ้น/ชม. ต้องลดเวลางานย่อยที่คอขวด และจำกัด WIP เพื่อลดการกองรอ. เพิ่มกำลังปั๊มหรือขยายที่กองไม่ได้แก้คอขวด"}
+]},
+{h:"Web server for PLC",qs:[
+{t:"p",q:"ช่างเปิดหน้า Diagnostics ของ PLC ผ่านเบราว์เซอร์ จับคู่บทบาท",it:["อุปกรณ์/โปรแกรมที่เริ่มส่งคำขอหน้าเว็บ","ฝั่งที่ส่งข้อมูลสถานะ CPU กลับมาตอบคำขอ"],o:["Web browser บนคอมพิวเตอร์","Ethernet switch","PLC CPU ที่เปิด Web server","เซนเซอร์ภาคสนาม"],a:[0,2],e:"เบราว์เซอร์ = client ที่เริ่ม request. Web server ใน CPU อ่านข้อมูลที่เปิดให้เข้าถึงแล้วส่ง response กลับ. สวิตช์แค่ส่งต่อข้อมูลในเครือข่าย"},
+{t:"s",q:"CPU S7-1500 ตั้งค่า IP แล้วและสื่อสารกับเครื่องวิศวกรรมได้ แต่โครงการยังปิด Web server ที่ CPU ควรตั้งค่าใดเพื่อให้บริการหน้าเว็บได้",o:["เปิดหน้า Watch table บนเครื่องวิศวกรรมเท่านั้น","ตั้งพอร์ตเบราว์เซอร์เป็น 1880","เปลี่ยนคาบสแกน PLC ให้เท่ากับรีเฟรชของจอ","เปิด Web server ใน CPU Properties และโหลดการตั้งค่าลง CPU"],a:3,e:"มี IP แค่ระบุเครื่องได้ แต่บริการเว็บต้องเปิดใน CPU Properties และ download ลง CPU จริง ถ้าเข้าทาง HTTPS ก็ใช้ใบรับรองและสิทธิ์ผู้ใช้ตามที่ตั้ง"},
+{t:"s",q:"Which page helps investigate the order of past CPU events? ช่างต้องการดูว่าเหตุขัดข้องใดถูกบันทึกก่อนหลัง",o:["Start page","Diagnostics buffer","Tag status","Watch table"],a:1,e:"Diagnostics buffer = บันทึกเหตุการณ์ของ CPU เรียงลำดับเวลา เหมาะไล่ลำดับความผิดปกติ. Tag status / Watch table ดูค่าตัวแปรขณะเฝ้าดูเท่านั้น"},
+{t:"s",q:"หน้าเว็บดึงค่า Tag เพียงครั้งเดียวทุก 5 s ส่วน PLC อ่านอินพุตทุก 10 ms สัญญาณติดครั้งเดียว 100 ms แล้วดับ ไม่มีการเก็บประวัติ ข้อใดเป็นไปได้",o:["ทุกครั้งที่ PLC อ่านได้ เว็บจะแสดงทันที","PLC อ่านสัญญาณได้เฉพาะตอนเว็บรีเฟรช","PLC เห็นสัญญาณ แต่หน้าเว็บอาจพลาดทั้งพัลส์","การเปิด HTTPS ทำให้เว็บไม่พลาดพัลส์"],a:2,e:"พัลส์ 100 ms ยาวกว่ารอบอ่าน 10 ms (PLC เห็น) แต่สั้นกว่ารอบดึง 5 s มาก จึงอาจเกิดและดับระหว่างการอ่านของเว็บสองครั้ง ถ้าจะดูเหตุการณ์สั้นย้อนหลังต้องบันทึกหรือค้างสถานะ (latch) ไว้"},
+{t:"m",q:"ผู้ใช้มีสิทธิ์ดูข้อมูลบน Web server ของ S7-1500 งานใดเป็นหน้าที่ตรวจติดตามผ่านเบราว์เซอร์ตามคู่มือ (เลือก 3)",o:["อ่าน Diagnostics buffer","ดูประวัติ Tag ทุกครั้งที่เปลี่ยนผ่านหน้า Tag status แม้ไม่ได้บันทึก","ดูสถานะของโมดูล","ยืนยันระยะจริงของเพลาโดยไม่มีอุปกรณ์วัด","ดูค่าของ PLC tag ที่ได้รับสิทธิ์"],a:[0,2,4],e:"เว็บแสดงบันทึกวินิจฉัย สถานะโมดูล และค่าตัวแปรที่มีสิทธิ์. Tag status แสดงค่าขณะอ่านเท่านั้น ดูย้อนหลังต้องมีการเก็บข้อมูล. ระยะเพลาจริงต้องมีแหล่งวัดป้อนเข้าระบบ"}
+]},
+{h:"Socket สำหรับ HTTP",qs:[
+{t:"s",q:"สำหรับ TCP over IPv4 ข้อมูลคู่ใดระบุ socket address ของปลายทางหนึ่งฝั่งได้",o:["IP address + subnet mask","IP address + TCP port","MAC address + VLAN ID","DNS name + URL path"],a:1,e:"IP ระบุโฮสต์ ส่วน TCP port ระบุบริการบนโฮสต์นั้น เช่น 192.0.2.20:80. subnet mask แค่บอกขอบเขตเครือข่าย"},
+{t:"s",q:"Which socket type carries a conventional HTTP/1.1 connection over TCP?",o:["SOCK_DGRAM","SOCK_RAW","SOCK_SEQPACKET","SOCK_STREAM"],a:3,e:"TCP ส่งข้อมูลเป็นกระแสไบต์ที่เรียงลำดับ → stream socket (SOCK_STREAM). SOCK_DGRAM ใช้กับ UDP"},
+{t:"s",q:"คำขอออกจาก 198.51.100.34:53120 ไปยัง 192.0.2.20:80 บน TCP เดิม โดยไม่มี NAT คู่ต้นทาง → ปลายทางของแพ็กเก็ตตอบกลับคือข้อใด",o:["192.0.2.20:80 → 198.51.100.34:53120","192.0.2.20:53120 → 198.51.100.34:80","198.51.100.34:80 → 192.0.2.20:53120","192.0.2.20:80 → 198.51.100.34:80"],a:0,e:"ตอบกลับจาก socket เดิมของ server (พอร์ต 80) ไปยัง socket เดิมของ client (พอร์ตชั่วคราว 53120) คือสลับทั้ง IP และพอร์ตระหว่างต้นทางกับปลายทาง"},
+{t:"m",q:"เบราว์เซอร์บนเครื่องเดียวเปิด TCP ไปยัง 192.0.2.20:80 พร้อมกันสองการเชื่อมต่อ ใช้ IP ต้นทางเดียวกัน แต่พอร์ตต้นทางคือ 52010 และ 52011 เลือกข้อความที่ถูก (เลือก 2)",o:["เซิร์ฟเวอร์ต้องเปลี่ยนพอร์ตเป็น 81 สำหรับการเชื่อมต่อที่สอง","ทั้งสองการเชื่อมต่อใช้พอร์ตบริการ 80 ร่วมกันได้","ทั้งสองรายการเป็น TCP connection เดียวกัน","พอร์ตต้นทางที่ต่างกันทำให้คู่ socket ต่างกัน","พอร์ตต้นทางของ client ต้องเท่ากับ 80"],a:[1,3],e:"TCP แยก connection ด้วย IP + พอร์ตของทั้งสองฝั่ง แม้ปลายทางเหมือนกัน พอร์ต client 52010 กับ 52011 ทำให้เป็นคนละ connection เซิร์ฟเวอร์จึงรับหลาย connection ผ่านพอร์ต 80 เดียวได้"},
+{t:"s",q:"เว็บเซิร์ฟเวอร์กำลังรอรับที่พอร์ต 80 เมื่อเปิดการเชื่อมต่อ TCP ใหม่สำหรับ HTTP/1.1 ลำดับใดถูกต้อง",o:["Server ส่ง HTTP response → Client เปิด TCP → Client ส่ง request","Client ส่ง HTTP request → Server จึงเริ่มรอที่พอร์ต","Client เปิด TCP สำเร็จ → ส่ง HTTP request → Server ส่ง HTTP response","Client เปิด UDP → ส่ง HTTP request ผ่าน TCP เดิม"],a:2,e:"ต้องสร้าง TCP connection ก่อน (3-way handshake) แล้วเบราว์เซอร์จึงส่ง request ผ่านกระแสไบต์ และเซิร์ฟเวอร์ส่ง response กลับ"}
+]},
+{h:"HTTP เทียบกับ HTTPS",qs:[
+{t:"p",q:"จับคู่ URL กับพอร์ตปลายทางตั้งต้น (ไม่ได้ใส่พอร์ตใน URL)",it:["http://plc.example","https://plc.example"],o:["443","1880","80","8080"],a:[2,0],e:"http ใช้พอร์ตตั้งต้น 80, https ใช้ 443. ส่วน 1880 เป็นพอร์ต Node-RED ในแล็บ"},
+{t:"s",q:"ผู้ดูแลระบุว่าเซิร์ฟเวอร์รองรับ TLS และให้ใช้ URL https://plc.example:8443/status เบราว์เซอร์จะใช้การเชื่อมต่อแบบใด",o:["HTTP พอร์ต 80","HTTPS พอร์ต 8443","HTTPS พอร์ต 443","HTTP พอร์ต 8443"],a:1,e:"https บอกว่าใช้ HTTPS และ :8443 ระบุพอร์ตตรงๆ. 443 เป็นค่าตั้งต้นเฉพาะเมื่อ URL ไม่ได้กำหนดพอร์ต"},
+{t:"m",q:"เมื่อ TLS ทำงานปกติและตรวจสอบใบรับรองเซิร์ฟเวอร์ผ่าน คุณสมบัติใดเป็นผลจาก TLS (เลือก 3)",o:["เข้ารหัสข้อมูลระหว่างทาง","ให้สิทธิ์เขียน PLC tag แก่ผู้ใช้ทุกคน","รับประกันว่าเบราว์เซอร์อัปเดตภายใน 10 ms","ตรวจจับการดัดแปลงข้อมูลระหว่างทาง","ช่วยยืนยันตัวตนเซิร์ฟเวอร์ที่เชื่อมต่อ","ตรวจวัดความแม่นยำของเซนเซอร์"],a:[0,3,4],e:"TLS ให้ความลับ (encryption), ความถูกต้องครบถ้วน (integrity) และยืนยันตัวตน server ด้วยใบรับรอง. สิทธิ์แก้ไขขึ้นกับบัญชีผู้ใช้ ส่วนเวลาอัปเดตและความแม่นเซนเซอร์เป็นคนละเรื่อง"},
+{t:"s",q:"ใบรับรองครอบคลุมชื่อ plc-a.example เท่านั้น ผู้ใช้เปิด HTTPS ด้วย plc-b.example ซึ่งชี้ไปเครื่องเดียวกัน สาเหตุใดอธิบายคำเตือนเรื่องชื่อได้ตรงที่สุด",o:["พอร์ต 443 ใช้กับชื่อ DNS ไม่ได้","HTTP ต้องใช้ใบรับรองเสมอ","ชื่อที่เปิดไม่ตรงกับชื่อที่ใบรับรองครอบคลุม","การใช้ชื่อสองชื่อทำให้ PLC เปลี่ยน IP"],a:2,e:"เบราว์เซอร์เทียบชื่อ/IP ที่ใช้เปิดกับชื่อในใบรับรอง แม้ DNS สองชื่อชี้เครื่องเดียวกัน ใบรับรองที่ครอบคลุมแค่ชื่อแรกก็ยืนยันชื่อที่สองไม่ได้"},
+{t:"s",q:"Which statement is FALSE? เมื่อเชื่อมต่อหน้าเว็บ PLC ผ่าน HTTPS สำเร็จ ข้อความใดผิด",o:["ข้อมูลที่ส่งได้รับการปกป้องด้วย TLS","ระบบยังแยกสิทธิ์อ่านและสิทธิ์เขียนได้","เซิร์ฟเวอร์ใช้พอร์ตที่กำหนดเองได้","ผู้ใช้ที่อ่านค่าได้จะเขียนค่าได้ทันที"],a:3,e:"HTTPS คุ้มครองช่องทางสื่อสารเท่านั้น สิทธิ์อ่าน/เขียนกำหนดโดยระบบผู้ใช้ของ PLC จึงอ่านได้แต่ไม่มีสิทธิ์เขียนก็ได้"}
+]},
+{h:"Soft, firm และ hard real-time",qs:[
+{t:"s",q:"A trend display is refreshed late. วิศวกรยังใช้ข้อมูลที่มาช้าเพื่อดูแนวโน้มได้ แต่ความลื่นไหลของหน้าจอลดลง ข้อกำหนดนี้เป็นประเภทใด",o:["Hard real-time","Firm real-time","Soft real-time","เลือกไม่ได้จนกว่าจะทราบความเร็ว CPU"],a:2,e:"ข้อมูลหลัง deadline ยังมีคุณค่าแต่คุณภาพลดลง = Soft. ประเภทขึ้นกับผลของการมาช้า ไม่ใช่ความเร็ว CPU"},
+{t:"s",q:"เครื่องคัดผลไม้ยอมให้บางชิ้นไปถาดตรวจซ้ำ หากผลกล้องมาหลังชิ้นนั้นผ่านหัวคัด ระบบจะทิ้งผลของชิ้นนั้น ข้อใดตรงที่สุด",o:["Firm real-time","Soft real-time","Hard real-time","ไม่มี deadline"],a:0,e:"ผลที่มาช้าไม่มีประโยชน์กับชิ้นนั้นแล้ว (ทิ้ง) แต่ไลน์ยอมให้เกิดบางครั้งและเดินต่อได้ = Firm"},
+{t:"s",q:"ระบบป้องกันต้องออกคำสั่งภายใน 20 ms ทุกครั้ง การเกิน 20 ms เพียงครั้งเดียวทำให้ผิดข้อกำหนดการป้องกัน จัดเป็นประเภทใด",o:["Soft เพราะค่าเป็นมิลลิวินาที","Firm เพราะยังส่งคำสั่งได้ภายหลัง","Soft เพราะใช้ค่าเฉลี่ยทดแทนได้","Hard เพราะต้องทันเส้นตายทุกรอบ"],a:3,e:"คำว่า 'ทุกครั้ง' และพลาดครั้งเดียว = ล้มเหลว → Hard. ตัวเลข 20 ms บอกขอบเขตเวลา แต่ประเภทดูจากผลเมื่อเกิน"},
+{t:"p",q:"สองฟังก์ชันมี deadline เท่ากันที่ 50 ms จับคู่ตามผลเมื่อช้า",it:["ภาพช้าหนึ่งเฟรมยังใช้ดูสภาพเครื่องย้อนหลังได้ แต่ประโยชน์ลดลง","ผลคัดชิ้นส่วนที่มาช้าต้องทิ้งผลนั้น ไลน์ยอมข้ามได้บางชิ้น"],o:["Firm real-time","Hard real-time","Soft real-time"],a:[2,0],e:"ภาพที่ช้ายังใช้ได้แต่ค่าลด = Soft. ผลคัดที่ใช้ไม่ได้แต่ยอมพลาดบางชิ้น = Firm. deadline เท่ากันแต่ผลของการพลาดต่างกัน"},
+{t:"s",q:"งานมี hard deadline 10 ms วัดเวลาตอบสนองสี่รอบได้ 4, 5, 6 และ 12 ms ข้อใดสรุปผลการทดสอบนี้ถูกต้อง",o:["ผ่าน เพราะค่าเฉลี่ย 6.75 ms","ผิดข้อกำหนดอย่างน้อยหนึ่งครั้ง","ผ่าน เพราะรอบส่วนใหญ่ต่ำกว่า 10 ms","กลายเป็น soft real-time เพราะมีรอบช้า"],a:1,e:"ค่าเฉลี่ย 6.75 ms ไม่มีความหมายสำหรับ hard deadline รอบที่ 4 ใช้ 12 ms เกินเส้นตาย 2 ms จึงผิดข้อกำหนด (hard ดูค่าแย่ที่สุด worst-case)"}
+]},
+{h:"IIoT hardware and applications",qs:[
+{t:"p",q:"จับคู่อุปกรณ์กับหน้าที่ในไลน์บรรจุ",it:["เปลี่ยนอุณหภูมิให้เป็นสัญญาณที่ระบบรับรู้","อ่านอินพุตและสั่งวาล์วตามโปรแกรมควบคุม","รวบรวมข้อมูลจาก PLC แล้วส่งต่อไปบริการบนเครือข่าย"],o:["Industrial gateway","PLC","Temperature sensor","Dashboard"],a:[2,1,0],e:"เซนเซอร์ = ต้นทางค่าที่วัด. PLC ประมวลผลตรรกะและสั่งเอาต์พุต. Gateway (เช่น SIMATIC IOT2040) เชื่อมระบบภาคสนามกับเครือข่าย/บริการชั้นบน. Dashboard แสดงข้อมูลให้คนดู"},
+{t:"s",q:"ในแล็บ Week 12 เครื่อง IOT2040 ใช้ IP 192.168.200.1 และเปิด Node-RED ตามคู่มือ ในเบราว์เซอร์ต้องใส่พอร์ตใดเพื่อเข้า editor",o:["80","443","502","1880"],a:3,e:"เปิด 192.168.200.1:1880 เพื่อเข้า Node-RED editor. 80/443 เป็นค่าตั้งต้นของ HTTP/HTTPS, 502 คือ Modbus TCP"},
+{t:"s",q:"Gateway ต้องส่งค่าอุณหภูมิหนึ่งครั้ง ให้ระบบเก็บประวัติและ Dashboard สมัครรับ topic เดียวกันผ่าน broker ควรเลือกโปรโตคอลใด",o:["MQTT","HTTP แบบ client ดึงข้อมูลทีละราย","DNS","NTP"],a:0,e:"publish / subscribe / topic / broker = MQTT. HTTP เป็นแบบถาม–ตอบรายคำขอ"},
+{t:"s",q:"ใน Dashboard กำหนด SP = 60 °C, HI = 75 °C, LO = 45 °C ขณะนี้ PV = 79 °C เงื่อนไขเตือนใช้ค่ากระบวนการจริง หน้าจอควรแสดงอะไร",o:["NORMAL เพราะ SP อยู่ระหว่าง LO กับ HI","LO เพราะ SP ต่ำกว่า PV","HI เพราะ PV สูงกว่า HI","NORMAL เพราะ PV ยังไม่เท่ากับ SP"],a:2,e:"เทียบ PV = 79 °C กับขอบเขต: 79 > 75 → HI. SP เป็นค่าเป้าหมายของการควบคุม ไม่ได้ใช้ตัดสิน alarm"},
+{t:"m",q:"ต้องการใช้ IIoT ช่วยวางแผนบำรุงรักษามอเตอร์จากแนวโน้มการสั่น ควรเลือกข้อมูลหรือวิธีใด (เลือก 2)",o:["เก็บเฉพาะเลขเครื่องและวันที่ซื้อ","บันทึกค่าการสั่นพร้อมเวลาและสภาวะโหลดหรือรอบ","สรุปว่าแบริ่งเสียทุกครั้งที่ค่าครั้งเดียวสูงขึ้น","เปรียบเทียบแนวโน้มภายใต้สภาวะใกล้กันเพื่อกำหนดการตรวจ","เก็บเพียงสถานะหน้าจอเปิดหรือปิด"],a:[1,3],e:"การสั่นต่างกันตามรอบและโหลด ต้องเก็บเงื่อนไขพร้อมเวลา แล้วเทียบแนวโน้มในสภาวะใกล้กัน ค่าที่กระโดดครั้งเดียวมีสาเหตุได้หลายอย่าง"}
+]},
+{h:"หุ่นยนต์อุตสาหกรรม 7 ประเภท",qs:[
+{t:"s",q:"A robot has two parallel rotary axes for motion in the horizontal plane and a vertical insertion stroke. เลือกแขนสำหรับหยิบขั้วต่อแล้วกดเสียบจากด้านบน",o:["Polar","Jointed arm","Cylindrical","SCARA"],a:3,e:"SCARA มีแกนหมุนหลักขนานกัน กวาดในระนาบ XY แล้วเลื่อนแกน Z เสียบแนวดิ่ง"},
+{t:"p",q:"จับคู่ระบบลำเลียงกับโครงสร้างที่ระบุ",it:["ชุดหยิบเหนือเครื่องมีรางเลื่อน X, Y, Z ตั้งฉากกันและฐานติดตั้งถาวร","รถบรรทุกพาเลตเคลื่อนระหว่างคลังกับสายประกอบตามเส้นทางนำทาง"],o:["AGV","Parallel / Delta","Linear / Cartesian gantry","SCARA"],a:[2,0],e:"รางตรงตั้งฉากกัน = Cartesian/Gantry. รถที่ย้ายทั้งคันตามเส้นนำทาง = Automated Guided Vehicle (AGV)"},
+{t:"p",q:"จับคู่แขนที่ต่างก็มีฐานหมุนและแขนยืดหดได้",it:["เปลี่ยนความสูงด้วยการเลื่อนขึ้นลงตามเสาตั้ง","เปลี่ยนระดับปลายแขนด้วยการปรับมุมก้มเงยที่ข้อต่อ"],o:["SCARA","Polar / Spherical","Cylindrical","Cartesian"],a:[2,1],e:"Cylindrical = หมุนฐาน + เลื่อนแนวดิ่ง + ยืดแนวรัศมี → ทรงกระบอก. Polar = หมุนฐาน + มุมก้มเงย + ยืด → ทรงกลม"},
+{t:"s",q:"ต้องเชื่อมตัวถังหลายด้าน หัวเชื่อมต้องเปลี่ยนทิศรอบชิ้นงาน ภาพเครื่องแสดงข้อไหล่ ศอก และข้อมือหมุนต่ออนุกรม ชนิดใดตรงที่สุด",o:["Cylindrical","Jointed arm / Articulated","Cartesian gantry แบบ 3 ราง","AGV"],a:1,e:"ข้อต่อหมุนต่อกันหลายข้อ (ไหล่ ศอก ข้อมือ) เข้าถึงหลายท่าและเปลี่ยนทิศหัวเชื่อมได้ = Articulated"},
+{t:"s",q:"เครื่องคัดขนมเบาบนสายพานใช้แขนหลายชุดโยงจากฐานด้านบนมายังแท่นหัวจับเดียวกันและเคลื่อนที่เร็ว ควรระบุชนิดใด",o:["Parallel / Delta","SCARA","Polar","Jointed arm"],a:0,e:"หลายสายข้อต่อทำงานร่วมกันกำหนดตำแหน่งแท่นเดียว = Parallel/Delta ส่วนเคลื่อนที่เบา เหมาะคัดของเล็กความเร็วสูง"}
+]},
+{h:"Motion control · สถาปัตยกรรม มิติ และวิถี",qs:[
+{t:"p",q:"จับคู่ว่าใครคำนวณการเคลื่อนที่ของเครื่อง",it:["CPU หลักของ PLC รันฟังก์ชัน Motion เอง","PLC คุมลำดับงาน และการ์ดเสริมรับหน้าที่สร้างวิถี","ชุดควบคุม CNC แยกต่างหากคำนวณวิถีหัวกัด"],o:["Dedicated motion controller","Software in controller","Dedicated add-on hardware with controller"],a:[1,2,0],e:"คำนวณใน CPU หลัก = Software in controller. แบ่งให้โมดูลเสริม = Add-on hardware. ตัวควบคุมเฉพาะแยก = Dedicated motion controller. จำนวนแกนอย่างเดียวบอกสถาปัตยกรรมไม่ได้"},
+{t:"s",q:"เครื่องกดมีแกน X เดียว ช่วงที่ 1 ให้ไปหยุดที่ 100 mm โดยงานสนใจแค่จุดหยุด ช่วงที่ 2 ขึ้นรูปโดยต้องติดตามตำแหน่ง x(t) ที่กำหนดทุกช่วงเวลา คู่ใดเรียงถูก",o:["1D Path → 1D PTP","2D PTP → 2D Path","1D PTP → 1D Path/profile","1D PTP → 1D PTP"],a:2,e:"แกนเดียวทั้งสองช่วง ช่วงแรกกำหนดแค่จุดหมาย = PTP ช่วงขึ้นรูปบังคับตำแหน่งตามเวลาต่อเนื่อง = 1D path/profile"},
+{t:"s",q:"โต๊ะ XY ทำสองงาน (1) เลื่อนไปตำแหน่งรูแล้วหยุดก่อนเจาะ โดยนับเฉพาะการย้ายโต๊ะ (2) ลากหัวกาวเป็นวงกลมในระนาบ คู่ใดถูก",o:["2D PTP → 2D Path","2D Path → 2D PTP","1D PTP → 2D PTP","3D PTP → 3D Path"],a:0,e:"ย้ายไปรูสนแค่พิกัดรู = 2D PTP. จ่ายกาวต้องให้ X และ Y สัมพันธ์กันตลอดเพื่อรักษาวงกลม = 2D Path"},
+{t:"s",q:"Gantry มี X, Y, Z งาน ก ย้ายกล่องระหว่างสองพิกัดต่างระดับในพื้นที่โล่ง โดยกำหนดเพียงต้นทางและปลายทาง งาน ข กัดผิวโค้งที่ทั้งสามพิกัดต้องเปลี่ยนสัมพันธ์กัน งาน ก และ ข คืออะไร",o:["3D Path และ 3D PTP","2D PTP และ 3D Path","3D PTP ทั้งสองงาน","3D PTP และ 3D Path"],a:3,e:"ย้ายกล่องระบุตำแหน่งสามมิติแค่ปลายทาง = 3D PTP. กัดผิวกำหนดเส้นทางในสามพิกัดพร้อมกัน = 3D Path"},
+{t:"m",q:"PLC รุ่นหนึ่งรองรับ 3D interpolation ใน CPU หลัก เครื่องนี้ให้ CPU นั้นคำนวณ X, Y, Z เพื่อกัดผิวตามแบบตลอดทาง โดยไม่มีการ์ด Motion เพิ่ม เลือกป้ายกำกับที่ตรงทั้งสองด้าน (เลือก 2)",o:["Dedicated add-on hardware","Software in controller","3D point-to-point","Dedicated motion controller แยกจาก PLC","3D path control"],a:[1,4],e:"'ใน CPU หลัก' = Software in controller. รักษาผิวตลอดทางด้วย XYZ = 3D path control"}
+]},
+{h:"BOM · Bill of Materials",qs:[
+{t:"w",q:"เติมตัวย่อของเอกสารให้ตรงงาน (1) ฝ่ายจัดซื้อต้องการรายการชิ้นส่วนและจำนวนต่อผลิตภัณฑ์หนึ่งหน่วย ______ (2) ฝ่ายผลิตต้องการลำดับการอัด ประกอบ และตรวจสอบ ______",k:["bom","bop"],ans:"(1) BOM – Bill of Materials (2) BOP – Bill of Process",e:"BOM บอกว่าใช้ชิ้นส่วนอะไร กี่หน่วย ส่วน BOP บอกวิธีผลิตและลำดับกระบวนการ รายการชิ้นส่วนอย่างเดียวไม่ได้บอกว่าต้องประกอบอะไรก่อน"},
+{t:"w",q:"เติม eBOM หรือ mBOM (1) วิศวกรออกแบบแจกแจงชิ้นส่วนตามแบบผลิตภัณฑ์ ______ (2) วิศวกรผลิตจัดรายการเหล่านั้นตามชุดย่อยที่โรงงานต้องประกอบจริงก่อนเข้าประกอบขั้นสุดท้าย ______ อธิบายเหตุผลสั้นๆ",k:["ebom","mbom"],ans:"(1) eBOM – Engineering BOM (2) mBOM – Manufacturing BOM",e:"eBOM แสดงผลิตภัณฑ์ตามมุมมองผู้ออกแบบ ส่วน mBOM จัดโครงสร้างให้ตรงกับการผลิต เช่น แยกชุดหัวจับที่ต้องประกอบล่วงหน้า แม้สินค้าปลายทางเป็นรุ่นเดียวกัน"},
+{t:"w",q:"ตาม BOM เครื่อง P หนึ่งเครื่องใช้ชุดกลไก M สองชุด แต่ละ M ใช้ตลับลูกปืน B สามตัว ถ้าผลิต P แปดเครื่อง ต้องเตรียม M ______ ชุด และ B ______ ตัว แสดงวิธีคูณ",k:["16","48"],ans:"M = 16 ชุด, B = 48 ตัว",e:"P 8 เครื่อง × 2 ชุด/เครื่อง = 16 ชุด M แล้ว 16 × 3 ตัว/ชุด = 48 ตัว B (ถ้าคิด 8 × 3 = 24 คือข้ามชั้น M ผิด)"},
+{t:"w",q:"ประกอบเครื่อง P จำนวน 5 เครื่อง สกรู S รหัสเดียวกันทุกตำแหน่ง ตารางระบุ 'จำนวนต่อชิ้นแม่หนึ่งหน่วย': P ใช้ L 2 ชุด, R 1 ชุด, S 2 ตัว · หนึ่ง L ใช้ S 3 ตัว · หนึ่ง R ใช้ S 4 ตัว จงหาสกรูต่อเครื่องและสกรูรวมทั้งคำสั่งผลิต",k:["12","60"],ans:"S = 12 ตัว/เครื่อง และ 60 ตัวสำหรับ 5 เครื่อง",e:"ผ่าน L: 2 × 3 = 6 ตัว · ผ่าน R: 1 × 4 = 4 ตัว · ที่ P โดยตรง 2 ตัว → 6 + 4 + 2 = 12 ตัว/เครื่อง × 5 = 60 ตัว (รหัสเดียวกันต้องบวกทุกทาง)"},
+{t:"w",q:"รถ 10 คันต้องใช้ชุดขับ D คันละ 2 ชุด หนึ่ง D ใช้สกรู S 3 ตัว และโครงรถใช้ S โดยตรงอีกคันละ 1 ตัว ในคลังมี D ประกอบสมบูรณ์ 4 ชุด และ S แบบหลวม 5 ตัว ไม่มีของรอรับหรือเผื่อเสีย ต้องประกอบ D ใหม่กี่ชุด และต้องสั่ง S เพิ่มกี่ตัว",k:["16","53"],ans:"ประกอบ D ใหม่ 16 ชุด และสั่ง S เพิ่ม 53 ตัว",e:"ต้องใช้ D = 10 × 2 = 20 ชุด หักของพร้อมใช้ 4 → ประกอบใหม่ 16 ชุด ใช้ S = 16 × 3 = 48 ตัว + โครงรถ 10 × 1 = 10 ตัว = 58 ตัว หัก S หลวม 5 → สั่ง 53 ตัว (สกรูใน D สำเร็จ 4 ชุดประกอบไว้แล้ว ไม่ต้องคิด)"}
+]},
+{h:"Fishbone analysis · 4M",qs:[
+{t:"w",q:"หลังเปลี่ยนรุ่น ฝ่ายตรวจพบรอยซีลรั่ว 9 จาก 300 ซอง โดยยังไม่ทราบสาเหตุ เขียนข้อความที่หัวปลาให้วัดได้ พร้อมคำนวณร้อยละของเสีย",k:["3"],ans:"หัวปลา: \"หลังเปลี่ยนรุ่น พบซองซีลรั่ว 9 จาก 300 ซอง (3%)\"",e:"หัวปลาบันทึกผลที่เกิดขึ้นจริง อัตราเสีย = 9 ÷ 300 × 100 = 3% ห้ามเขียนสาเหตุที่ยังเป็นสมมติฐาน เช่น 'พนักงานตั้งเครื่องผิด' ไว้ที่หัวปลา"},
+{t:"w",q:"เติมก้าง 4M ให้ตรงกับกลไกที่ให้ (1) ลูกกลิ้งป้อนฟิล์มสึก ______ (2) ความหนาของฟิล์มล็อตใหม่เกินสเปก ______ (3) ผู้ปฏิบัติงานเลือกสูตรผิดทั้งที่มาตรฐานกำหนดชัด ______ (4) เอกสารเปลี่ยนรุ่นขาดขั้นตอนตรวจชิ้นแรก ______",k:["machine","material","man","method"],ans:"(1) Machine (2) Material (3) Man (4) Method",e:"ลูกกลิ้งเป็นชิ้นส่วนเครื่อง · ฟิล์มเป็นวัสดุเข้ากระบวนการ · (3) มีวิธีมาตรฐานแล้ว ปัญหาอยู่ที่การเลือกของคน · (4) จุดขาดอยู่ในตัววิธีทำงาน"},
+{t:"w",q:"กะ A ทำตามเอกสารฉบับล่าสุดครบทุกบรรทัด แต่เอกสารไม่ได้กำหนดค่าแรงขัน กะ B มีมาตรฐานระบุ 6 N·m ชัดเจนและผ่านการฝึกแล้ว แต่ผู้ปฏิบัติงานอ่านเป็น 9 N·m จัดแต่ละกะลงก้างที่ตรงที่สุด พร้อมบอกหลักฐานที่จะตรวจหนึ่งอย่างต่อกะ",k:["method","man"],ans:"กะ A → Method (ตรวจเนื้อหาและฉบับแก้ไขของมาตรฐาน) · กะ B → Man (ตรวจค่าที่ตั้งจริงเทียบมาตรฐาน 6 N·m และสังเกตวิธีอ่านค่า)",e:"กะ A ทำตามครบแต่เอกสารไม่มีค่ากำกับ ต้องแก้วิธีทำงาน (Method). กะ B ค่าชัดแล้วแต่คนอ่านผิด (Man)"},
+{t:"w",q:"ตารางจำนวนฉลากเอียงต่อการตรวจ 100 ชิ้น (สูตรเดียวกัน): ล็อต X เครื่อง A 2/100, เครื่อง B 3/100 · ล็อต Y เครื่อง A 16/100, เครื่อง B 15/100 จงเลือกก้างแรกที่จะตรวจ คำนวณอัตรารวมของแต่ละล็อต และระบุการทดสอบยืนยันหนึ่งวิธี",k:["material","2.5","15.5"],ans:"เริ่มที่ Material · ล็อต X = 2.5% · ล็อต Y = 15.5% · ทดลองสลับล็อตบนเครื่องเดิมโดยคงการตั้งค่า",e:"X = (2 + 3)/200 = 2.5%, Y = (16 + 15)/200 = 15.5% ปัญหาเกิดกับทั้งสองเครื่องเมื่อใช้ล็อต Y จึงชี้ที่วัสดุ (เช่น ความกว้างฉลาก) แล้วทดสอบซ้ำแบบควบคุมปัจจัยอื่น"},
+{t:"w",q:"เครื่องบรรจุให้ปริมาตรต่ำกว่าสเปก 18 จาก 600 ขวด เขียนหัวปลาและสมมติฐานให้ครบ 4M เลือกหนึ่งสมมติฐานมาออกแบบการตรวจ พร้อมระบุตัวชี้วัดหลังแก้",k:["3","man","machine","material","method"],ans:"หัวปลา \"บรรจุต่ำกว่าสเปก 18/600 ขวด = 3%\" · Man เลือกสูตรผิด · Machine ซีลหัวบรรจุสึก · Material ความหนืดวัตถุดิบบางล็อตสูง · Method ขาดการตรวจปริมาตรชิ้นแรก",e:"ตัวอย่างตรวจ Machine: วัดปริมาตรก่อนและหลังเปลี่ยนซีล โดยคงสูตร วัตถุดิบ และความเร็วเดิม หลังแก้เทียบร้อยละขวดต่ำกว่าสเปกกับฐาน 3% (คำตอบอื่นได้ถ้าระบุสาเหตุที่ตรวจได้ ข้อมูลที่เก็บ และตัวชี้วัดที่ตรงปัญหา)"}
+]},
+{h:"Lean analysis · Muri, Mura และ Muda 7 ชนิด",qs:[
+{t:"w",q:"เติม Muri, Mura หรือ Muda (1) งานเข้าสถานี 10, 70, 10, 70 ชิ้นในสี่ช่วงเท่ากัน (จังหวะแกว่ง) (2) สั่งให้เครื่องที่รองรับ 50 ทำ 65 ชิ้น/ชม. (ภาระเกิน) (3) พนักงานยืนรอชิ้นส่วน (เวลารอ) พร้อมระบุชนิดย่อยของข้อ 3",k:["mura","muri","muda","waiting"],ans:"(1) Mura (2) Muri (3) Muda ชนิด Waiting",e:"จำนวนแกว่งในช่วงเวลาเท่ากัน = ไม่สม่ำเสมอ (Mura) · สั่งเกินขีดความสามารถ = ภาระเกิน (Muri) · คนรอโดยไม่สร้างงาน = Waiting"},
+{t:"w",q:"ลูกค้าสั่ง 80 ชุด แต่หัวหน้าสั่งผลิตทันที 120 ชุด หลังส่งแล้วอีก 40 ชุดกองอยู่ในคลัง เติม Muda (1) การตัดสินใจผลิต 120 ชุด ______ (2) สภาพของ 40 ชุดที่ค้างคลัง ______ พร้อมเสนอวิธีลดที่ต้นทาง",k:["overproduction","inventory"],ans:"(1) Overproduction (2) Inventory · ลดโดยปล่อยงานตามยอดใช้จริงหรือสัญญาณเบิก (Pull/Kanban)",e:"ผลิตเกินความต้องการ = Overproduction ส่วนของ 40 ชุดที่ครองพื้นที่ = Inventory การจำกัดยอดปล่อยงาน (เช่น MES/PLC counter ล็อกจำนวน) ป้องกันสต็อกตั้งแต่ต้น"},
+{t:"w",q:"พนักงานเดินมือเปล่าข้ามไลน์เพื่อหาไขควง ขณะเดียวกันรถยกต้องย้ายพาเลตชิ้นงานอ้อมสองอาคารกว่าจะถึงสถานีถัดไป ระบุ Muda ของแต่ละเหตุการณ์และเสนอวิธีลดอย่างละหนึ่งวิธี",k:["motion","transport"],ans:"เดินหาไขควง = Motion → จัดเครื่องมือไว้ ณ จุดใช้งาน (5S, shadow board) · ขนพาเลตอ้อม = Transportation → ปรับผังหรือเส้นทางขนย้าย / ใช้สายพานหรือ AGV",e:"ข้อแรกคือการเคลื่อนไหวเกินของคน ข้อสองคือการเคลื่อนย้ายวัสดุ วัดผลด้วยระยะเดินของคนต่อรอบ และระยะขนพาเลตระหว่างสถานี"},
+{t:"w",q:"ชิ้นงาน ก เจาะรูคลาดแบบจึงต้องซ่อม ชิ้นงาน ข ผ่านข้อกำหนดลูกค้าและมาตรฐานโรงงานแล้ว แต่ยังส่งขัดเพิ่มอีกสองรอบโดยไม่มีข้อกำหนดหรือประโยชน์เพิ่ม ระบุ Muda หลักของแต่ละชิ้นและอธิบายความต่าง",k:["defect","overprocessing"],ans:"ชิ้นงาน ก = Defects / Rework · ชิ้นงาน ข = Over-processing",e:"ก ต้องซ่อมเพราะผลผิดสเปก ข ได้คุณสมบัติครบแล้วแต่เสียแรง เวลา วัสดุกับกระบวนการเกิน แก้: หาสาเหตุรูคลาด (เช่น vision/poka-yoke) และตัดการขัดส่วนเกิน"},
+{t:"w",q:"ลูกค้าต้องการ 160 ชิ้นใน 4 ชม. มีเวลาผลิตสุทธิ 240 นาที เครื่องรองรับ 50 ชิ้น/ชม. สองชั่วโมงแรกปล่อยงาน 20 ชิ้น/ชม. จนคนคอยงาน สองชั่วโมงหลังปล่อย 60 ชิ้น/ชม. และสั่งเร่งเครื่องเกินพิกัดจนชิ้นงานเสีย จงชี้ Mura, Muri และ Muda 2 ชนิด คำนวณ Takt แล้วเสนอแผนปล่อยงานและสิ่งที่จะวัด",k:["mura","muri","waiting","defect","1.5","40"],ans:"Mura = อัตราปล่อยงานแกว่ง 20 → 60 ชิ้น/ชม. · Muri = สั่งเครื่องทำ 60 เกินพิกัด 50 · Muda = Waiting และ Defects · Takt = 240/160 = 1.5 นาที/ชิ้น · ปล่อยงานเฉลี่ย 40 ชิ้น/ชม.",e:"60 ÷ 1.5 = 40 ชิ้น/ชม. ทุกชั่วโมง ตรงความต้องการและอยู่ในกำลังเครื่อง (Heijunka) แล้ววัดเวลารอและร้อยละชิ้นเสียก่อน–หลัง พร้อมตรวจว่าส่งได้ 160 ชิ้น"}
+]}
+];
+const N=[
+{h:"ข้อใหม่แนวเดียวกัน · ROI/OEE + Lean",qs:[
+{t:"s",q:"วางแผนผลิต 480 นาที เครื่องหยุด 48 นาที Ideal cycle time 0.8 นาที/ชิ้น ผลิตรวม 500 ชิ้น ผ่าน 475 ชิ้น OEE เท่ากับเท่าใด",o:["79.2%","83.3%","88.0%","95.0%"],a:0,e:"A = 432/480 = 0.90 · P = (0.8 × 500)/432 = 0.926 · Q = 475/500 = 0.95 → OEE = 0.792. ทางลัด: ของดี × ideal ÷ planned = 475 × 0.8 ÷ 480 = 0.792"},
+{t:"p",q:"จับคู่คำอธิบายกับตัวย่อ",it:["วันเริ่มผลิตจริงของรุ่นใหม่ในแผนโครงการ","ทุกฝ่ายร่วมปรับปรุงคุณภาพด้วยวงจร PDCA","ผลตอบแทนสุทธิเทียบเงินลงทุน"],o:["TQM","ROI","SOP (Start of Production)","OEE"],a:[2,0,1],e:"SOP ในแผนโครงการ = Start of Production · TQM = Total Quality Management ใช้ PDCA · ROI = (ผลตอบแทน − ลงทุน)/ลงทุน"},
+{t:"s",q:"เวลาผลิตสุทธิ 420 นาที/กะ ลูกค้าต้องการ 280 ชิ้น/กะ สถานีทำได้ 1 ชิ้นทุก 80 วินาที ข้อใดถูก",o:["Takt = 90 s/ชิ้น และผลิตทัน","Takt = 90 s/ชิ้น และผลิตไม่ทัน","Takt = 80 s/ชิ้น และผลิตทัน","Takt = 105 s/ชิ้น และผลิตไม่ทัน"],a:0,e:"Takt = 420 × 60 ÷ 280 = 90 s/ชิ้น cycle time 80 s ≤ takt → ทัน (เหลือ 10 s/ชิ้น)"},
+{t:"m",q:"ข้อใดสอดคล้องกับ Lean Automation (เลือก 2)",o:["จัดงานให้เป็นมาตรฐานก่อนติดหุ่นยนต์","ทำ automation ทุกขั้นตอนพร้อมกันทันที","ให้เครื่องหยุดและแจ้งเมื่อพบความผิดปกติ (Jidoka)","เพิ่มสต็อกระหว่างสถานีเผื่อเครื่องหยุด","ซื้อเครื่องเร็วที่สุดโดยไม่ดู takt"],a:[0,2],e:"Lean ก่อนแล้วค่อย automate และใช้ Jidoka กันของเสียไหลต่อ. เพิ่มสต็อก = Muda Inventory, ไม่ดู takt อาจเกิด overproduction"}
+]},
+{h:"ข้อใหม่แนวเดียวกัน · Web server / Socket / HTTPS",qs:[
+{t:"s",q:"เปิด https://192.168.0.1 ไปยัง PLC แล้วเบราว์เซอร์เตือนว่าใบรับรองไม่น่าเชื่อถือ (PLC ใช้ใบรับรองที่ออกเอง) วิธีที่เหมาะสมที่สุดคือ",o:["เปลี่ยนไปใช้ http แทน","นำเข้าและเชื่อถือใบรับรองของ PLC (หรือ CA ที่ออก) ในเครื่องผู้ใช้","เปลี่ยนคาบสแกนของ PLC","เปลี่ยนพอร์ตเป็น 1880"],a:1,e:"คำเตือนเกิดเพราะเบราว์เซอร์ไม่รู้จักผู้ออกใบรับรอง ต้อง import/trust ใบรับรองนั้น การถอยไป http ทำให้ไม่เข้ารหัส"},
+{t:"m",q:"ข้อจำกัดของ Web server ใน PLC (เลือก 2)",o:["ไม่เหมาะกับการควบคุมแบบ hard real-time","รอบรีเฟรชหน้าเว็บช้า อาจพลาดสัญญาณสั้นๆ","ต้องติดตั้ง TIA Portal ในมือถือทุกเครื่อง","เข้าได้เฉพาะสาย serial","ปลอดภัยเสมอแม้เปิดสู่อินเทอร์เน็ต"],a:[0,1],e:"เว็บใช้ตรวจติดตาม ไม่ใช่ควบคุมเวลาจริง และรอบดึงข้อมูลช้ากว่ารอบสแกน. ข้อดีคือใช้แค่เบราว์เซอร์ผ่าน Ethernet แต่ต้องป้องกันความปลอดภัย"},
+{t:"p",q:"จับคู่คำสั่ง socket ฝั่ง server กับหน้าที่",it:["socket()","bind()","listen()","accept()"],o:["ผูก IP:port ให้ socket","สร้าง socket","รอคิวการเชื่อมต่อเข้ามา","รับการเชื่อมต่อ ได้ socket ใหม่สำหรับคุยกับ client นั้น"],a:[1,0,2,3],e:"ลำดับ server: socket → bind → listen → accept → recv/send → close. ฝั่ง client ใช้ connect แทน bind/listen/accept"},
+{t:"m",q:"ผู้ดักฟังบนเครือข่ายเดียวกันจะเห็นอะไรได้ในกรณี HTTP แต่มองไม่เห็นเมื่อใช้ HTTPS (เลือก 2)",o:["รหัสผ่านในฟอร์ม login","ค่า tag ในหน้า response","IP ปลายทางของ PLC","ว่ามีการเชื่อมต่อเกิดขึ้น","ขนาดโดยประมาณของข้อมูลที่ส่ง"],a:[0,1],e:"TLS เข้ารหัสเนื้อหา HTTP (header/body) แต่ IP ปลายทาง การมีอยู่ของการเชื่อมต่อ และขนาดโดยประมาณยังเห็นได้ทั้งสองแบบ"},
+{t:"s",q:"เรียงชั้นโปรโตคอลของ HTTPS จากบนลงล่างให้ถูก",o:["HTTP → TLS → TCP → IP","TLS → HTTP → UDP → IP","HTTP → TCP → TLS → IP","HTTP → UDP → IP"],a:0,e:"HTTPS = HTTP ที่วิ่งบน TLS ซึ่งวิ่งบน TCP (พอร์ต 443) และ IP"}
+]},
+{h:"ข้อใหม่แนวเดียวกัน · Real-time / IIoT",qs:[
+{t:"p",q:"จับคู่ระบบกับประเภท real-time",it:["ถุงลมนิรภัยต้องพองภายใน 30 ms ทุกครั้ง","วิดีโอสตรีมกระตุกบางเฟรมแต่ยังดูได้","ผลกล้องคัดชิ้นงานมาช้า ชิ้นผ่านจุดคัดไปแล้ว ทิ้งผลนั้น ไลน์เดินต่อ"],o:["Hard","Soft","Firm"],a:[0,1,2],e:"พลาดแล้วอันตราย = Hard · ช้าแล้วค่าลดแต่ยังใช้ได้ = Soft · ช้าแล้วไร้ค่า ทิ้ง แต่ยอมได้บางครั้ง = Firm"},
+{t:"s",q:"งานมี hard deadline 5 ms ทดสอบ 10,000 รอบ ค่าเฉลี่ย 2 ms ค่าสูงสุด 4.8 ms สรุปอย่างไร",o:["ผ่าน เพราะค่าแย่ที่สุดยังไม่เกิน deadline","ไม่ผ่าน เพราะค่าเฉลี่ยห่างจาก deadline มาก","ต้องให้ค่าเฉลี่ยเท่ากับ 5 ms พอดี","เป็น soft real-time"],a:0,e:"Hard real-time ตัดสินจากค่าแย่ที่สุด (worst-case) 4.8 ≤ 5 ms ทุกรอบ จึงผ่านในการทดสอบนี้"},
+{t:"p",q:"จับคู่เทคโนโลยี IIoT กับคำอธิบาย",it:["LoRaWAN","MQTT","OPC UA"],o:["Publish/Subscribe ผ่าน broker ใช้ topic","ไร้สายระยะไกลหลายกิโลเมตร กินไฟต่ำ ข้อมูลน้อย","มาตรฐานแลกเปลี่ยนข้อมูลอุตสาหกรรม มี information model และความปลอดภัย","ระบบระบุตำแหน่งด้วยดาวเทียม"],a:[1,0,2],e:"LoRaWAN = LPWAN · MQTT = pub/sub เบา (พอร์ต 1883/8883) · OPC UA = มาตรฐานเชื่อม OT–IT"},
+{t:"m",q:"ประโยชน์ของ edge computing ใน gateway (เลือก 2)",o:["ลด latency เพราะประมวลผลใกล้เครื่องจักร","ลดปริมาณข้อมูลที่ต้องส่งขึ้น cloud","ไม่ต้องใช้เซนเซอร์อีกต่อไป","ไม่ต้องใช้เครือข่ายเลย","รับประกันว่า cloud จะไม่ล่ม"],a:[0,1],e:"Edge กรอง/สรุปข้อมูลก่อนส่ง ลด bandwidth และตอบสนองเร็วกว่าการวิ่งไป cloud"}
+]},
+{h:"ข้อใหม่แนวเดียวกัน · Robot / Motion",qs:[
+{t:"s",q:"หุ่นยนต์มีข้อต่อเลื่อนเชิงเส้น 3 แกนตั้งฉากกัน workspace เป็นกล่องสี่เหลี่ยม คือชนิดใด",o:["Cartesian / Linear","Cylindrical","Polar","SCARA"],a:0,e:"PPP สามแกนเลื่อน X Y Z = Cartesian/Linear/Gantry"},
+{t:"p",q:"จับคู่งานกับหุ่นยนต์",it:["จัดเรียงกระสอบหนักบนพาเลต ต้องเอื้อมอ้อมหลายทิศ","เสียบชิ้นส่วนลงแผงวงจรในแนวราบความเร็วสูง","ขนชิ้นงานระหว่างสถานีตามเส้นนำทางบนพื้น"],o:["SCARA","Jointed arm / Articulated","AGV","Parallel / Delta"],a:[1,0,2],e:"งานหนักหลายทิศ = Articulated · insert แนวราบเร็ว = SCARA · ขนระหว่างสถานี = AGV"},
+{t:"s",q:"เครื่องติดฉลากต้องซิงก์ความเร็วหัวติดกับสายพานตลอดช่วงติด (แกนเดียว) เป็นการควบคุมแบบใด",o:["1D PTP","1D Path/profile","2D PTP","3D Path"],a:1,e:"แกนเดียวแต่ต้องบังคับตำแหน่ง/ความเร็วตามเวลาต่อเนื่อง = 1D path/profile"},
+{t:"m",q:"ข้อดีของ Dedicated motion controller เมื่อเทียบกับ software in controller (เลือก 2)",o:["ประสานหลายแกนความเร็วสูงได้ดีที่สุด","มีโปรเซสเซอร์ของตัวเอง ไม่แย่ง CPU ของ PLC","ราคาถูกที่สุด","ไม่ต้องใช้ drive","ไม่ต้องใช้ feedback"],a:[0,1],e:"Dedicated มีประสิทธิภาพสูงสุดและแยกการคำนวณวิถี แต่แพงและซับซ้อนที่สุด ยังต้องมี drive และ encoder"}
+]},
+{h:"ข้อใหม่แนวเดียวกัน · BOM / Fishbone / Lean",qs:[
+{t:"w",q:"พัดลม 1 ตัว = ฐาน 1 ชิ้น, ชุดมอเตอร์ 1 ชุด (มอเตอร์ 1 ตัว + สกรู S 2 ตัว), ใบพัด 3 ใบ, สกรู S ยึดโครงโดยตรง 4 ตัว สั่งผลิต 30 ตัว ในคลังมีชุดมอเตอร์ประกอบเสร็จ 5 ชุด และสกรู S หลวม 10 ตัว ต้องประกอบชุดมอเตอร์ใหม่กี่ชุด ต้องสั่ง S เพิ่มกี่ตัว และใช้ใบพัดกี่ใบ",k:["25","160","90"],ans:"ประกอบชุดมอเตอร์ใหม่ 25 ชุด · สั่ง S เพิ่ม 160 ตัว · ใบพัด 90 ใบ",e:"ชุดมอเตอร์ 30 − 5 = 25 ชุด → S = 25 × 2 = 50 ตัว + ยึดโครง 30 × 4 = 120 ตัว = 170 หักของหลวม 10 → สั่ง 160 ตัว · ใบพัด 30 × 3 = 90 ใบ"},
+{t:"w",q:"เติมชื่อเอกสาร (1) BOM ที่แสดงลูกเพียงชั้นเดียวใต้แม่ ______ (2) BOM ที่แสดงทุกชั้นแบบย่อหน้า ______ (3) เอกสารลำดับขั้นตอนการผลิต ______",k:["single","multi","bop"],ans:"(1) Single-level BOM (2) Multi-level / Indented BOM (3) BOP – Bill of Process",e:"Single-level แสดงลูกตรงของแม่ Multi-level แสดงโครงสร้างทั้งต้นด้วย level/ย่อหน้า ส่วน BOP บอกลำดับการผลิต"},
+{t:"w",q:"งานเชื่อมมีรอยเชื่อมไม่สมบูรณ์ เติมก้าง 4M (1) หัวเชื่อมสึก ______ (2) เหล็กแผ่นล็อตใหม่มีสนิม ______ (3) ช่างใหม่ยังไม่ผ่านการฝึก ______ (4) ใบงานไม่ระบุกระแสเชื่อม ______",k:["machine","material","man","method"],ans:"(1) Machine (2) Material (3) Man (4) Method",e:"อุปกรณ์สึก = Machine · วัตถุดิบ = Material · ทักษะคน = Man · เอกสาร/ขั้นตอนขาด = Method"},
+{t:"w",q:"เครื่องเดียวกัน วัสดุล็อตเดียวกัน กะเช้าเสีย 4/200 ชิ้น กะดึกเสีย 18/200 ชิ้น คำนวณอัตราเสียแต่ละกะ เลือกก้างที่จะตรวจก่อน และวิธียืนยัน",k:["2","9","man"],ans:"กะเช้า 2% กะดึก 9% · ตรวจ Man (และวิธีปฏิบัติของกะดึก) ก่อน",e:"4/200 = 2%, 18/200 = 9% เครื่องและวัสดุเหมือนกัน ต่างแค่กะ → ปัจจัยคน/วิธีทำงานของกะ ยืนยันโดยสังเกตการทำงานและค่าที่ตั้งจริงของกะดึกเทียบกะเช้า แล้วอบรม/ทำ SOP + poka-yoke"},
+{t:"w",q:"ระบุประเภท (Muri/Mura/Muda + ชนิด) และวิธีแก้ด้วย automation (1) พนักงานยกกล่อง 30 kg ซ้ำวันละ 300 ครั้ง (2) QC ตรวจขนาดซ้ำสองรอบโดยไม่มีข้อกำหนด (3) เครื่องรอวัตถุดิบ 20 นาทีทุกกะ (4) ยอดสั่งวันจันทร์สูงมาก วันศุกร์ต่ำมาก",k:["muri","over","waiting","mura"],ans:"(1) Muri → หุ่นยนต์/cobot หรือ lift assist (2) Muda Over-processing → ตรวจครั้งเดียวด้วยเครื่องวัด/vision บันทึกอัตโนมัติ (3) Muda Waiting → Kanban/ระบบเติมวัตถุดิบอัตโนมัติ, AGV ส่งตามรอบ (4) Mura → Heijunka + MES วางแผนเกลี่ยงาน",e:"แยก 3M: ภาระเกิน = Muri, แกว่ง = Mura, ไม่เพิ่มคุณค่า = Muda (TIMWOOD)"},
+{t:"w",q:"ลูกค้าต้องการ 300 ชิ้นต่อกะ เวลาผลิตสุทธิ 450 นาที สถานีคอขวดใช้ 100 s/ชิ้น คำนวณ Takt ผลผลิตสูงสุดต่อกะ และเสนอแนวทาง",k:["90","270"],ans:"Takt = 450 × 60 ÷ 300 = 90 s/ชิ้น · ผลิตได้ 450 × 60 ÷ 100 = 270 ชิ้น < 300 → ไม่ทัน",e:"ต้องลด cycle time คอขวดให้ ≤ 90 s เช่น ตัด Muda ในงานย่อย, ใช้ automation ช่วยขั้นที่ช้า, แบ่งงานไปสถานีอื่น (line balancing) หรือเพิ่มสถานีขนาน ห้ามแก้ด้วยการเร่งเครื่องเกินพิกัด (Muri)"}
+]}
 ];
 
-const questions = [
-// ===== BASIC-00: Introduction to Computer (1-12) =====
-{n:1,cat:'B00',q:'ในมุมมองของผู้ใช้งาน (User) ระบบคอมพิวเตอร์ประกอบด้วย 3 องค์ประกอบหลักคืออะไร?',
- opts:['แรม ซีพียู เมนบอร์ด','ฮาร์ดแวร์ ซอฟต์แวร์ ผู้ใช้งาน','ระบบปฏิบัติการ แอป ฮาร์ดดิสก์','คีย์บอร์ด เมาส์ จอภาพ'],ans:1,
- exp:'ผู้ใช้ทั่วไปมองระบบคอมพิวเตอร์เป็น 3 ส่วน: ฮาร์ดแวร์ (ตัวเครื่องและอุปกรณ์), ซอฟต์แวร์ (OS และโปรแกรม), และตัวผู้ใช้งานเอง'},
-{n:2,cat:'B00',q:'ในมุมมองของวิศวกร ระบบคอมพิวเตอร์ขั้นต่ำที่สุดประกอบด้วยอะไรบ้าง?',
- opts:['เมนบอร์ด + การ์ดจอ + PSU','OS + แอป + ฮาร์ดแวร์','CPU + Memory + Peripherals','จอ + คีย์บอร์ด + เมาส์'],ans:2,
- exp:'ในทางวิศวกรรม คอมพิวเตอร์ขั้นต่ำประกอบด้วย CPU (ประมวลผล), Memory (เก็บข้อมูล/โปรแกรม), และ Peripherals (อุปกรณ์ I/O ต่อพ่วง)'},
-{n:3,cat:'B00',q:'RAM ทำหน้าที่อะไรในระบบคอมพิวเตอร์?',
- opts:['เก็บข้อมูลถาวรเหมือนฮาร์ดดิสก์','เป็นกระดาษทดเก็บข้อมูลชั่วคราว ข้อมูลหายเมื่อไฟดับ','เก็บ Machine Code ของโปรแกรมถาวร','ทำหน้าที่ควบคุมสัญญาณบัสทั้งหมด'],ans:1,
- exp:'RAM เปรียบเสมือนกระดาษทดหรือ Whiteboard — CPU ใช้อ่านเขียนข้อมูลชั่วคราวขณะทำงาน แต่ข้อมูลจะหายไปเมื่อไม่มีไฟเลี้ยง'},
-{n:4,cat:'B00',q:'ฮาร์ดดิสก์ (HDD/SSD) ต่างจาก RAM อย่างไร?',
- opts:['HDD เร็วกว่า RAM','HDD เก็บข้อมูลถาวร ส่วน RAM เก็บชั่วคราว','HDD เก็บได้เฉพาะ Machine Code','HDD ล้างข้อมูลทุกครั้งที่ปิดเครื่อง'],ans:1,
- exp:'HDD/SSD เก็บข้อมูลแบบถาวร (Non-volatile) แม้ปิดเครื่องข้อมูลยังอยู่ ส่วน RAM เป็น Volatile สูญเสียข้อมูลเมื่อไฟดับ'},
-{n:5,cat:'B00',q:'อุปกรณ์ใดที่นักออกแบบกราฟิกนิยมใช้คู่กับเมาส์?',
- opts:['ปรินเตอร์','เราเตอร์','แผ่นวาดภาพอิเล็กทรอนิกส์ (Tablet/Pad)','Address Decoder'],ans:2,
- exp:'นักออกแบบกราฟิกใช้ Tablet/Pad (แผ่นวาดภาพ) เป็นอุปกรณ์ต่อพ่วงเสริมเพื่อวาดรูปหรือออกแบบได้สะดวก'},
-{n:6,cat:'B00',q:'ข้อใด "ไม่ใช่" อุปกรณ์ต่อพ่วง (Peripherals) ของคอมพิวเตอร์?',
- opts:['คีย์บอร์ด','เมาส์','ALU','จอแสดงผล'],ans:2,
- exp:'ALU (Arithmetic Logic Unit) เป็นส่วนประกอบภายใน CPU ไม่ใช่อุปกรณ์ต่อพ่วง ส่วนคีย์บอร์ด เมาส์ จอภาพ เป็น Peripherals'},
-{n:7,cat:'B00',q:'Software แบ่งออกเป็นกี่ประเภทหลักตามบทเรียน?',
- opts:['1 ประเภท: โปรแกรมประยุกต์','2 ประเภท: ระบบปฏิบัติการ และโปรแกรมประยุกต์','3 ประเภท: OS, Firmware, Application','4 ประเภท: OS, Driver, Middleware, App'],ans:1,
- exp:'ในมุมมองพื้นฐาน Software แบ่งเป็น 2 ประเภทหลัก: ระบบปฏิบัติการ (OS) ที่ควบคุมฮาร์ดแวร์ และโปรแกรมประยุกต์ (Application) ที่ผู้ใช้ใช้งาน'},
-{n:8,cat:'B00',q:'ข้อใดเป็นตัวอย่างของ "Input Device"?',
- opts:['จอ LCD','ลำโพง','คีย์บอร์ด','LED'],ans:2,
- exp:'คีย์บอร์ดเป็นอุปกรณ์อินพุต (Input) ที่ส่งข้อมูลจากผู้ใช้เข้าสู่คอมพิวเตอร์ ส่วนจอ ลำโพง LED เป็นอุปกรณ์เอาต์พุต (Output)'},
-{n:9,cat:'B00',q:'"ตัวกลาง" ที่ทำหน้าที่เชื่อมระหว่างฮาร์ดแวร์กับโปรแกรมประยุกต์คืออะไร?',
- opts:['BIOS','ระบบปฏิบัติการ (OS)','คอมไพเลอร์','Address Decoder'],ans:1,
- exp:'ระบบปฏิบัติการ (Operating System) ทำหน้าที่เป็นตัวกลางจัดการทรัพยากรฮาร์ดแวร์ให้โปรแกรมประยุกต์ทำงานได้'},
-{n:10,cat:'B00',q:'Printer จัดเป็นอุปกรณ์ประเภทใด?',
- opts:['Input Device','Output Device','Processing Unit','Storage Device'],ans:1,
- exp:'Printer เป็นอุปกรณ์เอาต์พุต (Output Device) เพราะรับข้อมูลจากคอมพิวเตอร์แล้วแสดงผลออกมาเป็นกระดาษ'},
-{n:11,cat:'B00',q:'สิ่งใดที่ทำให้คอมพิวเตอร์สามารถ "ทำงาน" ได้ตามที่ผู้ใช้ต้องการ?',
- opts:['ฮาร์ดแวร์อย่างเดียว','ซอฟต์แวร์ (ชุดคำสั่ง/โปรแกรม)','สายไฟเลี้ยง','ตัวระบายความร้อน'],ans:1,
- exp:'ฮาร์ดแวร์เป็นเพียงโครงร่าง ซอฟต์แวร์ (ชุดคำสั่ง) คือสิ่งที่กำหนดว่าคอมพิวเตอร์จะทำอะไร ทำให้เครื่องทำงานตามความต้องการ'},
-{n:12,cat:'B00',q:'Memory ในระบบคอมพิวเตอร์ทำหน้าที่หลักอะไร?',
- opts:['ประมวลผลคำสั่งทางคณิตศาสตร์','เก็บข้อมูลและชุดคำสั่งที่ CPU ต้องใช้งาน','ควบคุมสัญญาณนาฬิกา','แปลงสัญญาณ Analog เป็น Digital'],ans:1,
- exp:'Memory ทำหน้าที่เก็บข้อมูล (Data) และชุดคำสั่ง (Instructions) เพื่อให้ CPU ดึงมาใช้งาน'},
-
-// ===== BASIC-01: Computer Architecture (13-25) =====
-{n:13,cat:'B01',q:'CPU ประกอบด้วยหน่วยการทำงานหลัก 2 หน่วยคืออะไร?',
- opts:['ALU + Register','Memory + I/O','ALU + CU (Control Unit)','Cache + CU'],ans:2,
- exp:'CPU = ALU (หน่วยคำนวณทางคณิตศาสตร์และตรรกศาสตร์) + CU (Control Unit หน่วยควบคุมลำดับการทำงาน)'},
-{n:14,cat:'B01',q:'ALU ย่อมาจากอะไร?',
- opts:['Address Logic Unit','Arithmetic Logic Unit','Application Layer Unit','Analog Logic Unit'],ans:1,
- exp:'ALU = Arithmetic Logic Unit หน่วยคำนวณทางคณิตศาสตร์ (บวก ลบ คูณ หาร) และตรรกศาสตร์ (AND, OR, NOT, XOR)'},
-{n:15,cat:'B01',q:'CU (Control Unit) ทำหน้าที่อะไร?',
- opts:['คำนวณทางคณิตศาสตร์','ควบคุมลำดับการทำงานของ CPU และจัดการสัญญาณต่างๆ','เก็บข้อมูลชั่วคราว','แปลงสัญญาณดิจิทัลเป็นอนาล็อก'],ans:1,
- exp:'CU ทำหน้าที่ถอดรหัสคำสั่ง (Decode) และควบคุมลำดับการทำงาน (Sequence) ของ CPU กำหนดว่าข้อมูลจะไหลไปที่ไหนเมื่อไหร่'},
-{n:16,cat:'B01',q:'หน่วยความจำที่เปรียบเสมือน "Whiteboard" เขียนลบได้ แต่ข้อมูลหายเมื่อไฟดับ คืออะไร?',
- opts:['ROM','RAM (Data Memory)','Flash Memory','HDD'],ans:1,
- exp:'RAM เป็น Volatile Memory ทำหน้าที่เหมือนกระดาษทดที่ CPU ใช้อ่านเขียนข้อมูลชั่วคราว'},
-{n:17,cat:'B01',q:'Program Memory (ROM) มีคุณสมบัติหลักอย่างไร?',
- opts:['เก็บตัวแปรชั่วคราว ข้อมูลหายเมื่อไฟดับ','เก็บ Machine Code ถาวร แม้ไม่มีไฟเลี้ยง','เชื่อมต่อกับ ALU โดยตรง','เป็นบัสระบบคอยรับส่งข้อมูล'],ans:1,
- exp:'ROM เก็บ Machine Code (ภาษาเครื่อง) ไว้ถาวร ข้อมูลไม่หายแม้ปิดไฟ จนกว่าจะเขียนทับด้วยกระบวนการพิเศษ เช่น Flash Programming'},
-{n:18,cat:'B01',q:'สถาปัตยกรรม Von Neumann มีลักษณะเด่นอย่างไร?',
- opts:['รวม Data Memory และ Program Memory ไว้ในพื้นที่เดียวกัน ใช้บัสร่วมกัน','แยก RAM กับ ROM เด็ดขาด บัสแยกกัน','CPU อ่านคำสั่งและข้อมูลพร้อมกันได้','ห้ามเก็บตัวแปรใน RAM'],ans:0,
- exp:'Von Neumann รวม Data Memory และ Program Memory ไว้ในกลุ่มเดียว ใช้ Data Bus และ Address Bus ชุดเดียว ข้อดีคือเรียบง่าย ข้อเสียคือเกิด Bottleneck'},
-{n:19,cat:'B01',q:'สถาปัตยกรรม Harvard ต่างจาก Von Neumann อย่างไร?',
- opts:['Harvard ใช้บัสร่วมกัน ง่ายกว่า','Harvard แยกบัสของ Program Memory กับ Data Memory ทำให้อ่านคำสั่งและข้อมูลพร้อมกันได้','Harvard ห้ามเขียน RAM','Von Neumann เร็วกว่า Harvard เสมอ'],ans:1,
- exp:'Harvard แยก Bus ออกเป็น 2 ชุดอิสระ สำหรับ ROM และ RAM ทำให้ CPU ทำงานคู่ขนาน (Parallel) ได้ จึงเร็วกว่า Von Neumann'},
-{n:20,cat:'B01',q:'ข้อใดเป็นข้อเสียของสถาปัตยกรรม Von Neumann?',
- opts:['ออกแบบยากและซับซ้อน','เกิด Von Neumann Bottleneck เพราะบัสข้อมูลและคำสั่งแย่งกันใช้','ไม่รองรับ RAM','ใช้ได้เฉพาะกับ RISC CPU'],ans:1,
- exp:'เนื่องจากบัสเป็นชุดเดียว CPU ไม่สามารถอ่านคำสั่ง (Fetch) และรับส่งข้อมูล (Data Access) พร้อมกันได้ เกิดคอขวดที่เรียกว่า Von Neumann Bottleneck'},
-{n:21,cat:'B01',q:'MCU ส่วนใหญ่ใช้สถาปัตยกรรมแบบใด?',
- opts:['Von Neumann เท่านั้น','Harvard หรือ Modified Harvard','CISC เสมอ','ไม่มีสถาปัตยกรรมที่แน่นอน'],ans:1,
- exp:'MCU ส่วนใหญ่ (รวมถึง RISC-V MCU) ใช้สถาปัตยกรรม Harvard หรือ Modified Harvard เพื่อประสิทธิภาพสูงในงานฝังตัว'},
-{n:22,cat:'B01',q:'Machine Code คืออะไร?',
- opts:['โค้ดภาษา C ที่เขียนโดยโปรแกรมเมอร์','ชุดตัวเลขฐานสอง (Binary) ที่ CPU เข้าใจและประมวลผลได้โดยตรง','คำสั่ง Assembly ที่มนุษย์อ่านได้','ไฟล์ .exe บน Windows'],ans:1,
- exp:'Machine Code คือชุดคำสั่งเป็นตัวเลขฐานสอง (0 และ 1) ที่ CPU สามารถอ่านและทำงานตามได้โดยตรง โดยถูกเก็บไว้ใน Program Memory'},
-{n:23,cat:'B01',q:'ในกระบวนการพัฒนาซอฟต์แวร์ ขั้นตอนใดแปลงภาษา C เป็น Machine Code?',
- opts:['Linker','Assembler','Compiler','Debugger'],ans:2,
- exp:'Compiler ทำหน้าที่แปลงภาษาระดับสูง (เช่น C) ให้กลายเป็น Machine Code ที่ CPU เข้าใจ'},
-{n:24,cat:'B01',q:'Volatile Memory หมายถึงอะไร?',
- opts:['หน่วยความจำที่เก็บข้อมูลถาวร','หน่วยความจำที่ข้อมูลสูญหายเมื่อไม่มีไฟเลี้ยง','หน่วยความจำที่อ่านได้อย่างเดียว','หน่วยความจำแบบ Serial Access'],ans:1,
- exp:'Volatile = ระเหยได้ หมายถึงหน่วยความจำที่ข้อมูลหายเมื่อไฟดับ เช่น RAM ส่วน Non-volatile เช่น ROM, Flash ข้อมูลไม่หาย'},
-{n:25,cat:'B01',q:'Non-volatile Memory มีตัวอย่างอะไรบ้าง?',
- opts:['SRAM, DRAM','ROM, Flash Memory, EEPROM','Register File','Cache L1, L2'],ans:1,
- exp:'ROM, Flash, EEPROM เป็น Non-volatile Memory ที่เก็บข้อมูลได้แม้ไม่มีไฟเลี้ยง เหมาะเก็บโปรแกรมและค่าคงที่'},
-
-// ===== BASIC-02: System Buses (26-38) =====
-{n:26,cat:'B02',q:'ระบบบัส (System Bus) แบ่งเป็น 3 ประเภทหลักคืออะไร?',
- opts:['Input Bus, Output Bus, Control Bus','Address Bus, Data Bus, Control Bus','Power Bus, Instruction Bus, Peripheral Bus','Memory Bus, CPU Bus, Device Bus'],ans:1,
- exp:'System Bus มี 3 ประเภท: Address Bus (ระบุตำแหน่ง), Data Bus (ส่งข้อมูล), Control Bus (สัญญาณควบคุม เช่น RD, WR, CE)'},
-{n:27,cat:'B02',q:'Address Bus มีทิศทางการทำงานอย่างไร?',
- opts:['สองทิศทาง (Bidirectional)','ทิศทางเดียวจาก CPU ออกไป (Unidirectional)','ทิศทางเดียวจาก Memory เข้า CPU','ไม่มีทิศทาง'],ans:1,
- exp:'Address Bus เป็น Unidirectional ส่งจาก CPU ออกไปยัง Memory และ I/O เท่านั้น เพื่อระบุตำแหน่งที่ต้องการเข้าถึง'},
-{n:28,cat:'B02',q:'Data Bus ระหว่าง CPU กับ RAM มีลักษณะทิศทางอย่างไร?',
- opts:['ทิศทางเดียวจาก CPU ไป RAM','ทิศทางเดียวจาก RAM มา CPU','สองทิศทาง (Bidirectional) ทั้งอ่านและเขียน','ไม่มี Data Bus เชื่อมต่อ'],ans:2,
- exp:'Data Bus ระหว่าง CPU กับ RAM เป็น Bidirectional เพราะ CPU ต้องทั้งอ่าน (Read) และเขียน (Write) ข้อมูลใน RAM'},
-{n:29,cat:'B02',q:'Data Bus ระหว่าง CPU กับ ROM มีลักษณะทิศทางอย่างไร?',
- opts:['สองทิศทาง','ทิศทางเดียว จาก ROM เข้า CPU (Read-Only)','ทิศทางเดียว จาก CPU ไป ROM','ไม่มีข้อมูลไหลผ่าน'],ans:1,
- exp:'ROM เป็น Read-Only ดังนั้น Data Bus จาก ROM ไหลเข้า CPU ทิศทางเดียว (เพื่ออ่านคำสั่ง/Instruction)'},
-{n:30,cat:'B02',q:'Control Bus ประกอบด้วยสัญญาณหลักอะไรบ้าง?',
- opts:['a0-a15, d0-d7','RD (Read), WR (Write), CE/CS (Chip Enable/Select)','VCC, GND, CLK','TX, RX, SCL, SDA'],ans:1,
- exp:'Control Bus มีสัญญาณหลัก: RD (อ่าน), WR (เขียน), CE/CS (เลือกชิป) ซึ่งควบคุมการทำงานของ Memory และ I/O'},
-{n:31,cat:'B02',q:'สัญญาณ Active Low หมายความว่าอย่างไร?',
- opts:['Logic 1 = เปิดทำงาน','Logic 0 = เปิดทำงาน, Logic 1 = ปิดทำงาน','ต้องมีแรงดัน 5V ขึ้นไป','ทำงานเฉพาะตอนไฟดับ'],ans:1,
- exp:'Active Low: สัญญาณจะทำงาน (Active) เมื่อเป็น Logic 0 (Low) และหยุดทำงานเมื่อเป็น Logic 1 มักเขียนด้วยเส้นบนชื่อสัญญาณ'},
-{n:32,cat:'B02',q:'เมื่อ CPU ต้องการเขียนข้อมูลลง RAM ขา WR และ CE ต้องมีสถานะอย่างไร?',
- opts:['WR = 1, CE = 1','WR = 0, CE = 0','WR = 0, CE = 1','WR = 1, CE = 0'],ans:1,
- exp:'ทั้ง WR และ CE ทำงานแบบ Active Low ดังนั้นต้องเป็น Logic 0 ทั้งคู่ จึงจะอนุญาตให้เขียนข้อมูลลง RAM'},
-{n:33,cat:'B02',q:'เมื่อ CPU ต้องการอ่านข้อมูลจาก RAM ขา RD และ CE ต้องมีสถานะอย่างไร?',
- opts:['RD = 0, CE = 0','RD = 1, CE = 0','RD = 0, CE = 1','RD = 1, CE = 1'],ans:0,
- exp:'ขา RD และ CE ต้องเป็น Logic 0 (Active Low) ทั้งคู่เพื่อเปิดชิปและอนุญาตการอ่านข้อมูล'},
-{n:34,cat:'B02',q:'ขั้นตอนแรกของ Instruction Fetch คืออะไร?',
- opts:['CPU ส่งสัญญาณ RD ไป ROM','CPU กำหนด Address ผ่าน Address Bus','ข้อมูลไหลจาก ROM เข้า CPU','CPU เปลี่ยน Data Bus เป็น High Impedance'],ans:1,
- exp:'ลำดับ Instruction Fetch: 1) CPU กำหนด Address → 2) เปิด CE → 3) ส่งสัญญาณ RD → 4) รับคำสั่งจาก Data Bus'},
-{n:35,cat:'B02',q:'ถ้า Address Bus มีขนาด 16 บิต CPU จะสามารถระบุตำแหน่งได้สูงสุดกี่ตำแหน่ง?',
- opts:['16 ตำแหน่ง','256 ตำแหน่ง','32,768 ตำแหน่ง','65,536 ตำแหน่ง'],ans:3,
- exp:'Address Bus 16 บิต → 2¹⁶ = 65,536 ตำแหน่ง (64 KB address space) ตั้งแต่ 0x0000 ถึง 0xFFFF'},
-{n:36,cat:'B02',q:'ถ้า Data Bus มีขนาด 8 บิต CPU สามารถอ่าน/เขียนข้อมูลได้ครั้งละกี่บิต?',
- opts:['1 บิต','4 บิต','8 บิต','16 บิต'],ans:2,
- exp:'ขนาด Data Bus กำหนดจำนวนบิตที่ส่งได้ในแต่ละรอบ Data Bus 8 บิต = ส่งข้อมูลได้ครั้งละ 8 บิต (1 ไบต์)'},
-{n:37,cat:'B02',q:'ทำไมต้องมี Address Decoder ในระบบบัส?',
- opts:['เร่งความเร็ว ALU','ป้องกัน Data Collision โดยเปิดอุปกรณ์ทีละตัว','แปลงเลขฐาน','ระบายความร้อน CPU'],ans:1,
- exp:'Address Decoder เลือกเปิด CE ของอุปกรณ์เพียงตัวเดียวในเวลาหนึ่งๆ ป้องกันไม่ให้หลายอุปกรณ์ส่งข้อมูลชนกันบน Data Bus'},
-{n:38,cat:'B02',q:'High Impedance (Hi-Z) บน Data Bus หมายความว่าอย่างไร?',
- opts:['สัญญาณเป็น Logic 1 ตลอด','สัญญาณเป็น Logic 0 ตลอด','อุปกรณ์ตัดขาดออกจากบัส ไม่ส่งสัญญาณ','บัสเกิดไฟฟ้าลัดวงจร'],ans:2,
- exp:'High Impedance (Hi-Z) คือสถานะที่อุปกรณ์ตัดขาดจากบัส ไม่ส่งทั้ง Logic 0 หรือ 1 ทำให้อุปกรณ์อื่นใช้บัสได้'},
-
-// ===== BASIC-03: Data and Memory (39-51) =====
-{n:39,cat:'B03',q:'ระบบเลขฐานใดที่ไม่นิยมใช้ในงานระบบฝังตัว?',
- opts:['ฐาน 2 (Binary)','ฐาน 8 (Octal)','ฐาน 10 (Decimal)','ฐาน 16 (Hexadecimal)'],ans:1,
- exp:'ในงาน Embedded ใช้ฐาน 2 (สถานะบิต), ฐาน 10 (แสดงผล), ฐาน 16 (ระบุ Address/Machine Code) ส่วนฐาน 8 (Octal) แทบไม่ใช้'},
-{n:40,cat:'B03',q:'ข้อมูลขนาด n บิต สร้างค่าที่แตกต่างกันได้สูงสุดเท่าไหร่?',
- opts:['n²','2n','2ⁿ','nⁿ'],ans:2,
- exp:'สูตรสำคัญ: n บิต → 2ⁿ ค่าที่เป็นไปได้ เช่น 4 บิต = 2⁴ = 16 ค่า, 8 บิต = 2⁸ = 256 ค่า'},
-{n:41,cat:'B03',q:'1 Byte มีกี่ Bit?',
- opts:['4 Bit','8 Bit','16 Bit','32 Bit'],ans:1,
- exp:'1 Byte = 8 Bits เป็นหน่วยพื้นฐานของข้อมูล ช่วยให้จำง่าย: 1 Byte สร้างค่าได้ 2⁸ = 256 ค่า'},
-{n:42,cat:'B03',q:'LSB ย่อมาจากอะไร?',
- opts:['Least Significant Byte','Least Significant Bit','Last Sequential Bit','Low Speed Bus'],ans:1,
- exp:'LSB = Least Significant Bit คือบิตขวาสุดที่มีค่านัยสำคัญต่ำสุด (ตำแหน่ง bit 0)'},
-{n:43,cat:'B03',q:'MSB ย่อมาจากอะไร?',
- opts:['Most Sequential Byte','Memory System Bus','Most Significant Bit','Main Storage Buffer'],ans:2,
- exp:'MSB = Most Significant Bit คือบิตซ้ายสุดที่มีค่านัยสำคัญสูงสุด เช่น ใน 8-bit data จะเป็นตำแหน่ง bit 7'},
-{n:44,cat:'B03',q:'ตัวเลข 0xFF ในเลขฐานสิบหกมีค่าเท่าไหร่ในฐานสิบ?',
- opts:['15','127','255','256'],ans:2,
- exp:'0xFF = 15×16 + 15 = 240 + 15 = 255 ในฐานสอง = 11111111 (8 บิต) เป็นค่าสูงสุดของข้อมูลขนาด 1 ไบต์'},
-{n:45,cat:'B03',q:'ตัวเลข 0x0A ในฐานสิบหกมีค่าเท่าไหร่ในฐานสิบ?',
- opts:['8','10','12','16'],ans:1,
- exp:'0x0A: A ในฐาน 16 = 10 ในฐาน 10 ดังนั้น 0x0A = 0×16 + 10 = 10'},
-{n:46,cat:'B03',q:'ข้อมูล 4 บิต สามารถแทนค่าจำนวนเต็มไม่มีเครื่องหมายได้ช่วงใด?',
- opts:['0 ถึง 7','0 ถึง 15','0 ถึง 31','0 ถึง 255'],ans:1,
- exp:'4 บิต → 2⁴ = 16 ค่า ตั้งแต่ 0000 (0) ถึง 1111 (15) จึงแทนค่า 0-15'},
-{n:47,cat:'B03',q:'1 Nibble มีขนาดเท่ากับกี่บิต?',
- opts:['2 บิต','4 บิต','8 บิต','16 บิต'],ans:1,
- exp:'1 Nibble = 4 Bits = ครึ่ง Byte สามารถแทนเลขฐาน 16 ได้ 1 หลัก (0-F)'},
-{n:48,cat:'B03',q:'ข้อมูลขนาด 16 บิต เรียกว่าอะไร?',
- opts:['Byte','Nibble','Word (ในระบบ 16-bit)','Double Word'],ans:2,
- exp:'ในระบบ 16-bit Word = 16 bits = 2 Bytes (หมายเหตุ: ขนาด Word ขึ้นอยู่กับสถาปัตยกรรม)'},
-{n:49,cat:'B03',q:'เลขฐานสอง 10110011 มีค่าเท่ากับกี่ในฐานสิบหก?',
- opts:['0xA3','0xB3','0xC3','0xD3'],ans:1,
- exp:'แบ่งเป็น 2 กลุ่ม: 1011 = B, 0011 = 3 → ดังนั้น 10110011₂ = 0xB3'},
-{n:50,cat:'B03',q:'ข้อมูลขนาด 32 บิต สามารถแทนค่าที่แตกต่างกันได้กี่ค่า?',
- opts:['1,024','65,536','16,777,216','4,294,967,296'],ans:3,
- exp:'32 บิต → 2³² = 4,294,967,296 ค่า (ประมาณ 4.3 พันล้าน)'},
-{n:51,cat:'B03',q:'คำนำหน้า "0x" ในการเขียนตัวเลข หมายถึงระบบเลขฐานอะไร?',
- opts:['ฐาน 2 (Binary)','ฐาน 8 (Octal)','ฐาน 10 (Decimal)','ฐาน 16 (Hexadecimal)'],ans:3,
- exp:'0x เป็นคำนำหน้ามาตรฐานของเลขฐานสิบหก (Hexadecimal) เช่น 0xFF, 0x8000'},
-
-// ===== BASIC-04: Address Decoder (52-64) =====
-{n:52,cat:'B04',q:'Address Decoder 2-to-4 ถ้า EN (Active Low) = 1 เอาต์พุต y0-y3 จะเป็นอย่างไร?',
- opts:['เอาต์พุตทุกตัวเป็น Logic 1 (ไม่มีอุปกรณ์ถูกเลือก)','เอาต์พุตทุกตัวเป็น Logic 0','ขึ้นกับอินพุต A, B','เกิด High Impedance'],ans:0,
- exp:'EN เป็น Active Low ดังนั้น EN = 1 (High) = ปิดการทำงาน เอาต์พุตทุกตัวจะเป็น 1 (ไม่เลือกอุปกรณ์ใดเลย)'},
-{n:53,cat:'B04',q:'Address Decoder 2-to-4 เมื่อ EN = 0 และอินพุต AB = 00 เอาต์พุตตัวใดจะเป็น Logic 0?',
- opts:['y0','y1','y2','y3'],ans:0,
- exp:'AB = 00 (ฐานสอง) = 0 (ฐานสิบ) → เลือก y0 ให้เป็น Logic 0 (Active) ส่วน y1-y3 จะเป็น Logic 1'},
-{n:54,cat:'B04',q:'ถ้าขา a15 และ a14 ของ CPU ต่อเป็นอินพุตของ Address Decoder เมื่อ a15=1, a14=0 จะเลือกเอาต์พุตตัวใด?',
- opts:['y0','y1','y2','y3'],ans:2,
- exp:'a15=1, a14=0 → AB = 10 (ฐานสอง) = 2 (ฐานสิบ) → เลือก y2'},
-{n:55,cat:'B04',q:'จากข้อ 54 Min Address ของ y2 คือค่าใด?',
- opts:['0x0000','0x4000','0x8000','0xC000'],ans:2,
- exp:'a15=1, a14=0, a13-a0 = ศูนย์ทั้งหมด → 1000 0000 0000 0000₂ = 0x8000'},
-{n:56,cat:'B04',q:'จากข้อ 54 Max Address ของ y2 คือค่าใด?',
- opts:['0x7FFF','0x9FFF','0xBFFF','0xFFFF'],ans:2,
- exp:'a15=1, a14=0, a13-a0 = หนึ่งทั้งหมด → 1011 1111 1111 1111₂ = 0xBFFF'},
-{n:57,cat:'B04',q:'เมื่อ a15=0, a14=0 เลือกเอาต์พุต y0 → Min Address คือเท่าไร?',
- opts:['0x0000','0x4000','0x8000','0xC000'],ans:0,
- exp:'a15=0, a14=0, a13-a0 = ศูนย์ทั้งหมด → 0000 0000 0000 0000₂ = 0x0000'},
-{n:58,cat:'B04',q:'เมื่อ a15=0, a14=1 เลือกเอาต์พุต y1 → Min Address คือเท่าไร?',
- opts:['0x0000','0x4000','0x8000','0xC000'],ans:1,
- exp:'a15=0, a14=1, a13-a0 = ศูนย์ทั้งหมด → 0100 0000 0000 0000₂ = 0x4000'},
-{n:59,cat:'B04',q:'เมื่อ a15=1, a14=1 เลือกเอาต์พุต y3 → Min Address คือเท่าไร?',
- opts:['0x0000','0x4000','0x8000','0xC000'],ans:3,
- exp:'a15=1, a14=1, a13-a0 = ศูนย์ทั้งหมด → 1100 0000 0000 0000₂ = 0xC000'},
-{n:60,cat:'B04',q:'ถ้าต้องการขยายจาก 4 กลุ่มเป็น 8 กลุ่ม ต้องทำอย่างไร?',
- opts:['ขยาย Data Bus เป็น 16 บิต','เพิ่มอินพุต Decoder จาก 2 บิตเป็น 3 บิต (ใช้ a13, a14, a15)','ต่อ Pull-up Resistor เพิ่ม','เพิ่มความเร็ว Clock'],ans:1,
- exp:'จาก 4 กลุ่ม (2²=4) เป็น 8 กลุ่ม (2³=8) ต้องเพิ่มอินพุตเป็น 3 บิต เช่น นำ a13 มาเป็นอินพุตเพิ่มจาก a14, a15'},
-{n:61,cat:'B04',q:'Address Decoder 3-to-8 ต้องใช้ Address บิตกี่บิตเป็นอินพุต?',
- opts:['2 บิต','3 บิต','4 บิต','8 บิต'],ans:1,
- exp:'3-to-8 Decoder ใช้ 3 บิตเป็นอินพุต สร้างเอาต์พุต 2³ = 8 ช่อง'},
-{n:62,cat:'B04',q:'ถ้าระบบมี Address Bus 16 บิต และใช้ 2 บิตบนสุด (a15, a14) เป็น Address Decoder แต่ละกลุ่มจะมี Address Space เท่าไร?',
- opts:['8 KB','16 KB','32 KB','64 KB'],ans:1,
- exp:'บิตที่เหลือ 14 บิต → 2¹⁴ = 16,384 ตำแหน่ง = 16 KB ต่อกลุ่ม'},
-{n:63,cat:'B04',q:'ข้อใดอธิบายหน้าที่ของขา CS (Chip Select) ได้ถูกต้อง?',
- opts:['เลือกความเร็วสัญญาณนาฬิกา','เลือกเปิดหรือปิดการทำงานของชิปนั้นๆ','เลือกขนาด Data Bus','เลือกโหมดการทำงาน CISC หรือ RISC'],ans:1,
- exp:'CS (Chip Select) หรือ CE (Chip Enable) ทำหน้าที่เปิด/ปิดการทำงานของชิป เมื่อ CS = 0 (Active Low) ชิปจะเปิดทำงาน'},
-{n:64,cat:'B04',q:'ถ้า Address Decoder เลือก ROM ที่ y0 (Address 0x0000-0x3FFF) จะเก็บอะไร?',
- opts:['ตัวแปรชั่วคราว','โปรแกรม Machine Code','ข้อมูลจาก Sensor','ไฟล์เพลง'],ans:1,
- exp:'ROM มักถูกวางไว้ในช่วง Address แรกๆ (เช่น 0x0000-0x3FFF) เพื่อเก็บ Machine Code / Firmware ที่ CPU จะ Fetch มาทำงาน'},
-
-// ===== BASIC-05: CPU Families & ISA (65-77) =====
-{n:65,cat:'B05',q:'CPU ต่างจาก MCU (Microcontroller) อย่างไร?',
- opts:['CPU มีราคาถูกกว่า MCU','CPU ต้องต่อ Memory ภายนอก ส่วน MCU รวม RAM/ROM/I/O ในชิปเดียว','MCU ต้องต่อ HDD ภายนอก','CPU ขนาดเล็กกว่า MCU'],ans:1,
- exp:'CPU ต้องอาศัย Memory และ I/O ภายนอก เน้นประมวลผลซับซ้อน ส่วน MCU รวมทุกอย่างในชิปเดียว เน้นงานควบคุมเฉพาะทาง'},
-{n:66,cat:'B05',q:'CISC ย่อมาจากอะไร?',
- opts:['Central Instruction Set Computer','Complex Instruction Set Computer','Compact Integer System Controller','Common ISA Standard Chip'],ans:1,
- exp:'CISC = Complex Instruction Set Computer สถาปัตยกรรมที่มีชุดคำสั่งซับซ้อนจำนวนมาก ใช้ใน x86 (Intel/AMD)'},
-{n:67,cat:'B05',q:'RISC ย่อมาจากอะไร?',
- opts:['Random Instruction Set Computer','Reduced Instruction Set Computer','Real-time Integrated System Controller','Register ISA Standard Chip'],ans:1,
- exp:'RISC = Reduced Instruction Set Computer สถาปัตยกรรมที่มีชุดคำสั่งน้อย เรียบง่าย ใช้ใน ARM และ RISC-V'},
-{n:68,cat:'B05',q:'CISC จับคู่กับตระกูล CPU ใด?',
- opts:['ARM','RISC-V','x86 (Intel/AMD)','MIPS'],ans:2,
- exp:'CISC เป็นสถาปัตยกรรมของตระกูล x86 ที่ใช้ใน PC/Laptop ของ Intel และ AMD'},
-{n:69,cat:'B05',q:'RISC จับคู่กับตระกูล CPU ใด?',
- opts:['x86 เท่านั้น','ARM และ RISC-V','Z80','8086'],ans:1,
- exp:'RISC ใช้ในตระกูล ARM (สมาร์ตโฟน, MCU) และ RISC-V (Open Source ISA)'},
-{n:70,cat:'B05',q:'ข้อดีที่สำคัญที่สุดของ RISC-V คืออะไร?',
- opts:['ความเร็วสัญญาณนาฬิกาสูงสุด','เป็น Open Source ไม่ต้องเสียค่าลิขสิทธิ์','รองรับเฉพาะ macOS','ใช้ CISC แทน RISC'],ans:1,
- exp:'RISC-V เป็น Open Source ISA ใครก็สามารถศึกษา วิจัย และผลิตชิปได้โดยไม่ต้องจ่ายค่า License'},
-{n:71,cat:'B05',q:'Modularity ของ RISC-V หมายถึงอะไร?',
- opts:['รันโค้ด x86 ได้ทันที','เลือกใช้ Extensions ผสมตามความต้องการ','บังคับใช้ Address 64 บิตเสมอ','ตัด ALU ออกได้'],ans:1,
- exp:'RISC-V เป็น Modular ISA ผู้ออกแบบเลือก Extension ตามงาน เช่น RV32I (Integer), M (Multiply), F (Float), C (Compressed)'},
-{n:72,cat:'B05',q:'RV32I หมายถึงอะไร?',
- opts:['RISC-V 32-bit Integer Base ISA','RISC-V 32-bit I/O Module','Random Vector 32 Interface','Register Vector 32-bit Instruction'],ans:0,
- exp:'RV32I = RISC-V 32-bit Integer Base Instruction Set เป็นชุดคำสั่งพื้นฐานที่ทุก RISC-V CPU ต้องมี'},
-{n:73,cat:'B05',q:'Extension "M" ใน RISC-V หมายถึงชุดคำสั่งอะไร?',
- opts:['Memory Management','Multiplication and Division','MIDI Interface','Modular Architecture'],ans:1,
- exp:'Extension M เพิ่มคำสั่งคูณ (MUL) และหาร (DIV) ให้กับ RISC-V ช่วยคำนวณทางคณิตศาสตร์ได้เร็วขึ้น'},
-{n:74,cat:'B05',q:'Extension "F" ใน RISC-V หมายถึงชุดคำสั่งอะไร?',
- opts:['Flash Memory Control','Single-Precision Floating-Point','FIFO Buffer','Firmware Update'],ans:1,
- exp:'Extension F เพิ่มคำสั่งคำนวณทศนิยม 32-bit (Single-Precision Float) ให้ RISC-V'},
-{n:75,cat:'B05',q:'ARM เป็น ISA ประเภทใด?',
- opts:['Open Source เหมือน RISC-V','Proprietary (ลิขสิทธิ์เฉพาะ) ต้องจ่ายค่า License','สาธารณสมบัติ ใช้ได้ฟรี','ยกเลิกการใช้งานแล้ว'],ans:1,
- exp:'ARM เป็น Proprietary ISA ของบริษัท ARM Holdings ผู้ผลิตต้องจ่ายค่า License จึงจะใช้ได้ ต่างจาก RISC-V ที่เป็น Open Source'},
-{n:76,cat:'B05',q:'ข้อใดเป็นตัวอย่าง MCU ตระกูล RISC-V?',
- opts:['STM32 (ARM Cortex-M)','ATmega328 (AVR)','ESP32-C3 (RISC-V)','Intel Core i7 (x86)'],ans:2,
- exp:'ESP32-C3 ของ Espressif เป็น MCU ที่ใช้แกนประมวลผล RISC-V ส่วน STM32 ใช้ ARM, ATmega ใช้ AVR, i7 ใช้ x86'},
-{n:77,cat:'B05',q:'ISA ย่อมาจากอะไร?',
- opts:['Internal System Architecture','Instruction Set Architecture','Integrated Software Application','Input Signal Analyzer'],ans:1,
- exp:'ISA = Instruction Set Architecture สถาปัตยกรรมชุดคำสั่ง ซึ่งกำหนดชุดคำสั่งที่ CPU เข้าใจ เช่น x86, ARM, RISC-V'},
-
-// ===== BASIC-06: Embedded Systems (78-89) =====
-{n:78,cat:'B06',q:'ข้อใด "ไม่ใช่" คุณลักษณะของระบบฝังตัว (Embedded System)?',
- opts:['Dedicated Functionality','Constrained Resources','Abundant Resources (ทรัพยากรล้นเหลือ)','Real-Time Operation'],ans:2,
- exp:'Embedded System มีทรัพยากรจำกัด (Constrained Resources) ไม่ใช่ล้นเหลือ นี่คือข้อแตกต่างหลักจากคอมพิวเตอร์ทั่วไป'},
-{n:79,cat:'B06',q:'Real-Time Operation หมายความว่าอย่างไร?',
- opts:['ต้องเชื่อมต่ออินเทอร์เน็ตตลอด','ต้องประมวลผลเสร็จภายใน Time Frame ที่กำหนด','ต้องใช้ CPU ระดับ GHz','ต้องทำงาน 24/7'],ans:1,
- exp:'Real-Time ≠ เร็วที่สุด แต่ = ทำเสร็จทันเวลาที่กำหนด (Deadline) หากเกิน Deadline ถือว่าระบบล้มเหลว'},
-{n:80,cat:'B06',q:'Dedicated Functionality ในระบบฝังตัวหมายถึงอะไร?',
- opts:['ทำได้ทุกอย่างเหมือน PC','ออกแบบมาทำงานเฉพาะอย่าง เช่น ควบคุมเครื่องซักผ้า','ต้องมี GUI ให้ผู้ใช้','รองรับเกม 3 มิติ'],ans:1,
- exp:'ระบบฝังตัวออกแบบมาทำงานเฉพาะด้าน (Dedicated) เช่น ควบคุมเครื่องซักผ้า ระบบ ABS ในรถยนต์ ไม่ได้ทำงานทั่วไปแบบ PC'},
-{n:81,cat:'B06',q:'ข้อใดเป็นตัวอย่างของระบบฝังตัว?',
- opts:['คอมพิวเตอร์ตั้งโต๊ะ','เครื่องเกมส์คอนโซล','ระบบควบคุมลิฟต์','เซิร์ฟเวอร์ในดาต้าเซ็นเตอร์'],ans:2,
- exp:'ระบบควบคุมลิฟต์เป็น Embedded System — ทำงานเฉพาะทาง (ควบคุมมอเตอร์ ประตู ชั้น) มีทรัพยากรจำกัด ต้องทำงาน Real-Time'},
-{n:82,cat:'B06',q:'Constrained Resources ในระบบฝังตัวหมายถึงอะไร?',
- opts:['มี RAM/ROM ขนาดใหญ่มาก','มี CPU ความเร็วสูง หลายแกน','มีข้อจำกัดด้าน RAM ROM ความเร็ว CPU และพลังงาน','มีหน่วยความจำไม่จำกัด'],ans:2,
- exp:'Constrained Resources = ทรัพยากรจำกัด ทั้ง RAM (อาจแค่ KB), ROM (แค่ KB-MB), ความเร็ว CPU (แค่ MHz), และพลังงาน (ใช้แบตเตอรี่)'},
-{n:83,cat:'B06',q:'Integration ในบริบท Embedded System หมายถึงอะไร?',
- opts:['การเชื่อมต่ออินเทอร์เน็ต','การทำงานร่วมกันอย่างสมบูรณ์ของฮาร์ดแวร์และเฟิร์มแวร์','การรวม Cloud Computing','การเพิ่ม RAM ภายนอก'],ans:1,
- exp:'Integration = ฮาร์ดแวร์และซอฟต์แวร์ (Firmware) ถูกออกแบบให้ทำงานร่วมกันอย่างแน่นหนาเป็นระบบเดียว'},
-{n:84,cat:'B06',q:'Firmware คืออะไร?',
- opts:['ฮาร์ดแวร์ชนิดพิเศษ','ซอฟต์แวร์ที่ฝังอยู่ใน ROM/Flash ของ MCU ควบคุมการทำงานของฮาร์ดแวร์โดยตรง','ระบบปฏิบัติการ Windows','ไดรเวอร์เครื่องพิมพ์'],ans:1,
- exp:'Firmware คือซอฟต์แวร์ระดับต่ำที่ถูกเขียนลงใน ROM/Flash ของ MCU โดยตรง ทำหน้าที่ควบคุมฮาร์ดแวร์'},
-{n:85,cat:'B06',q:'ข้อใดเป็นข้อจำกัดด้านความปลอดภัยของระบบฝังตัว?',
- opts:['Safety-Critical: ห้ามผิดพลาด เพราะอาจเป็นอันตรายต่อชีวิต','ต้องใช้ Windows 11 เท่านั้น','ห้ามเชื่อมต่อ Sensor','ต้องใช้ CPU Intel เท่านั้น'],ans:0,
- exp:'ระบบฝังตัวบางอย่าง เช่น ระบบเบรก ABS, เครื่องมือแพทย์ เป็น Safety-Critical ที่ห้ามผิดพลาด เพราะอาจเป็นอันตรายต่อชีวิต'},
-{n:86,cat:'B06',q:'ระบบฝังตัวที่ต้องใช้พลังงานจากแบตเตอรี่ ต้องคำนึงถึงเรื่องใดเป็นพิเศษ?',
- opts:['ความละเอียดจอภาพ','Low Power Consumption (การประหยัดพลังงาน)','ขนาดของ Hard Disk','ความเร็วอินเทอร์เน็ต'],ans:1,
- exp:'ระบบฝังตัวที่ใช้แบตเตอรี่ต้องออกแบบให้กินไฟน้อย (Low Power) เช่น ใช้โหมด Sleep, ลด Clock Speed, เลือก MCU ประหยัดพลังงาน'},
-{n:87,cat:'B06',q:'ข้อใดเป็นคุณสมบัติ Reactive ของระบบฝังตัว?',
- opts:['ทำงานตามกำหนดเวลาที่ตั้งไว้ล่วงหน้า','ตอบสนองต่อเหตุการณ์ภายนอก (Event/Interrupt) ทันที','รันโปรแกรมตามลำดับบรรทัด','ประมวลผลเป็นชุด (Batch Processing)'],ans:1,
- exp:'Reactive = ระบบตอบสนองต่อสัญญาณภายนอก (เช่น Interrupt จาก Sensor) ได้ทันที ไม่ใช่รอรันตามลำดับ'},
-{n:88,cat:'B06',q:'MCU ที่ใช้ในระบบฝังตัวทั่วไปมีความเร็ว Clock อยู่ในระดับใด?',
- opts:['Hz ถึง kHz','MHz (เช่น 8-240 MHz)','GHz (เช่น 3-5 GHz)','THz'],ans:1,
- exp:'MCU ทั่วไปทำงานที่ระดับ MHz (เช่น ATmega 16 MHz, STM32 72-240 MHz) ต่างจาก CPU PC ที่ทำงานระดับ GHz'},
-{n:89,cat:'B06',q:'ข้อใดไม่ใช่ตัวอย่างการใช้งานระบบฝังตัว?',
- opts:['เครื่องปรับอากาศอัจฉริยะ','Smart Watch','คอมพิวเตอร์เดสก์ท็อปสำหรับเล่นเกม','ระบบ Anti-lock Braking (ABS) ในรถยนต์'],ans:2,
- exp:'คอมพิวเตอร์เดสก์ท็อปเป็น General Purpose Computer ไม่ใช่ Embedded System เพราะทำงานได้หลากหลาย ไม่ได้เจาะจงงานเดียว'},
-
-// ===== BASIC-07: RISC-V & Assembly (90-100) =====
-{n:90,cat:'B07',q:'Register ใน CPU มีคุณสมบัติอย่างไร?',
- opts:['หน่วยความจำขนาดใหญ่ ราคาถูก','หน่วยความจำขนาดเล็ก เร็วที่สุด อยู่ใกล้ CPU มากที่สุด','เก็บข้อมูลถาวร','ทำหน้าที่เหมือน Hard Disk'],ans:1,
- exp:'Register เป็นหน่วยความจำภายใน CPU ที่มีความเร็วสูงที่สุดในลำดับชั้น Memory แต่มีขนาดเล็กมาก ใช้พักตัวแปรสำหรับการคำนวณ'},
-{n:91,cat:'B07',q:'RISC-V RV32I มี General Purpose Register กี่ตัว?',
- opts:['8 ตัว','16 ตัว','32 ตัว (x0-x31)','64 ตัว'],ans:2,
- exp:'RISC-V RV32I มี 32 General Purpose Registers ชื่อ x0-x31 โดย x0 มีค่าเป็น 0 เสมอ (Hardwired Zero)'},
-{n:92,cat:'B07',q:'Register x0 ใน RISC-V มีค่าเป็นอะไรเสมอ?',
- opts:['1','0 (Hardwired Zero)','ค่าล่าสุดที่เขียนลงไป','ค่า Program Counter'],ans:1,
- exp:'x0 (zero) ใน RISC-V มีค่าเป็น 0 เสมอ ไม่สามารถเขียนค่าอื่นลงไปได้ ใช้เป็นแหล่งค่าศูนย์สำหรับคำสั่งต่างๆ'},
-{n:93,cat:'B07',q:'ข้อจำกัดสำคัญที่สุดของภาษา Assembly คืออะไร?',
- opts:['ทำงานช้ากว่าภาษา C','เป็นภาษาเฉพาะ CPU ตระกูลหนึ่ง ย้ายข้ามตระกูลไม่ได้','ไม่สามารถจัดการตัวแปรได้','ต้องส่งผ่าน WiFi เท่านั้น'],ans:1,
- exp:'Assembly เป็น CPU-specific ภาษาเฉพาะตระกูล เช่น RISC-V Assembly ใช้ได้เฉพาะ RISC-V CPU ย้ายไป ARM/x86 ไม่ได้โดยตรง'},
-{n:94,cat:'B07',q:'Assembly Language อยู่ในระดับใดของภาษาโปรแกรม?',
- opts:['High-level Language','Low-level Language (ใกล้ชิดฮาร์ดแวร์)','Scripting Language','Markup Language'],ans:1,
- exp:'Assembly เป็น Low-level Language อยู่ใกล้ Machine Code ที่สุด โปรแกรมเมอร์จัดการ Register และ Memory ได้โดยตรง'},
-{n:95,cat:'B07',q:'Assembler ทำหน้าที่อะไร?',
- opts:['แปลง Machine Code กลับเป็น Assembly','แปลง Assembly Language เป็น Machine Code','รัน Machine Code','Debug โปรแกรม'],ans:1,
- exp:'Assembler เป็นเครื่องมือที่แปลง Assembly Language (มนุษย์อ่านได้) ให้กลายเป็น Machine Code (CPU อ่านได้)'},
-{n:96,cat:'B07',q:'คำสั่ง "addi x5, x0, 10" ใน RISC-V Assembly ทำอะไร?',
- opts:['ลบค่า 10 จาก x5','บวกค่า 10 กับ x0 แล้วเก็บผลลัพธ์ใน x5 (x5 = 0 + 10 = 10)','คูณ x5 ด้วย 10','เก็บ Address 10 ใน x0'],ans:1,
- exp:'addi = add immediate: x5 = x0 + 10 เนื่องจาก x0 = 0 เสมอ ผลลัพธ์คือ x5 = 10 (ใช้โหลดค่าคงที่เข้า Register)'},
-{n:97,cat:'B07',q:'คำสั่ง "add x7, x5, x6" ใน RISC-V Assembly ทำอะไร?',
- opts:['x5 = x7 + x6','x7 = x5 + x6','x6 = x5 + x7','x7 = x5 - x6'],ans:1,
- exp:'add rd, rs1, rs2: rd = rs1 + rs2 ดังนั้น x7 = x5 + x6 ผลลัพธ์เก็บใน Register ปลายทาง (rd = x7)'},
-{n:98,cat:'B07',q:'Program Counter (PC) ใน RISC-V ทำหน้าที่อะไร?',
- opts:['เก็บผลลัพธ์การคำนวณล่าสุด','ชี้ไปยัง Address ของคำสั่งถัดไปที่ CPU จะ Fetch','เก็บค่า Stack Pointer','นับจำนวนรอบ Clock'],ans:1,
- exp:'Program Counter (PC) เก็บ Address ของคำสั่งถัดไปที่ CPU จะไป Fetch มาทำงาน หลังทำงานเสร็จแต่ละคำสั่ง PC จะเพิ่มค่า'},
-{n:99,cat:'B07',q:'ใน RISC-V ขนาดของคำสั่ง (Instruction) พื้นฐานคือกี่บิต?',
- opts:['8 บิต','16 บิต','32 บิต','64 บิต'],ans:2,
- exp:'RISC-V Base ISA (RV32I) มีคำสั่งขนาดคงที่ 32 บิต (4 ไบต์) ทำให้ Decode ง่าย (Extension C เพิ่มคำสั่ง 16 บิต)'},
-{n:100,cat:'B07',q:'ข้อใดเป็นข้อดีของ RISC-V ที่เหมาะสำหรับการเรียนการสอน?',
- opts:['มีคำสั่งซับซ้อนมาก เหมาะฝึกแก้ปัญหาขั้นสูง','เป็น Open Source เรียบง่าย มีเอกสารเปิดเผย ใช้ศึกษาสถาปัตยกรรมได้อย่างอิสระ','ต้องซื้อ License จึงจะเข้าถึงเอกสาร','ใช้ได้เฉพาะในห้องปฏิบัติการที่ได้รับอนุญาต'],ans:1,
- exp:'RISC-V เป็น Open Source มีเอกสาร ISA เปิดเผยให้ทุกคนเข้าถึงได้ฟรี ชุดคำสั่งเรียบง่าย เหมาะสำหรับการเรียนรู้สถาปัตยกรรมคอมพิวเตอร์'}
-];
-
-// ========== RENDERING ==========
-let answered = 0, correct = 0, wrong = 0;
-const state = new Array(questions.length).fill(null);
-
-function renderChips() {
-  const el = document.getElementById('filterChips');
-  let html = '<button class="chip active" onclick="filterCat(\'all\',this)">ทั้งหมด</button>';
-  categories.forEach(c => {
-    html += `<button class="chip" onclick="filterCat('${c.id}',this)">${c.name.split(':')[0]}</button>`;
-  });
-  el.innerHTML = html;
+const L='ABCDEFGHIJ',SK='inc354-practice-x1';
+let st={};try{st=JSON.parse(localStorage.getItem(SK))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s);
+const ans=x=>x.t==='s'?`${L[x.a]}. ${x.o[x.a]}`:x.t==='m'?x.a.map(i=>L[i]).join(' + '):x.t==='p'?x.a.map((v,i)=>`(${i+1}) ${L[v]} ${x.o[v]}`).join(' / '):x.ans;
+const kind={s:'เลือก 1 คำตอบ',m:x=>`เลือก ${x.a.length} จาก ${x.o.length} คำตอบ`,p:x=>`จับคู่ ${x.it.length} รายการ`,w:'เติมคำ / วิเคราะห์'};
+const q1=(x,id,no)=>{
+const k=typeof kind[x.t]==='function'?kind[x.t](x):kind[x.t];
+let b=`<div class="q x" data-id="${id}" data-t="${x.t}"><span class="n">${no}.</span><span class="tag">${k}</span><div>${x.q}</div>`;
+if(x.t==='s'||x.t==='m')b+=`<ol>${x.o.map((o,j)=>`<li><button type="button" class="op2" data-j="${j}">${L[j]}. ${o}</button></li>`).join('')}</ol>`;
+if(x.t==='p')b+=`<ol class="it">${x.it.map((t,i)=>`<li>(${i+1}) ${t}</li>`).join('')}</ol><ol>${x.o.map((o,j)=>`<li class="po">${L[j]}. ${o}</li>`).join('')}</ol><div class="row">${x.it.map((t,i)=>`<label class="pm">(${i+1}) <select data-i="${i}" aria-label="คำตอบรายการ ${i+1}"><option value="">–</option>${x.o.map((o,j)=>`<option value="${j}">${L[j]}</option>`).join('')}</select></label>`).join('')}</div><p class="pl">คำตอบ ${x.it.map((t,i)=>`(${i+1}) ______`).join('   ')}</p>`;
+if(x.t==='w')b+=`<textarea rows="5" aria-label="พิมพ์คำตอบ" placeholder="พิมพ์คำตอบและวิธีคิด (บันทึกอัตโนมัติในเครื่องนี้)"></textarea>`;
+if(x.t!=='s')b+=`<div class="row"><button type="button" class="ck2">${x.t==='w'?'ตรวจ + ดูเฉลย':'ตรวจคำตอบ'}</button><span class="res"></span></div>`;
+b+=`<details><summary>เฉลย: ${ans(x)}</summary><p>${x.e}</p></details></div>`;
+return b};
+const Q={};
+const sec=(sets,pre,title,id,sub)=>{let n=0;return `<h2 id="${id}">${title}</h2><p class="sub">${sub}</p>`+sets.map(g=>`<h3 class="gh">${g.h}</h3>`+g.qs.map(x=>{n++;const k=pre+n;Q[k]=x;return q1(x,k,pre==='a'?String(n).padStart(2,'0'):'N'+n)}).join('')).join('')};
+const main=document.getElementById('main');
+main.insertAdjacentHTML('beforeend',sec(G,'a','ชุดที่ 2 · ข้อสอบจำลอง 60 ข้อ (แนวใหม่)','set2','เลือก 1 / เลือกหลายคำตอบ / จับคู่ / เขียนตอบ ตามรูปแบบในข้อสอบจำลอง 12 หัวข้อ')+sec(N,'n','ชุดที่ 3 · ข้อใหม่แนวเดียวกัน (23 ข้อ)','set3','แต่งเพิ่มตามรูปแบบเดียวกัน ครอบคลุมทั้ง 12 หัวข้อ'));
+const rev=q=>{q.classList.add('rev');q.querySelector('details').open=true};
+const res=(q,ok,msg)=>{const r=q.querySelector('.res');if(r){r.textContent=msg||(ok?'ถูกทั้งหมด':'ยังไม่ถูก ดูเฉลย');r.className='res '+(ok?'good':'nope')}};
+const norm=s=>s.toLowerCase().replace(/[\s\-–_]/g,'');
+const grade=(q,quiet)=>{const id=q.dataset.id,x=Q[id],v=st[id];
+if(x.t==='s'){q.querySelectorAll('.op2').forEach(b=>{const j=+b.dataset.j;b.classList.toggle('ok',j===x.a);b.classList.toggle('bad',j===v&&v!==x.a)});rev(q);return}
+if(x.t==='m'){const sel=v||[];q.querySelectorAll('.op2').forEach(b=>{const j=+b.dataset.j,c=x.a.includes(j),s=sel.includes(j);b.classList.toggle('ok',c&&s);b.classList.toggle('bad',s&&!c);b.classList.toggle('miss',c&&!s)});const ok=sel.length===x.a.length&&x.a.every(j=>sel.includes(j));res(q,ok,ok?'ถูกทั้งหมด':`ถูก ${sel.filter(j=>x.a.includes(j)).length}/${x.a.length} ข้อ (กรอบประ = ที่ควรเลือก)`);rev(q);return}
+if(x.t==='p'){const sel=v||[];let c=0;q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i,ok=sel[i]!=null&&+sel[i]===x.a[i];if(ok)c++;s.classList.toggle('sok',ok);s.classList.toggle('sbad',!ok)});res(q,c===x.a.length,`ถูก ${c}/${x.a.length} คู่`);rev(q);return}
+if(x.t==='w'){const t=norm(v||'');const hit=x.k.filter(k=>t.includes(norm(k))).length;res(q,hit===x.k.length,t?`พบคำ/ตัวเลขสำคัญ ${hit}/${x.k.length} · เทียบกับเฉลย`:'ยังไม่ได้พิมพ์ · ดูเฉลยเทียบ');rev(q)}};
+const sc=document.createElement('div');sc.className='score';sc.id='sc2';document.getElementById('set2').after(sc);
+const score=()=>{let n=0,c=0;Object.keys(Q).forEach(id=>{const x=Q[id];if(x.t!=='s'&&x.t!=='m'&&x.t!=='p')return;n++;const v=st[id];if(v==null)return;if(x.t==='s'&&v===x.a)c++;if(x.t==='m'&&v.length===x.a.length&&x.a.every(j=>v.includes(j))&&st['g'+id])c++;if(x.t==='p'&&x.a.every((a,i)=>+v[i]===a)&&v.every(z=>z!==''&&z!=null)&&st['g'+id])c++});sc.textContent=`ชุดที่ 2–3 ข้อเลือก/จับคู่: ถูก ${c}/${n} ข้อ`};
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q.x');if(!q)return;const id=q.dataset.id,x=Q[id];
+if(b.classList.contains('op2')){const j=+b.dataset.j;if(x.t==='s'){st[id]=j;save();grade(q);score()}else{let s=st[id]||[];s=s.includes(j)?s.filter(z=>z!==j):[...s,j];st[id]=s;delete st['g'+id];save();b.classList.toggle('me',s.includes(j));q.querySelectorAll('.op2').forEach(o=>o.classList.remove('ok','bad','miss'))}}
+if(b.classList.contains('ck2')){st['g'+id]=1;save();grade(q);score()}});
+main.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const q=s.closest('.q.x'),id=q.dataset.id;const v=st[id]||[];v[+s.dataset.i]=s.value===''?null:+s.value;st[id]=v;save()});
+main.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const q=t.closest('.q.x');if(!q)return;st[q.dataset.id]=t.value;save()});
+main.querySelectorAll('.q.x').forEach(q=>{const id=q.dataset.id,x=Q[id],v=st[id];if(v==null)return;
+if(x.t==='s')grade(q);
+if(x.t==='m'){q.querySelectorAll('.op2').forEach(b=>b.classList.toggle('me',v.includes(+b.dataset.j)));if(st['g'+id])grade(q)}
+if(x.t==='p'){q.querySelectorAll('select').forEach(s=>{const z=v[+s.dataset.i];if(z!=null)s.value=z});if(st['g'+id])grade(q)}
+if(x.t==='w')q.querySelector('textarea').value=v});
+score();
+document.getElementById('rs').addEventListener('click',()=>{try{localStorage.removeItem(SK)}catch(e){}});
 }
-
-function renderQuiz() {
-  const container = document.getElementById('quizContainer');
-  let html = '';
-  let currentCat = '';
-  questions.forEach((q, i) => {
-    if (q.cat !== currentCat) {
-      currentCat = q.cat;
-      const cat = categories.find(c => c.id === currentCat);
-      html += `<div class="category-label cat-${currentCat}" style="background:${cat.color}15;border-left-color:${cat.color};color:${cat.color}">${cat.name}</div>`;
-    }
-    const letters = ['ก','ข','ค','ง'];
-    html += `<div class="q-card" id="qcard${i}" data-cat="${q.cat}">
-      <div class="q-head">
-        <span class="q-num">${q.n}</span>
-        <span class="q-text">${q.q}</span>
-      </div>
-      <div class="q-options">
-        ${q.opts.map((o, j) => `<button class="opt-btn" id="opt${i}_${j}" onclick="selectAnswer(${i},${j})">
-          <span class="opt-letter">${letters[j]}</span>
-          <span>${o}</span>
-        </button>`).join('')}
-      </div>
-      <div class="explanation" id="exp${i}">
-        <span class="exp-tag" id="expTag${i}"></span><br>
-        <b>เฉลย: ${letters[q.ans]}.</b> ${q.exp}
-      </div>
-    </div>`;
-  });
-  container.innerHTML = html;
-}
-
-function selectAnswer(qi, oi) {
-  if (state[qi] !== null) return;
-  state[qi] = oi;
-  const q = questions[qi];
-  const isCorrect = oi === q.ans;
-
-  // Disable all options
-  q.opts.forEach((_, j) => {
-    document.getElementById(`opt${qi}_${j}`).classList.add('disabled');
-  });
-
-  if (isCorrect) {
-    document.getElementById(`opt${qi}_${oi}`).classList.add('selected-correct');
-    document.getElementById(`qcard${qi}`).classList.add('answered-correct');
-    document.getElementById(`expTag${qi}`).textContent = '✓ ถูกต้อง';
-    document.getElementById(`expTag${qi}`).classList.add('right');
-    correct++;
-  } else {
-    document.getElementById(`opt${qi}_${oi}`).classList.add('selected-wrong');
-    document.getElementById(`opt${qi}_${q.ans}`).classList.add('show-correct');
-    document.getElementById(`qcard${qi}`).classList.add('answered-wrong');
-    document.getElementById(`expTag${qi}`).textContent = '✗ ไม่ถูกต้อง';
-    document.getElementById(`expTag${qi}`).classList.add('wrong');
-    wrong++;
-  }
-
-  document.getElementById(`exp${qi}`).classList.add('show');
-  answered++;
-  updateScore();
-
-  if (answered === questions.length) showSummary();
-}
-
-function updateScore() {
-  document.getElementById('answered').textContent = answered;
-  document.getElementById('correctCount').textContent = correct;
-  document.getElementById('wrongCount').textContent = wrong;
-  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
-  document.getElementById('pctScore').textContent = answered > 0 ? Math.round(correct / answered * 100) + '%' : '0%';
-}
-
-function showAll() {
-  questions.forEach((q, i) => {
-    if (state[i] === null) {
-      state[i] = -1;
-      q.opts.forEach((_, j) => {
-        document.getElementById(`opt${i}_${j}`).classList.add('disabled');
-      });
-      document.getElementById(`opt${i}_${q.ans}`).classList.add('show-correct');
-      document.getElementById(`expTag${i}`).textContent = 'เฉลย';
-      document.getElementById(`expTag${i}`).classList.add('right');
-      document.getElementById(`exp${i}`).classList.add('show');
-    }
-  });
-}
-
-function resetAll() {
-  answered = 0; correct = 0; wrong = 0;
-  state.fill(null);
-  questions.forEach((q, i) => {
-    const card = document.getElementById(`qcard${i}`);
-    card.classList.remove('answered-correct', 'answered-wrong');
-    q.opts.forEach((_, j) => {
-      const btn = document.getElementById(`opt${i}_${j}`);
-      btn.classList.remove('disabled', 'selected-correct', 'selected-wrong', 'show-correct');
-    });
-    document.getElementById(`exp${i}`).classList.remove('show');
-    document.getElementById(`expTag${i}`).textContent = '';
-    document.getElementById(`expTag${i}`).classList.remove('right', 'wrong');
-  });
-  document.getElementById('summaryBox').classList.remove('show');
-  updateScore();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function filterCat(cat, btn) {
-  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.q-card').forEach(card => {
-    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-  });
-  document.querySelectorAll('[class^="category-label"]').forEach(label => {
-    if (cat === 'all') { label.style.display = ''; return; }
-    const catId = categories.find(c => c.name === label.textContent)?.id;
-    label.style.display = (catId === cat) ? '' : 'none';
-  });
-}
-
-function showSummary() {
-  const box = document.getElementById('summaryBox');
-  box.classList.add('show');
-  document.getElementById('finalScore').textContent = correct + ' / ' + questions.length;
-  const bd = document.getElementById('breakdownArea');
-  let html = '';
-  categories.forEach(cat => {
-    const qs = questions.filter(q => q.cat === cat.id);
-    const c = qs.filter((q, i) => {
-      const idx = questions.indexOf(q);
-      return state[idx] === q.ans;
-    }).length;
-    html += `<div class="bd-item"><b style="color:${cat.color}">${c}/${qs.length}</b>${cat.name.split(':')[0]}</div>`;
-  });
-  bd.innerHTML = html;
-}
-
-function scrollToSummary() {
-  if (answered < questions.length) {
-    if (!confirm('ยังตอบไม่ครบ ต้องการดูสรุปเลยหรือไม่?')) return;
-  }
-  showSummary();
-  document.getElementById('summaryBox').scrollIntoView({ behavior: 'smooth' });
-}
-
-// Initialize
-renderChips();
-renderQuiz();
 </script>
 </body>
 </html>
